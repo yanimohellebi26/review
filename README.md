@@ -1,23 +1,15 @@
-# RAWVIEW – Redonne du sens à ton regard
+# RAWVIEW — Avis Culturels Sans Influence Sociale
 
-RAWVIEW est une plateforme d'avis culturels **sans influence sociale**. Elle te permet de **découvrir une œuvre à l'aveugle**, de **donner ton avis personnel**, puis de **comparer ton ressenti à celui des autres** de façon intelligente et éthique.
+Plateforme d'avis culturels **sans biais social** : découvrir une œuvre à l'aveugle, noter en toute sincérité, puis comparer intelligemment avec les autres.
 
----
+## Concept
 
-## 🚀 Objectifs
-- Reconnecter chacun à son **ressenti subjectif**
-- Détecter les **biais sociaux** dans les critiques (effet de mode, hype)
-- Proposer une **recommandation culturelle plus humaine**
-- Encourager l’**originalité et la diversité des points de vue**
+- **BlindReview** : donner un avis sans savoir ce que c'est (film, musique, livre…)
+- **Anti-hype** : détection des biais sociaux dans les critiques
+- **Matching d'avis** : comparer son ressenti à des profils similaires
+- **Recommandation humaine** : basée sur la diversité des points de vue
 
----
 
-## 💡 Fonctionnalités principales
-- **BlindReview** : test d'œuvre sans savoir ce que c'est (film, musique, livre...)
-- **Soumission d'avis anonyme**
-- **Affichage d'avis classés** par tonalité (positif, négatif, nuancé, minoritaire)
-- **Analyse IA** de sincérité / subjectivité / influence sociale
-- **Matching d'avis** et comparaison entre utilisateurs
 - **Défis ludiques** : "devine l'œuvre", "juge un classique à l'aveugle"
 
 ---
