@@ -1,14 +1,22 @@
-from dotenv import load_dotenv
-from pathlib import Path
+"""Configuration lue dans les variables d'environnement (voir `.env.example`)."""
+
 import os
+from pathlib import Path
 
-# Charger le .env à la racine du projet
-env_path = Path(__file__).resolve().parents[2] / ".env"
-load_dotenv(dotenv_path=env_path)
+from dotenv import load_dotenv
 
-# Variables principales
-APP_NAME = os.getenv("APP_NAME")
-APP_ENV = os.getenv("APP_ENV")
-FRONTEND_URL = os.getenv("FRONTEND_URL")
-DATABASE_URL = os.getenv("DATABASE_URL")
-OPENAI_API_KEY = os.getenv("OPENAI_API_KEY")
+# En local, un fichier `.env` à la racine du dépôt est chargé s'il existe.
+# Les variables déjà définies (docker compose, CI) restent prioritaires.
+_ROOT_ENV = Path(__file__).resolve().parents[3] / ".env"
+if _ROOT_ENV.is_file():
+    load_dotenv(_ROOT_ENV, override=False)
+
+DATABASE_URL = os.getenv("DATABASE_URL", "sqlite:///./rawview.db")
+
+CORS_ORIGINS = [
+    origin.strip()
+    for origin in os.getenv(
+        "CORS_ORIGINS", "http://localhost:5173,http://localhost:3000"
+    ).split(",")
+    if origin.strip()
+]

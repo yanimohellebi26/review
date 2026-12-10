@@ -1,33 +1,23 @@
-# docker-compose.yml
-
-version: '3.9'
-
 services:
   db:
-    image: postgres:14
-    container_name: rawview_postgres
+    image: postgres:16-alpine
     environment:
-      POSTGRES_USER: rawview_user
-      POSTGRES_PASSWORD: supersecretpassword
-      POSTGRES_DB: rawview_db
-    ports:
-      - "5432:5432"
+      POSTGRES_USER: ${POSTGRES_USER:-rawview}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-rawview}
+      POSTGRES_DB: ${POSTGRES_DB:-rawview}
     volumes:
       - pgdata:/var/lib/postgresql/data
 
   backend:
     build: ./backend
-    container_name: rawview_backend
-    command: uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
-    volumes:
-      - ./backend:/app
+    command: uvicorn app.main:app --host 0.0.0.0 --port 8000
     ports:
-      - "8000:8000"
+      - "${RAWVIEW_API_PORT:-8000}:8000"
     depends_on:
       - db
     environment:
-      - DATABASE_URL=postgresql://rawview_user:supersecretpassword@db:5432/rawview_db
-      - FRONTEND_URL=http://localhost:3000
+      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-rawview}:${POSTGRES_PASSWORD:-rawview}@db:5432/${POSTGRES_DB:-rawview}
+      CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:3000,http://localhost:5173}
 
 volumes:
   pgdata:
