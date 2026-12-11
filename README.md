@@ -1,5 +1,7 @@
 # RAWVIEW — avis culturels sans influence sociale
 
+[![CI](https://github.com/yanimohellebi26/review/actions/workflows/ci.yml/badge.svg)](https://github.com/yanimohellebi26/review/actions/workflows/ci.yml)
+
 Noter une œuvre **sans savoir laquelle**, puis seulement comparer avec les autres.
 
 RAWVIEW montre un extrait ou une description (un incipit, un tableau décrit, un film résumé)
@@ -82,6 +84,10 @@ cd frontend && npm ci && npm run dev
 pip install -r backend/requirements-dev.txt
 cd backend && pytest
 ```
+
+La CI GitHub Actions (`.github/workflows/ci.yml`) lance ruff et pytest, le lint, la
+vérification de types et le build de l'interface, puis `docker compose up` et le parcours
+complet à travers nginx.
 
 ## API
 
