@@ -14,6 +14,11 @@ Ensuite l'œuvre est révélée, avec la moyenne des autres, leurs avis et une a
 
 <sub>Captures de l'application lancée avec `docker compose up`, après trois avis.</sub>
 
+**Démo vidéo (70 s, sans son)** : [`docs/rawview-demo.mp4`](docs/rawview-demo.mp4) — trois œuvres notées
+à l'aveugle, la révélation, un signal « appel à la réputation » et le profil de critique.
+Enregistrée dans Chrome headless sur l'application lancée avec `docker compose up` ; les
+légendes sont ajoutées par le script d'enregistrement.
+
 ## Le parcours « avis à l'aveugle »
 
 ```mermaid

@@ -225,10 +225,12 @@
 				<div class="profil">
 					<h3>Ton profil de critique</h3>
 					<p>{monProfil.description}</p>
-					{#if monProfil.ecart_moyen !== null}
+					{#if monProfil.ecart_moyen !== null && monProfil.ecart_absolu_moyen !== null}
 						<p class="detail">
 							{monProfil.nb_comparables} avis comparés · écart moyen {signe(monProfil.ecart_moyen)}
-							point(s)
+							· écart absolu moyen {monProfil.ecart_absolu_moyen.toLocaleString('fr-FR', {
+								maximumFractionDigits: 2
+							})} (en points sur 10)
 						</p>
 					{:else}
 						<p class="detail">{monProfil.nb_comparables} avis comparable(s) sur 3 nécessaires.</p>
