@@ -8,7 +8,33 @@ RAWVIEW montre un extrait ou une description (un incipit, un tableau décrit, un
 sans titre, sans auteur et sans note publique. Tu donnes une note de 1 à 10 et quelques mots.
 Ensuite l'œuvre est révélée, avec la moyenne des autres, leurs avis et une analyse du tien.
 
+| 1. Noter sans savoir | 2. Révélation et comparaison |
+|---|---|
+| ![Une œuvre masquée : la description d'une pièce pour piano, sans titre ni auteur, une note de 1 à 10 et un champ de texte](docs/rawview-decouverte.png) | ![L'œuvre révélée : titre, ta note face à la moyenne des autres, ton du texte, signal « appel à la réputation » et profil de critique](docs/rawview-revelation.png) |
+
+<sub>Captures de l'application lancée avec `docker compose up`, après trois avis.</sub>
+
 ## Le parcours « avis à l'aveugle »
+
+```mermaid
+sequenceDiagram
+    actor U as Navigateur
+    participant W as nginx (SvelteKit statique)
+    participant A as API FastAPI
+    participant E as ai_engine
+    participant D as PostgreSQL
+    U->>W: GET /api/oeuvre/aleatoire?reviewer=id
+    W->>A: GET /oeuvre/aleatoire
+    A->>E: choisir_oeuvre(non notées, types déjà vus)
+    A-->>U: {id, type, indice} — ni titre, ni auteur, ni notes
+    U->>W: POST /api/avis/ {note, texte}
+    W->>A: POST /avis/
+    A->>E: analyser_sentiment + detecter_signaux
+    A->>D: enregistre l'avis (un seul par œuvre)
+    A->>D: avis des autres sur l'œuvre
+    A-->>U: œuvre révélée, moyenne des autres, écart, analyse
+```
+
 
 1. **Découvrir** : `GET /oeuvre/aleatoire` renvoie une œuvre que tu n'as pas encore notée,
    réduite à son type et à un indice. Le titre et les notes ne quittent pas le serveur.
