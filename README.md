@@ -2,6 +2,8 @@
 
 [![CI](https://github.com/yanimohellebi26/review/actions/workflows/ci.yml/badge.svg)](https://github.com/yanimohellebi26/review/actions/workflows/ci.yml)
 
+▶ **[Voir la démo vidéo (70 s)](docs/rawview-demo.mp4)** · ou la lancer en local : `docker compose up --build`
+
 Noter une œuvre **sans savoir laquelle**, puis seulement comparer avec les autres.
 
 RAWVIEW montre un extrait ou une description (un incipit, un tableau décrit, un film résumé)
