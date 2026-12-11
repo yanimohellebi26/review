@@ -1,43 +1,46 @@
-# RAWVIEW — Bias-Free Cultural Review Platform
+# RAWVIEW — Blind Cultural Reviews
 
 ## Tagline
-Review platform that eliminates social influence — you review blind first, compare later, while AI maps your cognitive biases.
+Rate a work without knowing what it is, then compare — the API keeps other people's scores hidden until you have rated.
 
 ## Description
-A full-stack cultural review platform that inverts the typical review experience: users submit their authentic first reaction before seeing any scores or opinions, then compare with the community. An NLP pipeline runs sentiment analysis, bias detection, and reviewer clustering. Built with SvelteKit + FastAPI, fully Dockerized with PostgreSQL.
+A full-stack cultural review platform that inverts the usual review experience: you rate an anonymised work
+(an excerpt or a description, no title, no author, no public score) before seeing anything else, then the work is
+revealed with the others' average, your gap to it and an analysis of your text. An explainable Python engine
+scores the tone of the review, flags social-influence cues in its wording and builds a reviewer profile from your
+blind-rating gaps. Built with SvelteKit + FastAPI, PostgreSQL, Docker Compose.
 
 ## Motivation
-Most review platforms amplify popular opinion. RAWVIEW prioritizes authentic first responses by enforcing a "blind first, compare later" flow, then uses AI to help users understand their own reviewing biases.
+Most review platforms surface popular opinion first. RAWVIEW protects the first impression by enforcing a
+"rate first, compare later" flow at the API level, then helps users see how their own judgement relates to
+everyone else's.
 
 ## Tech Stack
-- **Frontend**: SvelteKit 5, TypeScript
-- **Backend**: FastAPI, Python
-- **Database**: PostgreSQL
-- **AI/ML**: Hugging Face Transformers, spaCy, TextBlob, Sentence Transformers
-- **DevOps**: Docker Compose
+- **Frontend**: SvelteKit 2 (Svelte 5), TypeScript, static build served by nginx
+- **Backend**: FastAPI, Pydantic 2, SQLAlchemy 2
+- **Database**: PostgreSQL 16 (SQLite for local runs and tests)
+- **Analysis**: `ai_engine/`, plain Python — French sentiment lexicon, social-influence cues, reviewer profile
+- **DevOps**: Docker Compose with healthchecks, GitHub Actions (ruff, pytest, eslint, svelte-check, build, compose run)
 
 ## Key Features
-- "Blind first, compare later" enforced UI flow
-- NLP pipeline: sentiment analysis → bias detection → reviewer clustering → collaborative filtering
-- AI cognitive bias detection comparing language patterns to bias signatures
-- Full-stack Dockerized deployment with PostgreSQL persistence
-- Gamified challenges: "guess the work", "judge a classic blind"
+- "Rate first, compare later" enforced by the API (403 before rating, 409 on a second review)
+- Sentiment with negation, intensifiers and contrast ("mais"), returning the words behind the verdict
+- Social-influence cues: appeal to reputation, argument from authority, anti-hype stance, recognised work, rating at odds with the text
+- Reviewer profile (harsh, generous, singular, aligned, nuanced) from the gap between blind ratings and the others' average
+- Next work never already rated, favouring the least-rated type
+- Demo catalogue of 13 works (public-domain excerpts or written descriptions) with labelled example reviews
 
 ## Skills Demonstrated
-- SvelteKit full-stack development
-- NLP pipeline design (sentiment, bias detection, clustering)
-- Innovative UX design (behavioral flow enforcement)
-- Docker orchestration with persistence
-- Collaborative filtering and recommendation
+- Full-stack development with SvelteKit and FastAPI
+- Explainable, rule-based NLP without heavyweight models
+- Enforcing a product rule server-side, covered by tests
+- Docker Compose orchestration and CI that runs the real flow end to end
 
 ## Category
-`Web App` · `AI/ML` · `NLP` · `SvelteKit` · `Full-Stack`
+`Web App` · `NLP` · `SvelteKit` · `FastAPI` · `Full-Stack`
 
 ## Status
-In Progress
-
-## Complexity
-⭐⭐⭐⭐⭐ Advanced
+Working prototype (not deployed online; demo video in `docs/rawview-demo.mp4`)
 
 ## Links
 - GitHub: https://github.com/yanimohellebi26/review

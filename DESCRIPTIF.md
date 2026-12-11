@@ -1,21 +1,36 @@
-# RAWVIEW — A Disconnected Review Interface
+# RAWVIEW — Blind Cultural Reviews
 
 ## Description
 
-A cultural review platform engineered to eliminate social influence bias. You discover a film, book, or album completely blind — no star rating, no popular consensus, no friend endorsements — leave your own honest impression, and only then see how the community responded. The AI then maps your response pattern to detect cognitive biases in your reviewing habits.
+A cultural review platform built to keep social influence out of your first impression. You discover a work —
+a novel's opening line, a poem, a film, a painting or a piece of music described — with no title, no author and
+no public score. You rate it from 1 to 10 and say what you felt. Only then is the work revealed, with the average
+of the other reviews, your gap to it and an analysis of your own text.
 
 ## What it brings
 
-Most review platforms are designed to maximise engagement, which means surfacing popular opinion loudly. RAWVIEW inverts this: it prioritises your authentic first response before exposing you to social cues. Over time, the platform helps you understand your own reviewing biases — whether you're a contrarian, a hype follower, or a systematic critic — creating a more self-aware cultural consumption experience.
+Most review platforms show the crowd's verdict before you form your own. RAWVIEW inverts this: your rating comes
+first, the comparison second. Over several works, it shows how your blind ratings sit against everyone else's
+(harsher, more generous, singular or aligned) and points out when your wording leans on a work's reputation
+rather than on what you felt.
 
 ## How it works
 
-The SvelteKit frontend enforces a strict "blind first, compare later" flow — the UI physically prevents seeing community scores before submitting a review. The FastAPI backend runs NLP modules in sequence: sentiment analysis flags the emotional tone, bias detection compares your language patterns to established cognitive bias signatures, clustering groups similar reviewers, and a collaborative filter generates personalised recommendations based on taste similarity. Everything is containerised with Docker Compose for clean local development.
+The "rate first, compare later" rule is enforced by the FastAPI backend, not just the UI: other people's reviews
+of a work return 403 until you have rated it, and a second review of the same work is refused. Each review goes
+through `ai_engine/`, a dependency-free Python module: a weighted French sentiment lexicon (negation,
+intensifiers, extra weight after "mais"), lexical cues of social influence (appeal to reputation or authority,
+anti-hype stance, recognised work, rating at odds with the text) and a rule-based reviewer profile. The next work
+is never one you already rated and favours a type you have rated least. The SvelteKit frontend is a static
+single-page app served by nginx, which proxies the API; PostgreSQL stores the reviews. Everything starts with
+`docker compose up`.
 
 ## Status
 
-🔄 Core review flow and NLP modules complete — recommendation engine in active development.
+Working end to end: blind discovery, rating, reveal, comparison, analysis and profile, on a demo catalogue of
+13 works with clearly labelled example reviews. 36 pytest tests and a GitHub Actions CI that runs the full flow
+under Docker Compose. Not deployed online; a 70-second demo video is in `docs/`.
 
 ## Tech Stack
 
-`SvelteKit` · `FastAPI` · `Python` · `NLP` · `Hugging Face` · `Docker Compose` · `PostgreSQL`
+`SvelteKit` · `TypeScript` · `FastAPI` · `SQLAlchemy` · `PostgreSQL` · `Python` · `nginx` · `Docker Compose` · `pytest` · `GitHub Actions`
