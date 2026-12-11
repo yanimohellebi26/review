@@ -1,0 +1,174 @@
+{
+  "_note": "Catalogue de démonstration. Les extraits littéraires sont tirés d'œuvres du domaine public ; les autres indices sont des descriptions rédigées pour RAWVIEW. Les avis listés sous « exemples » sont fictifs, écrits pour amorcer la comparaison : l'interface les signale comme tels.",
+  "oeuvres": [
+    {
+      "id": "albatros",
+      "type": "poème",
+      "titre": "L'Albatros",
+      "auteur": "Charles Baudelaire",
+      "annee": 1857,
+      "indice": "« Souvent, pour s'amuser, les hommes d'équipage / Prennent des albatros, vastes oiseaux des mers, / Qui suivent, indolents compagnons de voyage, / Le navire glissant sur les gouffres amers. »",
+      "exemples": [
+        {"note": 9, "texte": "Très belle image, simple et puissante. Le rythme est magnifique."},
+        {"note": 7, "texte": "Joli, un peu scolaire mais l'image reste touchante."},
+        {"note": 8, "texte": "Des vers élégants, une mélancolie qui me parle."}
+      ]
+    },
+    {
+      "id": "demain-des-l-aube",
+      "type": "poème",
+      "titre": "Demain, dès l'aube…",
+      "auteur": "Victor Hugo",
+      "annee": 1856,
+      "indice": "« Demain, dès l'aube, à l'heure où blanchit la campagne, / Je partirai. Vois-tu, je sais que tu m'attends. / J'irai par la forêt, j'irai par la montagne. / Je ne puis demeurer loin de toi plus longtemps. »",
+      "exemples": [
+        {"note": 10, "texte": "Bouleversant. La marche devient une prière, c'est sublime."},
+        {"note": 8, "texte": "Très émouvant, une simplicité qui touche juste."},
+        {"note": 6, "texte": "Beau mais un peu trop solennel à mon goût."}
+      ]
+    },
+    {
+      "id": "swann",
+      "type": "livre",
+      "titre": "Du côté de chez Swann",
+      "auteur": "Marcel Proust",
+      "annee": 1913,
+      "indice": "Incipit : « Longtemps, je me suis couché de bonne heure. Parfois, à peine ma bougie éteinte, mes yeux se fermaient si vite que je n'avais pas le temps de me dire : “Je m'endors.” »",
+      "exemples": [
+        {"note": 8, "texte": "Une phrase hypnotique, envoûtante, on glisse dans le demi-sommeil."},
+        {"note": 4, "texte": "Lent et un peu lourd, j'ai décroché assez vite."},
+        {"note": 7, "texte": "Délicat et précis, mais il faut être disponible."}
+      ]
+    },
+    {
+      "id": "vingt-mille-lieues",
+      "type": "livre",
+      "titre": "Vingt mille lieues sous les mers",
+      "auteur": "Jules Verne",
+      "annee": 1870,
+      "indice": "Incipit : « L'année 1866 fut marquée par un événement bizarre, un phénomène inexpliqué et inexplicable que personne n'a sans doute oublié. »",
+      "exemples": [
+        {"note": 8, "texte": "Une ouverture captivante, on a tout de suite envie de savoir."},
+        {"note": 7, "texte": "Bon début de récit d'aventure, efficace."},
+        {"note": 6, "texte": "Intéressant mais le ton journalistique est un peu plat."}
+      ]
+    },
+    {
+      "id": "bovary",
+      "type": "livre",
+      "titre": "Madame Bovary",
+      "auteur": "Gustave Flaubert",
+      "annee": 1857,
+      "indice": "Incipit : « Nous étions à l'Étude, quand le Proviseur entra, suivi d'un nouveau habillé en bourgeois et d'un garçon de classe qui portait un grand pupitre. »",
+      "exemples": [
+        {"note": 7, "texte": "Une scène très juste, drôle et un peu cruelle."},
+        {"note": 5, "texte": "Ça ne m'accroche pas vraiment, c'est assez plat."},
+        {"note": 8, "texte": "Précis, ironique, on sent un regard."}
+      ]
+    },
+    {
+      "id": "gymnopedie",
+      "type": "musique",
+      "titre": "Gymnopédie n° 1",
+      "auteur": "Erik Satie",
+      "annee": 1888,
+      "indice": "Une pièce pour piano seul, d'environ trois minutes. Une main gauche qui balance deux accords, une mélodie lente et dépouillée au-dessus, presque sans développement.",
+      "exemples": [
+        {"note": 9, "texte": "Apaisant et lumineux, une épure parfaite."},
+        {"note": 6, "texte": "Joli fond sonore, mais un peu vide sur la durée."},
+        {"note": 8, "texte": "Très délicat, une mélancolie douce."}
+      ]
+    },
+    {
+      "id": "clair-de-lune",
+      "type": "musique",
+      "titre": "Clair de lune (Suite bergamasque)",
+      "auteur": "Claude Debussy",
+      "annee": 1905,
+      "indice": "Une pièce pour piano seul, environ cinq minutes. Début très doux et suspendu, harmonies flottantes, puis un passage plus animé en arpèges avant le retour au calme.",
+      "exemples": [
+        {"note": 9, "texte": "Envoûtant, des couleurs harmoniques magnifiques."},
+        {"note": 8, "texte": "Très beau, poétique, tout en nuances."},
+        {"note": 7, "texte": "Beau, même si le milieu m'a moins touché."}
+      ]
+    },
+    {
+      "id": "cinquieme",
+      "type": "musique",
+      "titre": "Symphonie n° 5",
+      "auteur": "Ludwig van Beethoven",
+      "annee": 1808,
+      "indice": "Une œuvre pour grand orchestre en quatre mouvements. Elle s'ouvre sur un motif de quatre notes martelées, repris et transformé tout au long de l'œuvre, jusqu'à un finale triomphal.",
+      "exemples": [
+        {"note": 9, "texte": "Puissant, une énergie folle du début à la fin."},
+        {"note": 7, "texte": "Impressionnant mais un peu pompeux par moments."},
+        {"note": 8, "texte": "Intense, le motif est obsédant, très réussi."}
+      ]
+    },
+    {
+      "id": "metropolis",
+      "type": "film",
+      "titre": "Metropolis",
+      "auteur": "Fritz Lang",
+      "annee": 1927,
+      "indice": "Un film muet en noir et blanc d'environ deux heures et demie. Dans une cité verticale, une élite vit dans des jardins suspendus tandis que des ouvriers font tourner des machines sous terre. Le fils du maître de la ville découvre ce monde d'en bas.",
+      "exemples": [
+        {"note": 9, "texte": "Visuellement grandiose, des décors fascinants."},
+        {"note": 6, "texte": "Impressionnant mais très long, avec des longueurs."},
+        {"note": 8, "texte": "Une vision puissante, le jeu est daté mais l'image reste magnifique."}
+      ]
+    },
+    {
+      "id": "voyage-lune",
+      "type": "film",
+      "titre": "Le Voyage dans la Lune",
+      "auteur": "Georges Méliès",
+      "annee": 1902,
+      "indice": "Un court métrage muet d'une quinzaine de minutes. Des savants en redingote construisent un obus géant, se font tirer jusqu'à la Lune, y rencontrent des habitants hostiles puis rentrent sur Terre. Décors peints et trucages de scène.",
+      "exemples": [
+        {"note": 8, "texte": "Drôle et inventif, un vrai plaisir naïf."},
+        {"note": 7, "texte": "Charmant, les trucages sont étonnants."},
+        {"note": 5, "texte": "Amusant mais vite répétitif."}
+      ]
+    },
+    {
+      "id": "temps-modernes",
+      "type": "film",
+      "titre": "Les Temps modernes",
+      "auteur": "Charlie Chaplin",
+      "annee": 1936,
+      "indice": "Un film presque muet d'environ une heure et demie. Un ouvrier à la chaîne, épuisé par la cadence, perd pied, enchaîne les petits boulots et les ennuis, et rencontre une jeune orpheline avec qui il rêve d'une vie simple.",
+      "exemples": [
+        {"note": 9, "texte": "Drôle et touchant à la fois, très juste."},
+        {"note": 8, "texte": "Des gags brillants et un fond émouvant."},
+        {"note": 7, "texte": "Bien, même si certains passages ont vieilli."}
+      ]
+    },
+    {
+      "id": "impression",
+      "type": "tableau",
+      "titre": "Impression, soleil levant",
+      "auteur": "Claude Monet",
+      "annee": 1872,
+      "indice": "Une huile sur toile d'environ 48 × 63 cm. Un port dans la brume, des silhouettes de barques en bleu sombre, un petit disque orange qui se reflète sur l'eau en touches rapides et visibles.",
+      "exemples": [
+        {"note": 8, "texte": "Lumineux et apaisant, une atmosphère très réussie."},
+        {"note": 5, "texte": "Joli mais assez flou, ça me laisse un peu froid."},
+        {"note": 9, "texte": "Une lumière magnifique, tout tient en quelques touches."}
+      ]
+    },
+    {
+      "id": "nuit-etoilee",
+      "type": "tableau",
+      "titre": "La Nuit étoilée",
+      "auteur": "Vincent van Gogh",
+      "annee": 1889,
+      "indice": "Une huile sur toile d'environ 74 × 92 cm. Un village endormi sous un ciel nocturne parcouru de tourbillons, des étoiles cernées de halos, un grand cyprès sombre au premier plan, en touches épaisses.",
+      "exemples": [
+        {"note": 10, "texte": "Fascinant, un ciel vivant et intense."},
+        {"note": 8, "texte": "Très beau, une énergie étonnante dans la matière."},
+        {"note": 6, "texte": "Fort mais un peu chargé pour moi."}
+      ]
+    }
+  ]
+}

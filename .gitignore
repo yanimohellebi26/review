@@ -46,7 +46,6 @@ npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 pnpm-debug.log*
-package-lock.json
 pnpm-lock.yaml
 yarn.lock
 bun.lock
@@ -58,7 +57,6 @@ frontend/npm-debug.log*
 frontend/yarn-debug.log*
 frontend/yarn-error.log*
 frontend/pnpm-debug.log*
-frontend/package-lock.json
 frontend/pnpm-lock.yaml
 frontend/yarn.lock
 frontend/bun.lock
@@ -142,3 +140,9 @@ coverage/
 *.msi
 *.deb
 *.rpm
+
+# Environnement local (dépendances installées hors venv, brouillons)
+.deps/
+.scratch/
+.pytest_cache/
+.ruff_cache/

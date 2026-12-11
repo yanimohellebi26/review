@@ -1,0 +1,8 @@
+# Contexte de build du backend = racine du dépôt : n'envoyer que l'utile.
+*
+!backend/requirements.txt
+!backend/app/
+!ai_engine/
+!data/
+**/__pycache__
+**/*.pyc

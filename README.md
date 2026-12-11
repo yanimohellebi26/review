@@ -1,84 +1,110 @@
-# RAWVIEW — Avis Culturels Sans Influence Sociale
+# RAWVIEW — avis culturels sans influence sociale
 
-Plateforme d'avis culturels **sans biais social** : découvrir une œuvre à l'aveugle, noter en toute sincérité, puis comparer intelligemment avec les autres.
+Noter une œuvre **sans savoir laquelle**, puis seulement comparer avec les autres.
 
-## Concept
+RAWVIEW montre un extrait ou une description (un incipit, un tableau décrit, un film résumé)
+sans titre, sans auteur et sans note publique. Tu donnes une note de 1 à 10 et quelques mots.
+Ensuite l'œuvre est révélée, avec la moyenne des autres, leurs avis et une analyse du tien.
 
-- **BlindReview** : donner un avis sans savoir ce que c'est (film, musique, livre…)
-- **Anti-hype** : détection des biais sociaux dans les critiques
-- **Matching d'avis** : comparer son ressenti à des profils similaires
-- **Recommandation humaine** : basée sur la diversité des points de vue
+## Le parcours « avis à l'aveugle »
 
+1. **Découvrir** : `GET /oeuvre/aleatoire` renvoie une œuvre que tu n'as pas encore notée,
+   réduite à son type et à un indice. Le titre et les notes ne quittent pas le serveur.
+2. **Noter** : `POST /avis/` enregistre ta note et ton texte, puis les analyse.
+3. **Comparer** : la même réponse révèle l'œuvre, la moyenne des autres avis, ton écart à
+   cette moyenne et les signaux repérés dans ton texte.
 
-- **Défis ludiques** : "devine l'œuvre", "juge un classique à l'aveugle"
+La règle « noter d'abord » est appliquée par l'API, pas seulement par l'interface :
+`GET /avis/summary/{id}` répond **403** tant que tu n'as pas noté l'œuvre, et un second avis
+sur la même œuvre est refusé (**409**). Pas de compte : le navigateur génère un identifiant
+anonyme, gardé dans `localStorage`.
 
----
+## Le moteur d'analyse (`ai_engine/`)
 
-## 🛠️ Stack technique
+Python standard uniquement : aucun modèle à télécharger, des résultats déterministes, et
+chaque verdict renvoie les mots qui l'expliquent.
 
-### Frontend (React)
-- React.js (Vite ou Create React App)
-- TailwindCSS + Shadcn UI
-- Axios
+| Module | Ce qu'il fait |
+|---|---|
+| `sentiment.py` | Ton de l'avis par lexique français pondéré : négation (« pas », « jamais », « peu »…) sur 3 mots, intensifieurs et atténuateurs, poids accru après « mais ». Score dans [-1, 1] et libellé (positif, négatif, mitigé, neutre). |
+| `bias_detection.py` | Signaux d'influence sociale dans le texte : appel à la réputation (« culte », « tout le monde »), argument d'autorité (« les critiques », « oscar »), posture anti-hype (« surcoté »), œuvre identifiée (« c'est sûrement »), et note en contradiction avec le ton du texte. |
+| `profil.py` | Profil de critique à partir de l'écart entre tes notes et la moyenne des autres (au moins 3 avis comparables) : exigeant, enthousiaste, singulier, aligné ou nuancé. |
+| `recommend.py` | Prochaine œuvre : jamais une œuvre déjà notée, en priorité un type que tu as peu noté. |
 
-### Backend (FastAPI)
-- FastAPI
-- PostgreSQL
-- Pydantic, SQLAlchemy / Tortoise ORM
+Ce sont des heuristiques lisibles, pas un modèle entraîné : elles ne prétendent pas
+diagnostiquer un biais, seulement signaler des indices dans le texte.
 
-### IA / NLP
-- HuggingFace Transformers
-- spaCy / TextBlob
-- Sentence Transformers (Matching)
+## Catalogue de démonstration
 
----
+`data/oeuvres.json` contient 13 œuvres (poèmes, livres, musique, films, tableaux). Les extraits
+littéraires viennent d'œuvres du domaine public ; les autres indices sont des descriptions
+rédigées pour le projet. Chaque œuvre est livrée avec trois **avis d'exemple fictifs**, pour
+que la comparaison ait un sens dès le premier lancement ; l'interface les marque « exemple ».
 
-## 📂 Arborescence du projet
+## Pile technique
 
-```
-rawview/
-├── frontend/           # React app
-├── backend/            # FastAPI app
-├── ai_engine/          # Moteur IA (analyse sentiment & biais)
-├── data/               # Œuvres anonymisées
-├── docs/               # Présentation, maquettes
-├── .env                # Variables d’environnement
-├── docker-compose.yml  # Déploiement fullstack
-└── README.md
-```
+- **Frontend** : SvelteKit 2 (Svelte 5, TypeScript), application monopage construite avec
+  `adapter-static` et servie par nginx, qui relaie `/api` vers le backend.
+- **Backend** : FastAPI, Pydantic 2, SQLAlchemy 2 ; PostgreSQL 16 avec Docker, SQLite en local.
+- **Analyse** : `ai_engine/`, Python 3.12 sans dépendance.
+- **Conteneurs** : Docker Compose (base, API, web) avec contrôles de santé.
 
----
+## Lancer le projet
 
-## 🛫 Lancement local
+### Avec Docker (recommandé)
 
-### Frontend
 ```bash
-cd frontend
-npm install
-npm start
+cp .env.example .env        # facultatif : mot de passe Postgres, ports
+docker compose up --build
 ```
 
-### Backend
+- Application : <http://localhost:3000>
+- API et documentation OpenAPI : <http://localhost:8000/docs>
+
+Au premier démarrage, l'API crée les tables et charge le catalogue. `docker compose down -v`
+arrête tout et efface la base.
+
+### Sans Docker
+
 ```bash
-cd backend
-source venv/bin/activate  # ou .\venv\Scripts\activate sur Windows
-uvicorn app.main:app --reload
+# API (SQLite par défaut, fichier backend/rawview.db)
+python -m venv .venv && source .venv/bin/activate
+pip install -r backend/requirements.txt
+cd backend && PYTHONPATH=.. uvicorn app.main:app --reload
+
+# Interface, dans un autre terminal (Vite relaie /api vers localhost:8000)
+cd frontend && npm ci && npm run dev
 ```
 
----
+### Tests
 
-## 📚 API disponible
+```bash
+pip install -r backend/requirements-dev.txt
+cd backend && pytest
+```
 
-| Méthode | URL                  | Description                        |
-|--------:|----------------------|------------------------------------|
-| POST    | `/avis/`             | Envoie un avis                     |
-| GET     | `/oeuvre/aleatoire`  | Récupère une œuvre masquée         |
-| GET     | `/avis/summary/{id}` | Résume les avis pour une œuvre     |
+## API
 
----
+| Méthode | URL | Description |
+|---|---|---|
+| GET | `/oeuvre/aleatoire?reviewer=<id>` | Une œuvre masquée, pas encore notée par `<id>` (404 quand tout est noté) |
+| POST | `/avis/` | Dépose un avis `{oeuvre_id, reviewer, note, texte}` et renvoie la révélation et l'analyse |
+| GET | `/avis/summary/{oeuvre_id}?reviewer=<id>` | Avis des autres sur l'œuvre — 403 si `<id>` ne l'a pas notée |
+| GET | `/profil/{reviewer}` | Profil de critique et historique |
+| GET | `/health` | État de l'API |
 
-## 👤 Auteur
-**Yani Mohellebi**  
-Site : [www.yanimohellebi.tech](https://www.yanimohellebi.tech)  
-Email : yanimohellebi@gmail.com
+## Arborescence
 
+```
+review/
+├── ai_engine/          # sentiment, signaux de biais, profil, recommandation
+├── backend/            # API FastAPI (app/), Dockerfile, tests
+├── data/oeuvres.json   # catalogue de démonstration
+├── frontend/           # SvelteKit, Dockerfile, configuration nginx
+├── docker-compose.yml
+└── .env.example
+```
+
+## Auteur
+
+**Yani Mohellebi** — [www.yanimohellebi.tech](https://www.yanimohellebi.tech) · yanimohellebi@gmail.com
