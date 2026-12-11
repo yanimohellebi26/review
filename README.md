@@ -137,6 +137,10 @@ review/
 └── .env.example
 ```
 
+## Licence
+
+Code sous licence [MIT](LICENSE). Les extraits littéraires du catalogue sont dans le domaine public.
+
 ## Auteur
 
 **Yani Mohellebi** — [www.yanimohellebi.tech](https://www.yanimohellebi.tech) · yanimohellebi@gmail.com
