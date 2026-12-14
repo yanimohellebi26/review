@@ -28,9 +28,11 @@ single-page app served by nginx, which proxies the API; PostgreSQL stores the re
 ## Status
 
 Working end to end: blind discovery, rating, reveal, comparison, analysis and profile, on a demo catalogue of
-13 works with clearly labelled example reviews. 36 pytest tests and a GitHub Actions CI that runs the full flow
-under Docker Compose. Not deployed online; a 70-second demo video is in `docs/`.
+13 works with clearly labelled example reviews. 39 pytest tests and a GitHub Actions CI that runs the full flow
+under Docker Compose. Live demo with no API key at <https://rawview-kappa.vercel.app>: the same code, with the
+static frontend and the FastAPI app in a Vercel Python function on an ephemeral SQLite database (reviews are not
+kept). A 70-second demo video is in `docs/`.
 
 ## Tech Stack
 
-`SvelteKit` · `TypeScript` · `FastAPI` · `SQLAlchemy` · `PostgreSQL` · `Python` · `nginx` · `Docker Compose` · `pytest` · `GitHub Actions`
+`SvelteKit` · `TypeScript` · `FastAPI` · `SQLAlchemy` · `PostgreSQL` · `Python` · `nginx` · `Docker Compose` · `Vercel` · `pytest` · `GitHub Actions`

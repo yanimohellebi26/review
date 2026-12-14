@@ -40,7 +40,9 @@ everyone else's.
 `Web App` · `NLP` · `SvelteKit` · `FastAPI` · `Full-Stack`
 
 ## Status
-Working prototype (not deployed online; demo video in `docs/rawview-demo.mp4`)
+Working prototype, deployed online with no API key (static SvelteKit + FastAPI in a Vercel function, ephemeral
+SQLite: reviews are not kept); demo video in `docs/rawview-demo.mp4`
 
 ## Links
+- Live demo: https://rawview-kappa.vercel.app
 - GitHub: https://github.com/yanimohellebi26/review
