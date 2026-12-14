@@ -1,11 +1,143 @@
-from fastapi import APIRouter
-from pydantic import BaseModel
+"""Parcours « avis à l'aveugle » : découvrir, noter, puis seulement comparer."""
+
+from collections import Counter
+from statistics import mean
+
+from fastapi import APIRouter, Depends, HTTPException, Path, Query, status
+from sqlalchemy import select
+from sqlalchemy.exc import IntegrityError
+from sqlalchemy.orm import Session
+
+from ai_engine import AvisProfil, calculer_profil, choisir_oeuvre
+from app.db.database import get_db
+from app.db.models import Avis, Oeuvre
+from app.schemas import (
+    REVIEWER_PATTERN,
+    AvisCommunaute,
+    AvisEntree,
+    Communaute,
+    OeuvreMasquee,
+    OeuvreRevelee,
+    Resume,
+    Revelation,
+)
+from app.services.analyse import analyser_avis
 
 router = APIRouter()
 
-class Avis(BaseModel):
-    texte: str
+NB_AVIS_AFFICHES = 5
 
-@router.post("/avis/")
-def recevoir_avis(avis: Avis):
-    pass
+
+def _communaute(db: Session, oeuvre_id: str, sauf: str) -> Communaute:
+    """Statistiques des autres avis sur l'œuvre (celui du demandeur exclu)."""
+    autres = list(
+        db.scalars(
+            select(Avis)
+            .where(Avis.oeuvre_id == oeuvre_id, Avis.reviewer != sauf)
+            .order_by(Avis.exemple, Avis.cree_le.desc())
+        )
+    )
+    return Communaute(
+        nb_avis=len(autres),
+        nb_exemples=sum(a.exemple for a in autres),
+        moyenne=round(mean(a.note for a in autres), 2) if autres else None,
+        sentiments=dict(Counter(a.sentiment_label for a in autres)),
+        signaux=dict(Counter(code for a in autres for code in a.signaux)),
+        avis=[
+            AvisCommunaute(note=a.note, texte=a.texte, sentiment=a.sentiment_label, exemple=a.exemple)
+            for a in autres[:NB_AVIS_AFFICHES]
+        ],
+    )
+
+
+def _revelee(o: Oeuvre) -> OeuvreRevelee:
+    return OeuvreRevelee(id=o.id, type=o.type, indice=o.indice, titre=o.titre, auteur=o.auteur, annee=o.annee)
+
+
+@router.get("/oeuvre/aleatoire", response_model=OeuvreMasquee, tags=["parcours"])
+def oeuvre_a_l_aveugle(
+    reviewer: str = Query(pattern=REVIEWER_PATTERN), db: Session = Depends(get_db)
+):
+    """Une œuvre pas encore notée, masquée : type et indice seulement."""
+    oeuvres = list(db.execute(select(Oeuvre.id, Oeuvre.type)).tuples())
+    deja = set(db.scalars(select(Avis.oeuvre_id).where(Avis.reviewer == reviewer)))
+    choix = choisir_oeuvre(oeuvres, deja)
+    if choix is None:
+        raise HTTPException(status.HTTP_404_NOT_FOUND, "Tu as noté toutes les œuvres du catalogue.")
+    o = db.get(Oeuvre, choix)
+    return OeuvreMasquee(id=o.id, type=o.type, indice=o.indice)
+
+
+@router.post("/avis/", response_model=Revelation, status_code=status.HTTP_201_CREATED, tags=["parcours"])
+def deposer_avis(entree: AvisEntree, db: Session = Depends(get_db)):
+    """Enregistre l'avis, l'analyse, puis révèle l'œuvre et l'avis des autres."""
+    oeuvre = db.get(Oeuvre, entree.oeuvre_id)
+    if oeuvre is None:
+        raise HTTPException(status.HTTP_404_NOT_FOUND, "Œuvre inconnue.")
+
+    analyse = analyser_avis(entree.texte, entree.note)
+    avis = Avis(
+        oeuvre_id=oeuvre.id, reviewer=entree.reviewer, note=entree.note, texte=entree.texte,
+        sentiment_score=analyse.sentiment["score"], sentiment_label=analyse.sentiment["label"],
+        signaux=analyse.codes,
+    )
+    db.add(avis)
+    try:
+        db.commit()
+    except IntegrityError:
+        db.rollback()
+        raise HTTPException(status.HTTP_409_CONFLICT, "Tu as déjà noté cette œuvre.") from None
+    db.refresh(avis)
+
+    communaute = _communaute(db, oeuvre.id, sauf=entree.reviewer)
+    ecart = round(entree.note - communaute.moyenne, 2) if communaute.moyenne is not None else None
+    return Revelation(
+        avis_id=avis.id,
+        note=avis.note,
+        analyse={"sentiment": analyse.sentiment, "signaux": analyse.signaux},
+        oeuvre=_revelee(oeuvre),
+        communaute=communaute,
+        ecart=ecart,
+    )
+
+
+@router.get("/avis/summary/{oeuvre_id}", response_model=Resume, tags=["parcours"])
+def resume_des_avis(
+    oeuvre_id: str,
+    reviewer: str = Query(pattern=REVIEWER_PATTERN),
+    db: Session = Depends(get_db),
+):
+    """Avis de la communauté — seulement après avoir soi-même noté l'œuvre."""
+    oeuvre = db.get(Oeuvre, oeuvre_id)
+    if oeuvre is None:
+        raise HTTPException(status.HTTP_404_NOT_FOUND, "Œuvre inconnue.")
+    a_note = db.scalar(
+        select(Avis.id).where(Avis.oeuvre_id == oeuvre_id, Avis.reviewer == reviewer)
+    )
+    if a_note is None:
+        raise HTTPException(
+            status.HTTP_403_FORBIDDEN,
+            "Note l'œuvre à l'aveugle avant de voir l'avis des autres.",
+        )
+    return Resume(oeuvre=_revelee(oeuvre), communaute=_communaute(db, oeuvre_id, sauf=reviewer))
+
+
+@router.get("/profil/{reviewer}", tags=["profil"])
+def profil(
+    reviewer: str = Path(pattern=REVIEWER_PATTERN), db: Session = Depends(get_db)
+):
+    """Ton profil de critique : écart de tes notes à l'aveugle avec celles des autres."""
+    mes_avis = list(
+        db.scalars(select(Avis).where(Avis.reviewer == reviewer).order_by(Avis.cree_le))
+    )
+    elements, historique = [], []
+    for a in mes_avis:
+        autres = list(
+            db.scalars(select(Avis.note).where(Avis.oeuvre_id == a.oeuvre_id, Avis.reviewer != reviewer))
+        )
+        moyenne = round(mean(autres), 2) if autres else None
+        elements.append(AvisProfil(note=a.note, moyenne_autres=moyenne, signaux=tuple(a.signaux)))
+        historique.append(
+            {"oeuvre": a.oeuvre.titre, "type": a.oeuvre.type, "note": a.note, "moyenne_autres": moyenne}
+        )
+    return {**calculer_profil(elements), "historique": historique}

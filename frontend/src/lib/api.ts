@@ -1,0 +1,80 @@
+// Client de l'API RAWVIEW. Par défaut, même origine via /api (proxy nginx ou Vite).
+const BASE = (import.meta.env.VITE_API_URL as string | undefined)?.replace(/\/$/, '') || '/api';
+
+export type OeuvreMasquee = { id: string; type: string; indice: string };
+export type OeuvreRevelee = OeuvreMasquee & { titre: string; auteur: string; annee: number | null };
+
+export type Terme = { terme: string; poids: number };
+export type Signal = { code: string; libelle: string; explication: string; indices: string[] };
+
+export type Communaute = {
+	nb_avis: number;
+	nb_exemples: number;
+	moyenne: number | null;
+	sentiments: Record<string, number>;
+	signaux: Record<string, number>;
+	avis: { note: number; texte: string; sentiment: string; exemple: boolean }[];
+};
+
+export type Revelation = {
+	avis_id: number;
+	note: number;
+	analyse: {
+		sentiment: { score: number; label: string; termes: Terme[] };
+		signaux: Signal[];
+	};
+	oeuvre: OeuvreRevelee;
+	communaute: Communaute;
+	ecart: number | null;
+};
+
+export type Profil = {
+	nb_avis: number;
+	nb_comparables: number;
+	note_moyenne: number | null;
+	ecart_moyen: number | null;
+	ecart_absolu_moyen: number | null;
+	profil: string;
+	description: string;
+	signaux_frequents: { code: string; nb: number }[];
+};
+
+export class ApiError extends Error {
+	constructor(
+		public status: number,
+		message: string
+	) {
+		super(message);
+	}
+}
+
+async function appel<T>(chemin: string, init?: RequestInit): Promise<T> {
+	const reponse = await fetch(`${BASE}${chemin}`, {
+		...init,
+		headers: { 'Content-Type': 'application/json', ...(init?.headers ?? {}) }
+	});
+	if (!reponse.ok) {
+		let message = `Erreur ${reponse.status}`;
+		try {
+			const corps = await reponse.json();
+			if (typeof corps.detail === 'string') message = corps.detail;
+		} catch {
+			/* corps non JSON */
+		}
+		throw new ApiError(reponse.status, message);
+	}
+	return reponse.json() as Promise<T>;
+}
+
+export const oeuvreAleatoire = (reviewer: string) =>
+	appel<OeuvreMasquee>(`/oeuvre/aleatoire?reviewer=${encodeURIComponent(reviewer)}`);
+
+export const deposerAvis = (avis: {
+	oeuvre_id: string;
+	reviewer: string;
+	note: number;
+	texte: string;
+}) => appel<Revelation>('/avis/', { method: 'POST', body: JSON.stringify(avis) });
+
+export const profil = (reviewer: string) =>
+	appel<Profil>(`/profil/${encodeURIComponent(reviewer)}`);

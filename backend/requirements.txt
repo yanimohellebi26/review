@@ -1,0 +1,8 @@
+# Dépendances d'exécution du backend RAWVIEW (API + moteur d'analyse).
+# Versions fixées : mettre à jour volontairement, puis relancer les tests.
+fastapi==0.138.1
+pydantic==2.13.4
+uvicorn==0.49.0
+sqlalchemy==2.0.51
+psycopg[binary]==3.3.4
+python-dotenv==1.2.2

@@ -1,0 +1,17 @@
+# Envoyé à Vercel : l'interface, l'API, le moteur et le catalogue. Le reste reste ici.
+.deps/
+.scratch/
+.ruff_cache/
+**/.pytest_cache/
+**/__pycache__/
+**/node_modules/
+frontend/build/
+frontend/.svelte-kit/
+docs/
+fiche-portfolio/
+PLAN_PORTFOLIO.md
+.env
+.env.*
+!.env.example
+.vercel/
+*.db
