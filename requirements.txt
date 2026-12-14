@@ -1,0 +1,7 @@
+# Dépendances de la fonction Python de la démo Vercel (api/index.py).
+# Vercel ne lit pas les inclusions `-r` : mêmes versions que backend/requirements.txt,
+# sans le pilote PostgreSQL ni uvicorn (inutiles sur Vercel). Vérifié par backend/tests/test_vercel.py.
+fastapi==0.138.1
+pydantic==2.13.4
+sqlalchemy==2.0.51
+python-dotenv==1.2.2

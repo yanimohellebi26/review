@@ -24,7 +24,7 @@ jobs:
           cache: pip
           cache-dependency-path: backend/requirements*.txt
       - run: pip install -r backend/requirements-dev.txt
-      - run: ruff check ai_engine backend
+      - run: ruff check ai_engine backend api
       - run: pytest
         working-directory: backend
 

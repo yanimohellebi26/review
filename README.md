@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/yanimohellebi26/review/actions/workflows/ci.yml/badge.svg)](https://github.com/yanimohellebi26/review/actions/workflows/ci.yml)
 
-▶ **[Voir la démo vidéo (70 s)](docs/rawview-demo.mp4)** · ou la lancer en local : `docker compose up --build`
+▶ **Démo en ligne : <https://rawview-kappa.vercel.app>** · [démo vidéo (70 s)](docs/rawview-demo.mp4) · en local : `docker compose up --build`
 
 Noter une œuvre **sans savoir laquelle**, puis seulement comparer avec les autres.
 
@@ -83,6 +83,21 @@ que la comparaison ait un sens dès le premier lancement ; l'interface les marqu
 - **Backend** : FastAPI, Pydantic 2, SQLAlchemy 2 ; PostgreSQL 16 avec Docker, SQLite en local.
 - **Analyse** : `ai_engine/`, Python 3.12 sans dépendance.
 - **Conteneurs** : Docker Compose (base, API, web) avec contrôles de santé.
+- **Démo en ligne** : Vercel, l'interface statique et l'API dans une fonction Python
+  (`api/index.py`, `vercel.json`).
+
+## Démo en ligne
+
+<https://rawview-kappa.vercel.app> fait tourner le même code que `docker compose`, sans
+clé ni service externe : l'interface est servie en statique et l'API FastAPI tourne dans une
+fonction Python Vercel sous `/api`. La base est un fichier SQLite créé dans `/tmp` et
+rempli avec le catalogue au démarrage de l'instance. Elle est donc **éphémère** : tes avis
+disparaissent quand l'instance s'arrête, et le profil peut repartir de zéro d'une visite à
+l'autre. Pour une base persistante, lance le projet avec Docker.
+
+```bash
+npx vercel deploy --prod   # build de l'interface + fonction api/index.py
+```
 
 ## Lancer le projet
 
@@ -137,10 +152,12 @@ complet à travers nginx.
 ```
 review/
 ├── ai_engine/          # sentiment, signaux de biais, profil, recommandation
+├── api/index.py        # point d'entrée de la démo Vercel (API sous /api)
 ├── backend/            # API FastAPI (app/), Dockerfile, tests
 ├── data/oeuvres.json   # catalogue de démonstration
 ├── frontend/           # SvelteKit, Dockerfile, configuration nginx
 ├── docker-compose.yml
+├── vercel.json         # build de l'interface et routage /api pour Vercel
 └── .env.example
 ```
 
