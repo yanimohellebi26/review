@@ -33,7 +33,7 @@ sequenceDiagram
     U->>W: GET /api/oeuvre/aleatoire?reviewer=id
     W->>A: GET /oeuvre/aleatoire
     A->>E: choisir_oeuvre(non notées, types déjà vus)
-    A-->>U: {id, type, indice} — ni titre, ni auteur, ni notes
+    A-->>U: {id opaque, type, indice} — ni titre, ni auteur, ni notes
     U->>W: POST /api/avis/ {note, texte}
     W->>A: POST /avis/
     A->>E: analyser_sentiment + detecter_signaux
@@ -44,7 +44,9 @@ sequenceDiagram
 
 
 1. **Découvrir** : `GET /oeuvre/aleatoire` renvoie une œuvre que tu n'as pas encore notée,
-   réduite à son type et à un indice. Le titre et les notes ne quittent pas le serveur.
+   réduite à un identifiant opaque, un type et un indice. L'API n'envoie le titre, l'auteur et
+   les notes qu'après ton avis. L'extrait, lui, peut en dire long : celui de *L'Albatros*
+   contient le mot.
 2. **Noter** : `POST /avis/` enregistre ta note et ton texte, puis les analyse.
 3. **Comparer** : la même réponse révèle l'œuvre, la moyenne des autres avis, ton écart à
    cette moyenne et les signaux repérés dans ton texte.
