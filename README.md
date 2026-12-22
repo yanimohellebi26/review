@@ -64,12 +64,46 @@ chaque verdict renvoie les mots qui l'expliquent.
 | Module | Ce qu'il fait |
 |---|---|
 | `sentiment.py` | Ton de l'avis par lexique français pondéré : négation (« pas », « jamais », « peu »…) sur 3 mots, intensifieurs et atténuateurs, poids accru après « mais ». Score dans [-1, 1] et libellé (positif, négatif, mitigé, neutre). |
-| `bias_detection.py` | Signaux d'influence sociale dans le texte : appel à la réputation (« culte », « tout le monde »), argument d'autorité (« les critiques », « oscar »), posture anti-hype (« surcoté »), œuvre identifiée (« c'est sûrement »), et note en contradiction avec le ton du texte. |
+| `bias_detection.py` | Signaux d'influence sociale dans le texte : appel à la réputation (« un film culte »), argument d'autorité (« les critiques », « primé à Cannes »), posture anti-hype (« surcoté »), œuvre identifiée (« c'est sûrement du Debussy »), et note en contradiction avec le ton du texte. |
 | `profil.py` | Profil de critique à partir de l'écart entre tes notes et la moyenne des autres (au moins 3 avis comparables) : exigeant, enthousiaste, singulier, aligné ou nuancé. |
 | `recommend.py` | Prochaine œuvre : jamais une œuvre déjà notée, en priorité un type que tu as peu noté. |
 
 Ce sont des heuristiques lisibles, pas un modèle entraîné : elles ne prétendent pas
 diagnostiquer un biais, seulement signaler des indices dans le texte.
+
+### Précision des signaux d'influence sociale
+
+Un mot isolé trompe : « en prime » n'est pas une récompense, « du déjà vu » veut dire cliché,
+« la critique sociale » n'est pas la presse. Les règles de `bias_detection.py` exigent donc un
+contexte. Leur précision a été mesurée sur de vrais avis, ceux du
+[jeu Allociné](https://huggingface.co/datasets/tblard/allocine) (licence MIT) :
+
+| Catégorie | Déclenchements (40 000 avis) | Annotés | Justes | Précision | IC 95 % |
+|---|---:|---:|---:|---:|---:|
+| Appel à la réputation | 798 | 60 | 46 | 77 % | 65–86 % |
+| Argument d'autorité | 827 | 60 | 52 | 87 % | 76–93 % |
+| Posture anti-hype | 81 | 60 | 45 | 75 % | 63–84 % |
+| Œuvre identifiée | 124 | 60 | 40 | 67 % | 54–77 % |
+
+**Protocole.** 60 déclenchements par catégorie, tirés au hasard parmi ceux des 40 000 premiers
+avis de la partie *train*. Les règles avaient été réglées sur d'autres avis (*validation* et *test*).
+Les extraits, les verdicts et la consigne sont versionnés : `evaluation/annotations_signaux.json`
+et `evaluation/signaux.py`.
+
+**Limites.**
+
+- L'annotation a été faite par un agent d'IA (Claude), le même qui a écrit les règles, et non par
+  une personne ; il n'y a pas eu de second annotateur. En cas de doute, le signal est compté faux.
+- Seule la précision est mesurée. Les signaux manqués (le rappel) ne sont pas connus.
+- Les avis Allociné portent sur des films connus et choisis par leur auteur, alors que RAWVIEW
+  fait noter à l'aveugle : ces chiffres ne se transposent pas tels quels.
+- L'erreur la plus fréquente est un extrait qui parle d'une autre œuvre que celle notée (« adapté
+  d'un roman célèbre ») ; pour « œuvre identifiée », c'est une simple comparaison (« on dirait du Godard »).
+
+```bash
+pip install -r evaluation/requirements.txt
+python evaluation/signaux.py precision   # refait ce tableau depuis les annotations
+```
 
 ## Catalogue de démonstration
 
@@ -157,6 +191,7 @@ review/
 ├── api/index.py        # point d'entrée de la démo Vercel (API sous /api)
 ├── backend/            # API FastAPI (app/), Dockerfile, tests
 ├── data/oeuvres.json   # catalogue de démonstration
+├── evaluation/         # mesures sur le jeu Allociné (hors application)
 ├── frontend/           # SvelteKit, Dockerfile, configuration nginx
 ├── docker-compose.yml
 ├── vercel.json         # build de l'interface et routage /api pour Vercel
