@@ -18,8 +18,8 @@ rather than on what you felt.
 
 The "rate first, compare later" rule is enforced by the FastAPI backend, not just the UI: other people's reviews
 of a work return 403 until you have rated it, and a second review of the same work is refused. Each review goes
-through `ai_engine/`, a dependency-free Python module: a weighted French sentiment lexicon (negation,
-intensifiers, extra weight after "mais"), lexical cues of social influence (appeal to reputation or authority,
+through `ai_engine/`, a dependency-free Python module: a linear tone model (one weight per French word, learned
+offline on Allociné reviews and exported to JSON, plus negation, intensifiers and extra weight after "mais"), contextual cues of social influence (appeal to reputation or authority,
 anti-hype stance, recognised work, rating at odds with the text) and a rule-based reviewer profile. The next work
 is never one you already rated and favours a type you have rated least. The SvelteKit frontend is a static
 single-page app served by nginx, which proxies the API; PostgreSQL stores the reviews. Everything starts with
@@ -28,7 +28,9 @@ single-page app served by nginx, which proxies the API; PostgreSQL stores the re
 ## Status
 
 Working end to end: blind discovery, rating, reveal, comparison, analysis and profile, on a demo catalogue of
-13 works with clearly labelled example reviews. 39 pytest tests and a GitHub Actions CI that runs the full flow
+13 works with clearly labelled example reviews. The tone engine
+reaches 92.0% accuracy on the 20,000 Allociné test reviews (65.8% for the hand-written lexicon it replaced, 93.4% for
+TF-IDF with logistic regression); the precision of each social-influence cue is reported in the README. 76 pytest tests and a GitHub Actions CI that runs the full flow
 under Docker Compose. Live demo with no API key at <https://rawview-kappa.vercel.app>: the same code, with the
 static frontend and the FastAPI app in a Vercel Python function on an ephemeral SQLite database (reviews are not
 kept). A 70-second demo video is in `docs/`.

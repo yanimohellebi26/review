@@ -19,12 +19,12 @@ everyone else's.
 - **Frontend**: SvelteKit 2 (Svelte 5), TypeScript, static build served by nginx
 - **Backend**: FastAPI, Pydantic 2, SQLAlchemy 2
 - **Database**: PostgreSQL 16 (SQLite for local runs and tests)
-- **Analysis**: `ai_engine/`, plain Python — French sentiment lexicon, social-influence cues, reviewer profile
+- **Analysis**: `ai_engine/`, plain Python — linear tone model with exported weights, social-influence cues, reviewer profile; evaluated with scikit-learn on Allociné
 - **DevOps**: Docker Compose with healthchecks, GitHub Actions (ruff, pytest, eslint, svelte-check, build, compose run)
 
 ## Key Features
 - "Rate first, compare later" enforced by the API (403 before rating, 409 on a second review)
-- Sentiment with negation, intensifiers and contrast ("mais"), returning the words behind the verdict
+- Tone with negation, intensifiers and contrast ("mais"), returning the words behind the verdict: 92.0% accuracy on 20,000 Allociné test reviews (65.8% for the former hand-written lexicon)
 - Social-influence cues: appeal to reputation, argument from authority, anti-hype stance, recognised work, rating at odds with the text
 - Reviewer profile (harsh, generous, singular, aligned, nuanced) from the gap between blind ratings and the others' average
 - Next work never already rated, favouring the least-rated type
@@ -32,7 +32,7 @@ everyone else's.
 
 ## Skills Demonstrated
 - Full-stack development with SvelteKit and FastAPI
-- Explainable, rule-based NLP without heavyweight models
+- Explainable NLP without heavyweight models, measured against baselines on a public dataset
 - Enforcing a product rule server-side, covered by tests
 - Docker Compose orchestration and CI that runs the real flow end to end
 
