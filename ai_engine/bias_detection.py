@@ -59,7 +59,6 @@ _OEUVRE = (
 _ETRE = r"(?:est|etait|reste|restera|demeure|devenue?|deviendra)(?: (?:deja|si|tres|aussi|tellement|bien))?"
 # « le remake du film culte de… » parle d'une autre œuvre que celle qu'on note.
 _PAS_UNE_AUTRE = r"(?<!\bdu )(?<!\bau )(?<!\bde la )(?<!\bd autres )(?<!\bni un )"
-_PRIX = r"(?:oscar|cesar|palme|prix nobel|nobel|goncourt|golden globe|lion d or|ours d or)"
 _SUCCES = r"(?:engouement|enthousiasme|succes|unanimite|eloges|hype|battage|buzz)"
 
 CATEGORIES: dict[str, dict] = {
@@ -100,7 +99,7 @@ CATEGORIES: dict[str, dict] = {
             _regle(r"(?:par|aupres de|engouement de|chouchou de|eloges de) la critique(?! (?:de|du|des|d|sociale))"),
             _regle(r"la critique et le public|le public et la critique"),
             _regle(r"(?:selon|d apres|pour) les (?:experts|specialistes)|les (?:experts|specialistes) (?:disent|s accordent)"),
-            _regle(rf"(?:l|un|son|aux) oscars?|(?:des|aux|les|\d+|deux|trois|quatre|cinq|d) (?:oscars|cesars)(?! (?:de l|du ridicule|du pire))"),
+            _regle(r"(?:l|un|son|aux) oscars?|(?:des|aux|les|\d+|deux|trois|quatre|cinq|d) (?:oscars|cesars)(?! (?:de l|du ridicule|du pire))"),
             _regle(r"cesars? (?:du|de la|des) (?:meilleure?s?|film|scenario|public)|(?:un|son|le) cesar (?:pour|merite)"),
             _regle(r"palme d or(?! (?:de|du|des|a|pour))"),
             _regle(r"(?:eue?|recue?|obtenue?|gagnee?|remportee?|decrochee?|meritee?) (?:\w+ )?(?:la|une|sa) palme"),
@@ -158,6 +157,9 @@ CATEGORIES: dict[str, dict] = {
 }
 
 
+# Ton assez marqué pour contredire une note très haute ou très basse.
+SEUIL_TON = 0.5
+
 _FIN_DE_PHRASE = re.compile(r"[.!?;:\n…]")
 
 
@@ -214,7 +216,7 @@ def detecter_signaux(texte: str, note: int | None = None, score_sentiment: float
             signaux.append(Signal(code, cat["libelle"], cat["explication"], trouves))
 
     if note is not None and score_sentiment is not None:
-        if (note >= 8 and score_sentiment <= -0.3) or (note <= 3 and score_sentiment >= 0.3):
+        if (note >= 8 and score_sentiment <= -SEUIL_TON) or (note <= 3 and score_sentiment >= SEUIL_TON):
             signaux.append(
                 Signal(
                     "incoherence",

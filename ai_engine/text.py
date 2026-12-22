@@ -3,6 +3,7 @@
 import re
 import unicodedata
 from dataclasses import dataclass
+from functools import lru_cache
 
 # Une suite de lettres ou de chiffres ; l'apostrophe sépare : « l'ennui » donne « l » + « ennui ».
 _MOT_RE = re.compile(r"[^\W_]+")
@@ -18,6 +19,7 @@ class Mot:
     fin: int
 
 
+@lru_cache(maxsize=50_000)
 def normaliser(texte: str) -> str:
     """Minuscules, sans accents ni ligatures, apostrophes typographiques unifiées."""
     texte = texte.translate(_LIGATURES).lower().replace("’", "'").replace("`", "'")

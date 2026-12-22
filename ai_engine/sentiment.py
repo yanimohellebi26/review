@@ -1,85 +1,82 @@
-"""Analyse de sentiment d'un avis en français, par lexique pondéré.
+"""Ton d'un avis en français, par modèle linéaire lisible.
 
-Méthode volontairement simple et explicable (pas de modèle à télécharger) :
-- un lexique de mots et d'expressions polarisés, avec un poids de 1 à 3 ;
-- la négation (« pas », « jamais », « aucun »…) inverse et atténue les
-  trois mots suivants ;
-- les intensifieurs (« très », « vraiment ») amplifient, les atténuateurs
-  (« assez », « un peu ») réduisent ;
-- après « mais », la suite du texte compte davantage que ce qui précède.
+Chaque mot a un poids, positif ou négatif, appris sur des avis Allociné
+(`evaluation/ton.py`) et exporté dans `poids_sentiment.json`. Ici, plus aucun
+apprentissage ni dépendance : on additionne des poids.
 
-Le score final est ramené dans [-1, 1] ; les termes retenus sont renvoyés
-pour que l'utilisateur voie d'où vient le verdict.
+- la négation (« pas », « sans », « aucun »…) marque les deux mots pleins
+  suivants, jusqu'à la ponctuation. « pas beau » a son propre poids, auquel s'ajoute
+  une part inversée de celui de « beau » : une négation rare garde ainsi le bon sens ;
+- les intensifieurs (« très ») amplifient, les atténuateurs (« assez », « un peu »)
+  réduisent ;
+- après le dernier « mais », le texte compte davantage que ce qui précède.
+
+Le score est dans [-1, 1]. Chaque terme est renvoyé avec sa contribution : le score
+ne dépend que de leur somme.
 """
 
+import json
+import re
+import unicodedata
 from dataclasses import dataclass, field
-from math import sqrt
+from math import sqrt, tanh
+from pathlib import Path
 
-from .text import tokeniser
-
-POSITIFS: dict[str, float] = {
-    # sensations fortes
-    "magnifique": 3, "sublime": 3, "superbe": 3, "splendide": 3, "grandiose": 3,
-    "bouleversant": 3, "bouleversante": 3, "inoubliable": 3, "merveilleux": 3,
-    "merveilleuse": 3, "genial": 3, "geniale": 3, "excellent": 3, "excellente": 3,
-    "chef d oeuvre": 3, "coup de coeur": 3, "adore": 3, "adoree": 3,
-    # appréciation
-    "beau": 2, "belle": 2, "beaux": 2, "belles": 2, "beaute": 2,
-    "emouvant": 2, "emouvante": 2, "touchant": 2, "touchante": 2,
-    "poignant": 2, "poignante": 2, "fascinant": 2, "fascinante": 2,
-    "captivant": 2, "captivante": 2, "passionnant": 2, "passionnante": 2,
-    "brillant": 2, "brillante": 2, "remarquable": 2, "reussi": 2, "reussie": 2,
-    "puissant": 2, "puissante": 2, "lumineux": 2, "lumineuse": 2,
-    "envoutant": 2.5, "envoutante": 2.5, "harmonieux": 2, "harmonieuse": 2,
-    "maitrise": 2, "maitrisee": 2, "aime": 2, "plu": 2, "plaisir": 2,
-    "recommande": 2, "reussite": 2,
-    # nuances positives
-    "interessant": 1.5, "interessante": 1.5, "poetique": 1.5, "intense": 1.5,
-    "elegant": 1.5, "elegante": 1.5, "delicat": 1.5, "delicate": 1.5,
-    "subtil": 1.5, "subtile": 1.5, "apaisant": 1.5, "apaisante": 1.5,
-    "drole": 1.5, "emotion": 1.5, "emotions": 1.5, "original": 1, "originale": 1,
-    "bien": 1, "bon": 1, "bonne": 1, "vivant": 1, "vivante": 1, "juste": 1,
-    "pas mal": 1,
-}
-
-NEGATIFS: dict[str, float] = {
-    "ennuyeux": 3, "ennuyeuse": 3, "mauvais": 3, "mauvaise": 3, "nul": 3,
-    "nulle": 3, "mediocre": 3, "horrible": 3, "affreux": 3, "affreuse": 3,
-    "insupportable": 3, "deteste": 3, "perte de temps": 3, "aucun interet": 3,
-    "ennui": 2.5, "ennuye": 2.5, "ennuyee": 2.5, "decevant": 2.5,
-    "decevante": 2.5, "decu": 2.5, "decue": 2.5, "deception": 2.5,
-    "pretentieux": 2.5, "pretentieuse": 2.5, "ridicule": 2.5, "penible": 2.5,
-    "sans interet": 2.5,
-    "plat": 2, "plate": 2, "fade": 2, "rate": 2, "ratee": 2, "pompeux": 2,
-    "pompeuse": 2, "incomprehensible": 2, "agacant": 2, "agacante": 2,
-    "vide": 2, "creux": 2, "creuse": 2, "inutile": 2,
-    "lourd": 1.5, "lourde": 1.5, "confus": 1.5, "confuse": 1.5,
-    "longueurs": 1.5, "cliche": 1.5, "cliches": 1.5, "faible": 1.5,
-    "pas terrible": 1.5, "kitsch": 1,
-}
+from .text import normaliser
 
 NEGATEURS = {"pas", "jamais", "aucun", "aucune", "rien", "ni", "sans", "guere"}
+# « j'aime pas » (oral) : ces mots nient aussi le mot placé juste avant.
+NEGATEURS_POSTPOSES = {"pas", "jamais", "guere"}
 INTENSIFIEURS = {
     "tres", "vraiment", "tellement", "extremement", "profondement",
-    "absolument", "totalement", "si", "super", "trop", "hyper", "incroyablement",
+    "absolument", "totalement", "super", "hyper", "incroyablement",
 }
 ATTENUATEURS = {"assez", "plutot", "moyennement", "relativement"}
+MOTS_VIDES = set(
+    "un une le la les l d de du des a au aux et en y ce c cet cette ces ca n ne est sont etait "
+    "tout tous toute plus me m se s je j il elle on nous vous ils elles qu que qui mais ou "
+    "ai as ont avons avait etre avoir suis cela ca comme si meme deux trois quatre cinq environ "
+    "son sa ses mon ma mes par pour dans sur avec".split()
+)
+# Mots de la fiche technique ou de la note, propres aux avis de films : « 90 minutes »
+# n'est pas un reproche, même si les avis négatifs comptent souvent les minutes.
+HORS_SUJET = {
+    "film", "films", "minute", "minutes", "heure", "heures", "etoile", "etoiles", "note",
+    "notes", "dvd", "salle", "cinema",
+}
 
-FENETRE_NEGATION = 3
-FACTEUR_NEGATION = -0.75
+# Réglés sur la partie validation d'Allociné.
+FENETRE_NEGATION = 2
+PART_INVERSEE = 0.75
 FACTEUR_INTENSITE = 1.5
 FACTEUR_ATTENUATION = 0.6
-# Normalisation à la VADER : s / sqrt(s² + alpha)
-ALPHA = 15.0
+POIDS_AVANT_MAIS, POIDS_APRES_MAIS = 0.5, 1.5
+
+# « neutre » : aucun mot ne pèse vraiment, ou le score reste près de zéro.
+POIDS_NOTABLE = 0.6
+SEUIL_NEUTRE = 0.2
+# « mitigé » : les deux camps pèsent, et aucun ne l'emporte nettement.
+PART_MINORITAIRE = 0.4
+SEUIL_MITIGE = 0.7
+NB_TERMES_AFFICHES = 8
+
+_MORCEAU_RE = re.compile(r"[^\W_]+|[.!?;:,()\n…]")
+
+_modele = json.loads((Path(__file__).parent / "poids_sentiment.json").read_text(encoding="utf-8"))
+# Seul poids fixé à la main. Allociné écarte les avis moyens (2,5 à 3,5 sur 5) : « pas mal »
+# n'y survit guère que comme concession dans un avis négatif, et le poids appris est négatif.
+POIDS_FIXES = {"pas_mal": 1.5}
+POIDS: dict[str, float] = _modele["poids"] | POIDS_FIXES
+AMORTI: float = _modele["amorti"]
 
 
-def _compiler(lexique: dict[str, float], signe: int) -> dict[tuple[str, ...], float]:
-    return {tuple(tokeniser(expr)): signe * poids for expr, poids in lexique.items()}
+@dataclass
+class Variable:
+    """Un mot retenu : sa clé dans le modèle, le texte à montrer, sa valeur avant poids."""
 
-
-_LEXIQUE: dict[tuple[str, ...], float] = {**_compiler(POSITIFS, 1), **_compiler(NEGATIFS, -1)}
-_LONGUEUR_MAX = max(len(cle) for cle in _LEXIQUE)
-_VERBES = {("aime",), ("adore",), ("recommande",), ("deteste",), ("plu",)}
+    cle: str
+    affiche: str
+    valeur: float
 
 
 @dataclass
@@ -89,74 +86,101 @@ class Sentiment:
     termes: list[tuple[str, float]] = field(default_factory=list)
 
     def as_dict(self) -> dict:
+        """Pour l'API : les termes qui pèsent le plus, dans l'ordre du texte."""
+        rangs = sorted(range(len(self.termes)), key=lambda i: -abs(self.termes[i][1]))
+        gardes = [self.termes[i] for i in sorted(rangs[:NB_TERMES_AFFICHES])]
         return {
             "score": round(self.score, 3),
             "label": self.label,
-            "termes": [{"terme": t, "poids": round(p, 2)} for t, p in self.termes],
+            "termes": [{"terme": t, "poids": round(p, 2)} for t, p in gardes if abs(p) >= 0.1],
         }
 
 
-def _correspondance(tokens: list[str], i: int) -> tuple[tuple[str, ...], float] | None:
-    for longueur in range(min(_LONGUEUR_MAX, len(tokens) - i), 0, -1):
-        cle = tuple(tokens[i : i + longueur])
-        if cle in _LEXIQUE:
-            return cle, _LEXIQUE[cle]
-    return None
+def _effet_mais(i: int, pivot: int) -> float:
+    if pivot < 0:
+        return 1.0
+    return POIDS_APRES_MAIS if i > pivot else POIDS_AVANT_MAIS
+
+
+def extraire_variables(texte: str) -> list[Variable]:
+    """Les mots pleins du texte, avec négation, intensité et effet de « mais »."""
+    texte = unicodedata.normalize("NFC", texte)
+    morceaux = [(m, normaliser(m)) for m in _MORCEAU_RE.findall(texte)]
+    pivot = max((i for i, (_, mot) in enumerate(morceaux) if mot == "mais"), default=-1)
+
+    variables: list[Variable] = []
+    intensite, restant, negateur, precedent = 1.0, 0, "", -2
+    for i, (brut, mot) in enumerate(morceaux):
+        un_peu = mot == "peu" and i > 0 and morceaux[i - 1][1] == "un"
+        suite = [m for _, m in morceaux[i + 1 : i + 3]]
+        if not mot[:1].isalnum():
+            intensite, restant = 1.0, 0
+        elif mot == "pas" and suite[:1] == ["mal"]:
+            # « pas mal » est un éloge, « pas mal de » une quantité : ni l'un ni l'autre ne nie.
+            if suite[1:] not in (["de"], ["d"]):
+                variables.append(Variable("pas_mal", "pas mal", intensite * _effet_mais(i, pivot)))
+            intensite = 1.0
+        elif mot == "mal" and i > 0 and morceaux[i - 1][1] == "pas":
+            continue
+        elif mot in NEGATEURS or (mot == "peu" and not un_peu):
+            if mot in NEGATEURS_POSTPOSES and precedent == i - 1 and not variables[-1].cle.startswith("non_"):
+                variables[-1].cle = "non_" + variables[-1].cle
+                variables[-1].affiche += " " + brut.lower()
+            restant, negateur = FENETRE_NEGATION, brut.lower()
+        elif mot in INTENSIFIEURS:
+            intensite = FACTEUR_INTENSITE
+        elif mot in ATTENUATEURS or un_peu:
+            intensite = FACTEUR_ATTENUATION
+        elif not (mot in MOTS_VIDES or mot in HORS_SUJET or mot.isdigit() or len(mot) < 2):
+            valeur = intensite * _effet_mais(i, pivot)
+            if restant:
+                variables.append(Variable("non_" + mot, f"{negateur} {brut.lower()}", valeur))
+                restant -= 1
+            else:
+                variables.append(Variable(mot, brut.lower(), valeur))
+            intensite, precedent = 1.0, i
+    return variables
+
+
+def totaliser(variables: list[Variable]) -> dict[str, float]:
+    """Valeur de chaque variable du modèle ; un mot nié compte aussi à l'envers du mot."""
+    totaux: dict[str, float] = {}
+    for v in variables:
+        totaux[v.cle] = totaux.get(v.cle, 0.0) + v.valeur
+        if v.cle.startswith("non_"):
+            mot = v.cle.removeprefix("non_")
+            totaux[mot] = totaux.get(mot, 0.0) - PART_INVERSEE * v.valeur
+    return totaux
+
+
+def _poids(cle: str) -> float:
+    if cle.startswith("non_"):
+        return POIDS.get(cle, 0.0) - PART_INVERSEE * POIDS.get(cle.removeprefix("non_"), 0.0)
+    return POIDS.get(cle, 0.0)
+
+
+def _libeller(score: float, positif: float, negatif: float) -> str:
+    """Règle fixée à la main : Allociné n'a ni avis neutre ni avis mitigé pour l'apprendre."""
+    fort, faible = max(positif, negatif), min(positif, negatif)
+    if fort < POIDS_NOTABLE:
+        return "neutre"
+    if faible >= PART_MINORITAIRE * fort and abs(score) < SEUIL_MITIGE:
+        return "mitigé"
+    if abs(score) < SEUIL_NEUTRE:
+        return "neutre"
+    return "positif" if score > 0 else "négatif"
 
 
 def analyser_sentiment(texte: str) -> Sentiment:
-    tokens = tokeniser(texte)
-    # Position du dernier « mais » : ce qui suit pèse plus lourd.
-    pivot = max((i for i, t in enumerate(tokens) if t == "mais"), default=-1)
+    connues = [v for v in extraire_variables(texte) if _poids(v.cle)]
+    if not connues:
+        return Sentiment(score=0.0, label="neutre")
 
-    termes: list[tuple[str, float]] = []
-    negation = 0
-    i = 0
-    while i < len(tokens):
-        trouve = _correspondance(tokens, i)
-        if trouve is None:
-            tok = tokens[i]
-            precedent = tokens[i - 1] if i > 0 else ""
-            if tok == "peu" and precedent != "un":
-                negation = FENETRE_NEGATION + 1  # « peu intéressant » ≈ négation
-            elif tok in NEGATEURS:
-                negation = FENETRE_NEGATION + 1
-            negation = max(negation - 1, 0)
-            i += 1
-            continue
+    # `AMORTI` garde un score prudent quand l'avis tient en un ou deux mots.
+    norme = sqrt(sum(x * x for x in totaliser(connues).values()) + AMORTI)
+    termes = [(v.affiche, _poids(v.cle) * v.valeur / norme) for v in connues]
 
-        cle, poids = trouve
-        precedent = tokens[i - 1] if i > 0 else ""
-        if precedent in INTENSIFIEURS:
-            poids *= FACTEUR_INTENSITE
-        elif precedent in ATTENUATEURS or (precedent == "peu" and i > 1 and tokens[i - 2] == "un"):
-            poids *= FACTEUR_ATTENUATION
-        suivant = tokens[i + len(cle)] if i + len(cle) < len(tokens) else ""
-        # « j'ai pas aimé » est couvert par la fenêtre ; « j'aime pas » (oral)
-        # place la négation après le verbe.
-        post_negation = cle in _VERBES and suivant in {"pas", "jamais", "guere"}
-        if negation > 0 or post_negation:
-            poids *= FACTEUR_NEGATION
-            negation = 0
-        if pivot >= 0:
-            poids *= 1.5 if i > pivot else 0.5
-        termes.append((" ".join(cle), poids))
-        # La négation postposée est consommée : elle ne doit pas porter plus loin.
-        i += len(cle) + (1 if post_negation else 0)
-
-    brut = sum(p for _, p in termes)
-    score = brut / sqrt(brut * brut + ALPHA) if termes else 0.0
+    score = tanh(sum(p for _, p in termes) / 2)
     positif = sum(p for _, p in termes if p > 0)
     negatif = -sum(p for _, p in termes if p < 0)
-
-    if not termes:
-        label = "neutre"
-    elif positif >= 1 and negatif >= 1 and abs(score) < 0.3:
-        label = "mitigé"
-    elif score >= 0.2:
-        label = "positif"
-    elif score <= -0.2:
-        label = "négatif"
-    else:
-        label = "neutre"
-    return Sentiment(score=score, label=label, termes=termes)
+    return Sentiment(score=score, label=_libeller(score, positif, negatif), termes=termes)
