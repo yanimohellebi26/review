@@ -1,0 +1,1953 @@
+{
+ "reputation": {
+  "declenchements": 798,
+  "echantillon": [
+   {
+    "ligne": 577,
+    "indices": [
+     "Un des grands classiques"
+    ],
+    "extrait": "[Un des grands classiques] de Pagnol, avec un thème plus que jamais d’actualité, à savoir le pouvoir de l’",
+    "juste": true
+   },
+   {
+    "ligne": 1010,
+    "indices": [
+     "un classique"
+    ],
+    "extrait": "s sacrifier l'èmotion dans l'une des meilleures surprises de l’annèe 1982! Dèjà [un classique]...",
+    "juste": true
+   },
+   {
+    "ligne": 2006,
+    "indices": [
+     "Considéré comme l'un des classiques",
+     "film culte"
+    ],
+    "extrait": "[Considéré comme l'un des classiques] du polar francais, Police Python 357 justifie toujours aussi bien (même 30 ans (…) e Python 357 justifie toujours aussi bien (même 30 ans plus tard) son statut de [film culte]. Sans être révolutionnaire, le scénario tient brillament la route, avec des per",
+    "juste": true
+   },
+   {
+    "ligne": 2216,
+    "indices": [
+     "film culte"
+    ],
+    "extrait": "Vu un million de fois, jamais lassé de le revoir. Un [film culte] absolment jouissif, dans lequel le héros est en fait un 'sidekick' banal. Des s",
+    "juste": true
+   },
+   {
+    "ligne": 2619,
+    "indices": [
+     "considère comme un classique",
+     "un classique"
+    ],
+    "extrait": "Un film que je [considère comme un classique], mais si il n'est pas si vieux que ça, une quinzaine d'années, mais a-t-on beso (…) Un film que je considère comme [un classique], mais si il n'est pas si vieux que ça, une quinzaine d'années, mais a-t-on beso",
+    "juste": true
+   },
+   {
+    "ligne": 3930,
+    "indices": [
+     "film mythique"
+    ],
+    "extrait": "et réalisée par F.W. Murnau en 1922, une œuvre phare du cinéma allemand pour un [film mythique] au charme désuet mais qui a conservé malgré les années une forte puissance évoc",
+    "juste": true
+   },
+   {
+    "ligne": 4216,
+    "indices": [
+     "roman célèbre"
+    ],
+    "extrait": "Adapté d'un [roman célèbre], ce film est la plus belle version parmi les nombreuses qui l'ont abordé, c'est",
+    "juste": false
+   },
+   {
+    "ligne": 4959,
+    "indices": [
+     "Un classique"
+    ],
+    "extrait": "a qualitè de l'interprètation sont enjolivès par la mise en scène de Bernhardt! [Un classique] brillant et trop mèconnu, signè à partir d'èlèments biographiques des cèlèbres",
+    "juste": true
+   },
+   {
+    "ligne": 5057,
+    "indices": [
+     "un classique"
+    ],
+    "extrait": "ieu,on doute alors si c'est bien le même qui est devenu \"méchant\".Mais ça reste [un classique] à voir absolument pour les fans de films d'arts martiaux.",
+    "juste": true
+   },
+   {
+    "ligne": 5109,
+    "indices": [
+     "un classique"
+    ],
+    "extrait": "s on n'avait filmé les matelas comme ça de toute l'histoire du cinéma !!! c'est [un classique] ! Un film hyper sensuel, charnel, poétique, burlesque comme on n'en avait pas v",
+    "juste": true
+   },
+   {
+    "ligne": 5308,
+    "indices": [
+     "mondialement connu"
+    ],
+    "extrait": "et ce, malgrè le contre-emploi inattendu de Denholm Elliott, acteur britannique [mondialement connu] pour son rôle de Marcus Brody dans le premier et troisième volet d' « Indiana J",
+    "juste": false
+   },
+   {
+    "ligne": 5441,
+    "indices": [
+     "devenue culte"
+    ],
+    "extrait": "Excellent je pense que c'est le mot juste pour décrire ce film qui est [devenue culte] et c'est normal. Car des dialogue très bien écrit et drole histoire bien écrite",
+    "juste": true
+   },
+   {
+    "ligne": 5859,
+    "indices": [
+     "un classique"
+    ],
+    "extrait": "scènes sont vraiment marquantes. Tranquillement, Don't Look Now s'impose comme [un classique] du film d'épouvante British. Injustement méconnu, il est à découvrir d'urgence.",
+    "juste": true
+   },
+   {
+    "ligne": 6214,
+    "indices": [
+     "un classique"
+    ],
+    "extrait": "rofesseur Philippe Noiret enquêtent sur le vol d'une statue grecque, cela donne [un classique] de l'humour à la française! Philippe de Broca a le chic pour nous amuser, nous",
+    "juste": true
+   },
+   {
+    "ligne": 6423,
+    "indices": [
+     "Film culte"
+    ],
+    "extrait": "Comédie hilarante comme on n'en fait malheureusement plus. [Film culte] a voir et a revoir. Le deuxième et tout aussi drôle, le troisième moins bien ma",
+    "juste": true
+   },
+   {
+    "ligne": 7634,
+    "indices": [
+     "film culte"
+    ],
+    "extrait": "Ce [film culte] avec un scénario, une mise en scène et une interprétation remarquable est la ré",
+    "juste": true
+   },
+   {
+    "ligne": 8040,
+    "indices": [
+     "considéré comme le plus"
+    ],
+    "extrait": "à ce point magistral qu'on ne se demande pas un seul instant pourquoi il était [considéré comme le plus] grand acteur de son époque. Une véritable ode sur les laissés pour compte qui n",
+    "juste": false
+   },
+   {
+    "ligne": 8356,
+    "indices": [
+     "roman culte"
+    ],
+    "extrait": "t, le seul moyen d'arrêter le tueur au marteau est de suivre ses pas!D'après le [roman culte] de Clive Barker, \"Midnight Meat Train\" est un film pour rien, pourrait-on dire!",
+    "juste": false
+   },
+   {
+    "ligne": 8639,
+    "indices": [
+     "film culte"
+    ],
+    "extrait": "Un chef-d'oeuvre,un [film culte].Un polar sombre et habile de Curtis Hanson.Une superbe adaptation du roman de J",
+    "juste": true
+   },
+   {
+    "ligne": 9252,
+    "indices": [
+     "Un monument incontournable"
+    ],
+    "extrait": "etè du marchè noir, le froid , les rationnements et les coupures d'èlectricitè! [Un monument incontournable] des annèes 50...",
+    "juste": true
+   },
+   {
+    "ligne": 9725,
+    "indices": [
+     "un grand classique"
+    ],
+    "extrait": "à l'écran comme on en voit rarement aujourd'hui, la classe à l'état pure. C'est [un grand classique] qu'il nous faut vraiment pas louper à mon humble avis.",
+    "juste": true
+   },
+   {
+    "ligne": 11069,
+    "indices": [
+     "unanimement reconnu"
+    ],
+    "extrait": "S’il s’est révélé être un expert [unanimement reconnu] dans le domaine du cinéma horrifique, on ne peut constater, à la vue du Corps e",
+    "juste": false
+   },
+   {
+    "ligne": 12022,
+    "indices": [
+     "film culte"
+    ],
+    "extrait": "fascinante variation sur le crime, une singulière apologie du tueur à gages. Un [film culte] alors allez y : y'a rien à la TV ce soir...",
+    "juste": true
+   },
+   {
+    "ligne": 12173,
+    "indices": [
+     "devenu culte"
+    ],
+    "extrait": "x, et le tout fait finalement que l'on ne s'ennuie guère devant ce film qui est [devenu culte] au fil des années.",
+    "juste": true
+   },
+   {
+    "ligne": 12321,
+    "indices": [
+     "un classique"
+    ],
+    "extrait": "j'aime bien les séries z en général.Soit disant ce film est [un classique] du gore.Franchement pour moi il fait parti de la catégorie \"gore débile\".Franch",
+    "juste": true
+   },
+   {
+    "ligne": 14040,
+    "indices": [
+     "monument du cinéma"
+    ],
+    "extrait": "t, prenant et sincère, avec des moments et images fort et riche en émotion : un [monument du cinéma] de guerre.",
+    "juste": true
+   },
+   {
+    "ligne": 16708,
+    "indices": [
+     "film mythique"
+    ],
+    "extrait": "S'agit-il d'un chef d'oeuvre, je ne saurais dire, c'est tout cas un [film mythique], puisqu'il n'a pu être projeté à Cannes en 1968, lorsque les cinéastes se mobil",
+    "juste": true
+   },
+   {
+    "ligne": 17608,
+    "indices": [
+     "film lègendaire"
+    ],
+    "extrait": "Un [film lègendaire] où Joan Crawford semble descendre directement des Amazones! Un film que bien de",
+    "juste": true
+   },
+   {
+    "ligne": 20275,
+    "indices": [
+     "saga culte"
+    ],
+    "extrait": "Toujours plus d'action dans ce troisième volet de cette [saga culte]. Un très bon film d'action captivant et efficace.",
+    "juste": true
+   },
+   {
+    "ligne": 22172,
+    "indices": [
+     "un classique"
+    ],
+    "extrait": "a Revanche des Sith est le meilleur Star Wars de tous les temps et devient même [un classique] de la S-F, que dis-je un classique, un CHEF-D'OEUVRE!!!! Les acteurs sont cette",
+    "juste": true
+   },
+   {
+    "ligne": 22343,
+    "indices": [
+     "Un classique"
+    ],
+    "extrait": "s faire frisonner, une musique de grand crue d'ailleurs récompensée aux oscars. [Un classique].",
+    "juste": true
+   },
+   {
+    "ligne": 24388,
+    "indices": [
+     "films cultes"
+    ],
+    "extrait": "r jouer les espions du côté des Nazis. Avec déjà une filmographie bien riche en [films cultes], avec entre autres La Veuve joyeuse (1934) & La Huitième femme de Barbe Bleue (",
+    "juste": false
+   },
+   {
+    "ligne": 24556,
+    "indices": [
+     "un classique"
+    ],
+    "extrait": "a cette grand aventure. Voila on peut dire que ce film est une totale réussit, [un classique] a ne pas manquer car c’est un chef-d’œuvre : et vivement les Indestructibles 2",
+    "juste": true
+   },
+   {
+    "ligne": 24634,
+    "indices": [
+     "restera culte"
+    ],
+    "extrait": "s au point de la fameuse danse enflammée de Rabbi Jacob (Gérard Oury ,1971) qui [restera culte]. En sus, le casting nous offre la présence de la très belle actrice équatorienn",
+    "juste": false
+   },
+   {
+    "ligne": 24771,
+    "indices": [
+     "un classique"
+    ],
+    "extrait": "Germinal est devenu [un classique] du cinéma français. Un excellent casting pour un film fort, certes 20 ans après",
+    "juste": true
+   },
+   {
+    "ligne": 25277,
+    "indices": [
+     "un classique"
+    ],
+    "extrait": "eu la belle Natalie Wood, George Chakiris & Rita Moreno). Une belle réussite et [un classique] (qui se porte à 10 oscars dont meilleur film et réalisateur) qui est à la haute",
+    "juste": true
+   },
+   {
+    "ligne": 25731,
+    "indices": [
+     "un classique"
+    ],
+    "extrait": "[un classique]. lee marvin est impeccable comme tout le reste du casting, boorman livre une co",
+    "juste": true
+   },
+   {
+    "ligne": 25987,
+    "indices": [
+     "Un classique"
+    ],
+    "extrait": "t. \"Le sadique\" est plus un thriller au suspense haletant qu'un film d'horreur. [Un classique].",
+    "juste": true
+   },
+   {
+    "ligne": 26190,
+    "indices": [
+     "un classique"
+    ],
+    "extrait": "TV se regarde sans problème, il est tout de même préférable de voir l'original, [un classique] en son genre.",
+    "juste": false
+   },
+   {
+    "ligne": 26301,
+    "indices": [
+     "film est culte"
+    ],
+    "extrait": "homas Howell s'insinue aussi dans cet auto-stoppeur démoniaque. Aujourd'hui, ce [film est culte].",
+    "juste": true
+   },
+   {
+    "ligne": 28006,
+    "indices": [
+     "est culte"
+    ],
+    "extrait": "Elle est tout simplement mythique. Et ce premier épisode au niveau des sorties [est culte] par la découverte de l'univers et des personnages les plus réussis. Et cet épis",
+    "juste": true
+   },
+   {
+    "ligne": 28911,
+    "indices": [
+     "un classique"
+    ],
+    "extrait": "éférez le film de Michael Bay, qui si il se fait légèrement vieux, est toujours [un classique] du genre. Dans ce genre de film, on connaît déjà l'histoire et la fin à l'avanc",
+    "juste": false
+   },
+   {
+    "ligne": 29204,
+    "indices": [
+     "Un incontournable",
+     "un incontournable"
+    ],
+    "extrait": "lieu de tournage désertique est sublime, il y a des beaux décors dans ce film. [Un incontournable] dans le genre des films d'horreur. \"La Colline a des Yeux\" aligne subtilement t (…) la hauteur. Ce film est absolument bluffant, stressant, horrifique et sanglant, [un incontournable] dans le genre des films d'horreur",
+    "juste": true
+   },
+   {
+    "ligne": 29375,
+    "indices": [
+     "film culte, mythique"
+    ],
+    "extrait": "scénario original ... bref, tous les ingrédients pour faire de Child's play un [film culte, mythique] même, qui vaut largement plus que ce qu'il a coûté.",
+    "juste": true
+   },
+   {
+    "ligne": 31002,
+    "indices": [
+     "film culte"
+    ],
+    "extrait": "Un [film culte] de la Shaw Brothers, et non pas un nanar comme j'ai pu le lire plus bas. Mais p",
+    "juste": true
+   },
+   {
+    "ligne": 31495,
+    "indices": [
+     "film culte"
+    ],
+    "extrait": "Un [film culte] des années soixante avec une production franco-américaine et une réalisation an",
+    "juste": true
+   },
+   {
+    "ligne": 32136,
+    "indices": [
+     "roman culte"
+    ],
+    "extrait": "est d'une énergie tout simplement bluffante. Walter Salles nous met en scène le [roman culte] de Jack Kerouac en réspectant très bien le rouleau orignial, sauf peut-être les",
+    "juste": false
+   },
+   {
+    "ligne": 32605,
+    "indices": [
+     "un véritable classique"
+    ],
+    "extrait": "tête. Micheal ramènera donc Nick, mais avec une balle dans la tête.Ce film est [un véritable classique], il mérite ses oscars, Christopher Walken aussi d'ailleurs. Un Chef d'Oeuvre, 5",
+    "juste": true
+   },
+   {
+    "ligne": 32820,
+    "indices": [
+     "était célèbre"
+    ],
+    "extrait": "héâtre, de scénarios en tout genre etc. Ce drôle de personnage au front dégarni [était célèbre] pour son élégance et son raffinement. Avec ce film, on peut lui rajouter une qu",
+    "juste": false
+   },
+   {
+    "ligne": 33663,
+    "indices": [
+     "tout le monde connait"
+    ],
+    "extrait": "Depuis La Famille Tenenbaum au début des années 2000, [tout le monde connait] Wes Anderson. Il réalisera plus tard A bord de Darjeeling Limited, Fantastic Mr",
+    "juste": false
+   },
+   {
+    "ligne": 33778,
+    "indices": [
+     "un classique"
+    ],
+    "extrait": "Qu'il est parfois dur d'être [un classique] oubliè du cinèma amèricain! Car le \"Virginia City\" de Michael Curtiz fait parti",
+    "juste": true
+   },
+   {
+    "ligne": 33890,
+    "indices": [
+     "comédies cultes"
+    ],
+    "extrait": "t de l'homosexualité comme sujet tabou en entreprise donne lieu à des scènes de [comédies cultes]. Entre les dialogues toujours aussi savoureux de Veber et les situations extrém",
+    "juste": false
+   },
+   {
+    "ligne": 35502,
+    "indices": [
+     "un classique"
+    ],
+    "extrait": "Une sacré claque dans les dents, musique magnifique, ambiance prenante, [un classique] qui resteras longtemps dans les mémoires des fan de grand film de science ficti",
+    "juste": true
+   },
+   {
+    "ligne": 35614,
+    "indices": [
+     "comédie quasi culte"
+    ],
+    "extrait": "a tellement loin dans l'absurde, mais intelligemment fait, qu'il en devient une [comédie quasi culte]. En gros il s'agit d'une version live de Dead Rising mais avec des requins. Bre",
+    "juste": true
+   },
+   {
+    "ligne": 37175,
+    "indices": [
+     "film mythique"
+    ],
+    "extrait": "preso\", mais aussi bien que des plus pauvres comme \"Le avventure di Pinocchio\", [film mythique] du cinèma italien où le \"Pinocchio\" de Walt Disney paraissait bien fade à côtè",
+    "juste": false
+   },
+   {
+    "ligne": 37992,
+    "indices": [
+     "film, mythique"
+    ],
+    "extrait": "ançaise de la belle époque... Je crois qu'il ne sert à rien de m'étendre sur le [film, mythique], de part son reflet d'une \"certaine\" époque et son effet sur le public à sa sor",
+    "juste": true
+   },
+   {
+    "ligne": 38059,
+    "indices": [
+     "film dèfinitivement culte"
+    ],
+    "extrait": "uivre avec d'autant plus d'intèrêt que le tournage de \"Roar\" a durè six ans! Un [film dèfinitivement culte]...",
+    "juste": true
+   },
+   {
+    "ligne": 38300,
+    "indices": [
+     "film culte"
+    ],
+    "extrait": "ncroyablement bourrés de talent et de classe, se trouvent à leur sommet dans ce [film culte] et nerveux, prenant de bout en bout.",
+    "juste": true
+   },
+   {
+    "ligne": 39178,
+    "indices": [
+     "Un classique"
+    ],
+    "extrait": "te, Jacques Baumer bien, Bernard Blier dans un de ses premiers rôles très bien. [Un classique] du cinéma français à voir, car même si l'histoire et le rythme du film nous lai",
+    "juste": true
+   },
+   {
+    "ligne": 39467,
+    "indices": [
+     "film est culte"
+    ],
+    "extrait": "ion de l'histoire du titanic et elle prend appuie sur la famille de Sturges. Le [film est culte], d'après une histoire vraie, très réussi.",
+    "juste": true
+   }
+  ]
+ },
+ "autorite": {
+  "declenchements": 827,
+  "echantillon": [
+   {
+    "ligne": 112,
+    "indices": [
+     "César du Meilleur"
+    ],
+    "extrait": "roublant sur les séquelles de la relation père/fils, avec un excellent casting. [César du Meilleur] acteur pour Michel Bouquet en 2002.",
+    "juste": true
+   },
+   {
+    "ligne": 435,
+    "indices": [
+     "aux Oscar"
+    ],
+    "extrait": "ellement sincère qu’il est impossible de ne pas les trouver touchants. Candidat [aux Oscar] pour l’Australie, Tanna est un film sur l’ouverture au monde dans une mise en s",
+    "juste": true
+   },
+   {
+    "ligne": 958,
+    "indices": [
+     "Rècompensè par",
+     "quatre Oscars"
+    ],
+    "extrait": "à ses yeux, que dans la version de près de six heures (5h40 plus prècisèment)! [Rècompensè par] quatre Oscars à Hollywood pour celui du meilleur film ètranger, de la meilleure (…) e dans la version de près de six heures (5h40 plus prècisèment)! Rècompensè par [quatre Oscars] à Hollywood pour celui du meilleur film ètranger, de la meilleure photographie,",
+    "juste": true
+   },
+   {
+    "ligne": 1206,
+    "indices": [
+     "son Oscar"
+    ],
+    "extrait": "modernité incroyable. Inutile de préciser, je pense, qu'elle a amplement mérité [son Oscar]. Sublime.",
+    "juste": true
+   },
+   {
+    "ligne": 1677,
+    "indices": [
+     "les critiques"
+    ],
+    "extrait": "(en plus avec le son de malade que j'ai....) Il m'est impossible de comprendre [les critiques] négative mais bon je vais rien dire à ce sujet sinon ca va m'enerver !!!!! Il y",
+    "juste": true
+   },
+   {
+    "ligne": 2119,
+    "indices": [
+     "des cesars"
+    ],
+    "extrait": "nce qu il passe dans votre ville . Beaucoup de films ayant obtenu des palmes et [des cesars] ne sont pas aussi bon . Je precise que je ne connais strictement personne du ca",
+    "juste": false
+   },
+   {
+    "ligne": 2258,
+    "indices": [
+     "aux Césars"
+    ],
+    "extrait": "le de cinglée déglinguée (une DRH au demeurant !), ne risque pas d’être nominée [aux Césars] !!! Un tel gâchis, c'est navrant !",
+    "juste": true
+   },
+   {
+    "ligne": 2606,
+    "indices": [
+     "les critiques",
+     "des Césars"
+    ],
+    "extrait": "Tandis que [les critiques] presses étaient pour la plupart toutes affligeantes, les spectateurs, eux, en p (…) r des océans et des dauphins, bercée par des musiques envoûtantes. La cérémonie [des Césars] ne s’était pas trompée, lorsqu’elle là nominée à huit reprises, puisque au fina",
+    "juste": true
+   },
+   {
+    "ligne": 3640,
+    "indices": [
+     "la critique française"
+    ],
+    "extrait": "Entre les Jambes est un excellent film, débiné par une partie de [la critique française] qui n'aime pas les films \"entre les genres\". Film saccadé, noir, baroque, faux-",
+    "juste": true
+   },
+   {
+    "ligne": 3879,
+    "indices": [
+     "la critique encense"
+    ],
+    "extrait": "ides, les plans interminables, les histoires sans grand intérêt, et malgré cela [la critique encense] le film. J'y suis allé par curiosité, après avoir vu le premier qui ne m'avait",
+    "juste": true
+   },
+   {
+    "ligne": 5096,
+    "indices": [
+     "les critiques"
+    ],
+    "extrait": "je partage l'avis des 19% qui ont adoré ce film. Je me suis attardé surtout sur [les critiques] négatives et j'avoue mon incompréhension, surtout de la part des média. Je conç",
+    "juste": true
+   },
+   {
+    "ligne": 5131,
+    "indices": [
+     "5 oscars"
+    ],
+    "extrait": "un montage catastrophique et des bonnes sœurs relous costaud... Puis ça a gagné [5 oscars], souvent une preuve que c'est pourri. Un truc culte pour les nian nians, passé",
+    "juste": true
+   },
+   {
+    "ligne": 5406,
+    "indices": [
+     "les critiques"
+    ],
+    "extrait": "s focales et des effets sonores débiles. L'œuvre type exclusivement conçue pour [les critiques] en manque d'analyses filmiques fumeuses, et ça marche, il n'y a qu'à voir les c",
+    "juste": true
+   },
+   {
+    "ligne": 6084,
+    "indices": [
+     "l'Oscar"
+    ],
+    "extrait": "e Robin Williams y montre une ènergie quasi nèvrotique qui aurait dû lui valoir [l'Oscar]! Mais \"Good Morning Vietnam\" possède l'èlègance de ces comèdies dont l'apparenc",
+    "juste": true
+   },
+   {
+    "ligne": 7378,
+    "indices": [
+     "les critiques"
+    ],
+    "extrait": "Encore un enième mauvais film Français que [les critiques] plébiscitent, ce qui, une fois de plus, prouve qu'ils n'ont pas un minimum de c",
+    "juste": true
+   },
+   {
+    "ligne": 7521,
+    "indices": [
+     "les récompenses"
+    ],
+    "extrait": "la VHS de ce film, lors d'un tournoi de foot... La personne en charge d'acheter [les récompenses] peinait sans doute à se remettre d'une cuite carabinée. Des années après, j'ai",
+    "juste": false
+   },
+   {
+    "ligne": 8443,
+    "indices": [
+     "un oscar"
+    ],
+    "extrait": "beaucoup fait pleurer, le film est une merveille... Le petit acteur mériterait [un oscar] tient!",
+    "juste": true
+   },
+   {
+    "ligne": 9643,
+    "indices": [
+     "récompensée par"
+    ],
+    "extrait": "sur ses épaules. Un très beau portrait de femme pour une très belle prestation [récompensée par] un prix d'interprétation à Locarno. A ses côtés, le toujours convaincant Mevil",
+    "juste": true
+   },
+   {
+    "ligne": 9770,
+    "indices": [
+     "les critiques"
+    ],
+    "extrait": "res), charmante, sait faire passer de l'émotion. Ce film est interessant, et vu [les critiques], je ne le conseille qu'aux amateurs du genre !",
+    "juste": true
+   },
+   {
+    "ligne": 9958,
+    "indices": [
+     "les critiques"
+    ],
+    "extrait": "Je ne comprends guère toutes [les critiques] positives envers ce film. En effet, ce dernier est digne d'une série Z, et enco",
+    "juste": true
+   },
+   {
+    "ligne": 10483,
+    "indices": [
+     "les critiques"
+    ],
+    "extrait": "Curieusement, [les critiques] et les spectateurs ont boudé ce film. Pourtant, c’est de la très bonne SF/actio",
+    "juste": true
+   },
+   {
+    "ligne": 10721,
+    "indices": [
+     "les critiques"
+    ],
+    "extrait": "mpossible Monsieur Bébé\" auquel elle est souvent comparée à son désavantage par [les critiques]. Un petit bijou, sous-estimé à mon goût et injustement tombé dans l'oubli.",
+    "juste": true
+   },
+   {
+    "ligne": 14095,
+    "indices": [
+     "excellentes critiques"
+    ],
+    "extrait": "e étoile pour le sujet intéressant au départ.En outre, je constate que 90 % des [excellentes critiques] proviennent d'internautes fraîchement inscrits, n'ayant jamais émis de commenta",
+    "juste": true
+   },
+   {
+    "ligne": 16069,
+    "indices": [
+     "les critiques"
+    ],
+    "extrait": "devant ce truc. Bizarrement tout le monde est du même avis : c’est naze. Entre [les critiques], le titre de pire ouverture au box-office de l’année 2015 (le 4ème de tout les",
+    "juste": true
+   },
+   {
+    "ligne": 16971,
+    "indices": [
+     "Un Oscar"
+    ],
+    "extrait": "rien de cela, juste une interprétation inoubliable méritant d'être récompensé! [Un Oscar] à la clé? Bref, pour moi \"Changeling\" de Clint Eastwood est LE film de cette fi",
+    "juste": true
+   },
+   {
+    "ligne": 19233,
+    "indices": [
+     "par la critique"
+    ],
+    "extrait": "vers le Mexique de leurs rêves qu'ils n'atteindront jamais! Ereintè sèvèrement [par la critique] amèricaine à sa sortie, \"The Wild Rovers\" est pourtant un western majeur de l'h",
+    "juste": true
+   },
+   {
+    "ligne": 19301,
+    "indices": [
+     "des Oscars"
+    ],
+    "extrait": "à sa sortie. D’ailleurs, il n’a obtenu que deux nominations à la 31e cérémonie [des Oscars], une pour le son et l’autre pour la direction artistique. Soixante ans plus tar",
+    "juste": true
+   },
+   {
+    "ligne": 19575,
+    "indices": [
+     "primé"
+    ],
+    "extrait": "un bon film, cela passe parfois par des voies détournées. En témoigne Harragas, [primé] à juste titre pour son humanité tranchante qui fait appel aux pires sentiments",
+    "juste": true
+   },
+   {
+    "ligne": 19920,
+    "indices": [
+     "récompenses par"
+    ],
+    "extrait": "faux et insupportable. Un peu d'innovation n'aurait pas été de trop. Le film à [récompenses par] excellence.",
+    "juste": false
+   },
+   {
+    "ligne": 20341,
+    "indices": [
+     "les critiques"
+    ],
+    "extrait": "mage je croyais au début avoir droit à un bon film mais finalement je comprends [les critiques] négatives envers Mission évasion.",
+    "juste": true
+   },
+   {
+    "ligne": 21236,
+    "indices": [
+     "aux Oscars"
+    ],
+    "extrait": "s parler bien évidemment d'un Tom Hardy EXTRAORDINAIRE, qui a toute ses chances [aux Oscars] cette année. Je trouve le scénario extrêmement bien ficelé et tres intelligent.",
+    "juste": true
+   },
+   {
+    "ligne": 21686,
+    "indices": [
+     "les critiques"
+    ],
+    "extrait": "is! malgré les années il assure encore le père watters... et, hé hé, allez lire [les critiques] des zéros! c'est kro mignion (...) du coup et pour finir, c'est pas non plus co",
+    "juste": true
+   },
+   {
+    "ligne": 22937,
+    "indices": [
+     "les critiques"
+    ],
+    "extrait": "tout va... Bref j'ai pas du tout accroché et je ne comprend pas du tout combien [les critiques] aient pu être si bonnes",
+    "juste": true
+   },
+   {
+    "ligne": 23038,
+    "indices": [
+     "Lion d'Or",
+     "Golden globe"
+    ],
+    "extrait": "Buffalo 66 ou encore The Pledge La critique ne s'y est d'ailleurs pas trompée : [Lion d'Or] à Venise pour le film , Golden globe du meilleur acteur pouur Mickey ... (…) critique ne s'y est d'ailleurs pas trompée : Lion d'Or à Venise pour le film , [Golden globe] du meilleur acteur pouur Mickey ...",
+    "juste": true
+   },
+   {
+    "ligne": 23991,
+    "indices": [
+     "quatre Césars"
+    ],
+    "extrait": "icilement dépassables : \"Vénus beauté (institut)\" qui ne méritait peut-être pas [quatre Césars] mais qui n'en était pas moins très attachant et son remake libanais \"Caramel\" (",
+    "juste": false
+   },
+   {
+    "ligne": 24102,
+    "indices": [
+     "l'Oscar"
+    ],
+    "extrait": "he découvrir l'Amérique des réalités économiques et sociales. Ne parlons pas de [l'Oscar] de Sandra Bullock qui, à l'image de Jennifer Lawrence en 2013, n'est absolument",
+    "juste": false
+   },
+   {
+    "ligne": 24353,
+    "indices": [
+     "par la critique"
+    ],
+    "extrait": "téresse ! D’ailleurs je m’étais juré de rehausser la moyenne de ce film, plombé [par la critique], tant il semblait prometteur. Erreur !! Si tu pouvais lire la déception sur mon",
+    "juste": true
+   },
+   {
+    "ligne": 25227,
+    "indices": [
+     "les critiques"
+    ],
+    "extrait": "Malgre [les critiques] un peu severes j'ai trouve ce film tres bien emmene et surtout surprenant avec",
+    "juste": true
+   },
+   {
+    "ligne": 25596,
+    "indices": [
+     "Goncourt"
+    ],
+    "extrait": "enfin parvenu à réaliser le film de sa carrière. Dire que l'adaptation du Prix [Goncourt] 2013, \"’Au revoir là-haut\" est un chef d’œuvre semble un peu présomptueux, mais",
+    "juste": false
+   },
+   {
+    "ligne": 25721,
+    "indices": [
+     "bonnes critiques"
+    ],
+    "extrait": "as ressenti d'émotion particulière devant ce film. Je suis très étonnée par les [bonnes critiques] presse de ce film...",
+    "juste": true
+   },
+   {
+    "ligne": 26237,
+    "indices": [
+     "les critiques"
+    ],
+    "extrait": "'y a plus de place à la surprise, rien du tout! Alors effectivement j'avais vue [les critiques] très mauvaise et une BA qui laissé penser à un navet, mais j'ai voulu quand mêm",
+    "juste": true
+   },
+   {
+    "ligne": 26472,
+    "indices": [
+     "Golden Globe"
+    ],
+    "extrait": "in d'idées et de rêves. Avec de bons seconds rôles : Joan Allen, Martin Landau ([Golden Globe] du Meilleur Acteur dans un second rôle), Frederic Forrest, Mako, Elias Koteas e",
+    "juste": true
+   },
+   {
+    "ligne": 27899,
+    "indices": [
+     "un Oscar"
+    ],
+    "extrait": "Rocky est intéressante. Le premier, sorti il y a 40 ans (déjà), avait remporté [un Oscar] controversé devant Taxi Driver ou Les Hommes du Président en 1977. Puis, il y e",
+    "juste": false
+   },
+   {
+    "ligne": 28576,
+    "indices": [
+     "aux Oscars"
+    ],
+    "extrait": "a lignèe de l'excellent \"No Country for old men\" des Frères Coen! 4 nominations [aux Oscars] 2017 (meilleur film, meilleur acteur dans un second rôle pour Bridges, meilleur",
+    "juste": true
+   },
+   {
+    "ligne": 30050,
+    "indices": [
+     "les critiques"
+    ],
+    "extrait": "un film drôle, frais, et je dirai même pédagogique! courrez-y! et n'écoutez pas [les critiques] de ces autres internautes qui n'y connaissent rien...",
+    "juste": true
+   },
+   {
+    "ligne": 30240,
+    "indices": [
+     "récompensé à"
+    ],
+    "extrait": "terprétation des plus remarquables. Notamment Riccardo Cucciola (Sacco) qui fut [récompensé à] Cannes, sans oublier le gran Gian Maria Volonte (Vanzetti) qui était au sommet",
+    "juste": true
+   },
+   {
+    "ligne": 32374,
+    "indices": [
+     "les critiques"
+    ],
+    "extrait": "s en scène, et mieux monté, le résultat aurait été différent. Mais avec des si, [les critiques] veulent nous faire prendre des vessies pour des lanternes...",
+    "juste": true
+   },
+   {
+    "ligne": 32385,
+    "indices": [
+     "Les critiques"
+    ],
+    "extrait": "[Les critiques] presse sont incompréhensibles, à croire qu'ils ont joué à Candy crush ou fait d",
+    "juste": true
+   },
+   {
+    "ligne": 32778,
+    "indices": [
+     "Palme d'Or"
+    ],
+    "extrait": "du cinéma mondial. Et oui, il n'y a pas qu'Hollywood ! On n' a pas encore vu la [Palme d'Or] 2017 du Festival de Cannes, mais j'ai la petite impression que \"Faute d'Amour\"",
+    "juste": true
+   },
+   {
+    "ligne": 33011,
+    "indices": [
+     "un Oscar"
+    ],
+    "extrait": "Si Meryl Streep mérite [un Oscar] pour son interprétation de Margaret Thatcher, dommage que ce soit pour un film",
+    "juste": true
+   },
+   {
+    "ligne": 33696,
+    "indices": [
+     "Les critiques"
+    ],
+    "extrait": "[Les critiques] des professionnels de la presse et celles des abonnés de ce site me laissent du",
+    "juste": true
+   },
+   {
+    "ligne": 34476,
+    "indices": [
+     "palme d'or"
+    ],
+    "extrait": "Comme d'habitude une [palme d'or] qui ne vaut pas son titre, ou plutôt qui le vaut tant les critères pour l'obten",
+    "juste": true
+   },
+   {
+    "ligne": 35579,
+    "indices": [
+     "les critiques"
+    ],
+    "extrait": "Je suis vraiment très déçue ! Je suis allée voir ce film influencée par [les critiques] le désignant comme un chef d’œuvre. Or il ne s'agit que d'une banale comédie un",
+    "juste": true
+   },
+   {
+    "ligne": 35855,
+    "indices": [
+     "mauvaises critiques"
+    ],
+    "extrait": "A la vue des [mauvaises critiques], je m'attendais au pire. Et bien non, ce n'est pas mauvais, c'est pas mal du to",
+    "juste": true
+   },
+   {
+    "ligne": 36176,
+    "indices": [
+     "son oscars"
+    ],
+    "extrait": "ore de film en film et s'impose comme incontournable. \"12 Years a Slave\" mérite [son oscars] de Meilleur Film.",
+    "juste": true
+   },
+   {
+    "ligne": 36606,
+    "indices": [
+     "les critiques"
+    ],
+    "extrait": "En lisant [les critiques] je m'attendais a beaucoup mieux, personnellement je ne le trouve pas très marra",
+    "juste": true
+   },
+   {
+    "ligne": 37797,
+    "indices": [
+     "les critiques"
+    ],
+    "extrait": "s à Omar Chaparro... J'ai eu le temps de regarder la fimo. de l'acteur, de lire [les critiques] et j'ai toujours le sourire aux lèvres. La lecture de pseudo-intellos du cinéma",
+    "juste": true
+   },
+   {
+    "ligne": 38445,
+    "indices": [
+     "aux Oscars"
+    ],
+    "extrait": "il exerce sur ce lutteur interprété par Tatum. Il n'aura pas volé sa nomination [aux Oscars]. On pourra toutefois regretter que l'acte final se termine de façon un peu abru",
+    "juste": true
+   },
+   {
+    "ligne": 38984,
+    "indices": [
+     "récompensé au",
+     "récompensé aux",
+     "récompensé par",
+     "César du meilleur"
+    ],
+    "extrait": "hin dans la cour des grands. Son précédent opus \"La Vie Des Morts\" - doublement [récompensé au] Festival \"Premiers Plans\" d'Angers, sélectionné à la Semaine de la Critique de (…) ien du Festival \"Premiers Plans\" d'Angers où Desplechin avait été préalablement [récompensé aux] lectures de scénario, et cette fois présenté en compétition au Festival de Cann (…) nts, dominée par l'hallucinante composition d'Emmanuel Salinger - à juste titre [récompensé par] le César du meilleur espoir masculin - tout ce petit monde, entre récurrents et",
+    "juste": true
+   },
+   {
+    "ligne": 39881,
+    "indices": [
+     "par la critique"
+    ],
+    "extrait": "rands films qui ont marqué une génération même s’ils ont été injustement boudés [par la critique] à l’époque. Je les ai tous vus au Cinéma lors de leur sortie et j’entreprends u",
+    "juste": false
+   }
+  ]
+ },
+ "anti_hype": {
+  "declenchements": 81,
+  "echantillon": [
+   {
+    "ligne": 1969,
+    "indices": [
+     "surcoté"
+    ],
+    "extrait": "bles. Le personnage sur la plage : pathétique. Le navet de ces dernières années [surcoté].",
+    "juste": true
+   },
+   {
+    "ligne": 2804,
+    "indices": [
+     "surestimé"
+    ],
+    "extrait": "Un ovni dans la carrière du très [surestimé] R. Scott, tant la beauté picturale de ce film coupe le souffle; suite de tablea",
+    "juste": true
+   },
+   {
+    "ligne": 2887,
+    "indices": [
+     "battage"
+    ],
+    "extrait": "r couronner le tout: la complicité honteuse de certains animateurs télé pour un [battage] publicitaire démesuré. Lamentable. Un bon conseil: évitez ce sous-navet pour mo",
+    "juste": true
+   },
+   {
+    "ligne": 3824,
+    "indices": [
+     "autant d'éloges"
+    ],
+    "extrait": "à la mère qu'à l'ex-flic raciste et homophobe. Bon, est-ce que tout ça méritait [autant d'éloges] ? est-ce que Frances McDormand sort du lot par un jeu inspiré ? ... Pour moi, n",
+    "juste": true
+   },
+   {
+    "ligne": 4797,
+    "indices": [
+     "surestimé"
+    ],
+    "extrait": "Totalement [surestimé].. Une ambiance qui n'est pas sans rappeler celle de \"Affreux, sales et méchants",
+    "juste": true
+   },
+   {
+    "ligne": 6660,
+    "indices": [
+     "surestimé"
+    ],
+    "extrait": "Le film [surestimé] par excellence... Où est l'histoire ?! Quelle est l'intrigue ?! Un casting 4 ét",
+    "juste": true
+   },
+   {
+    "ligne": 7930,
+    "indices": [
+     "surcotèe"
+    ],
+    "extrait": "gui, actrice formidable partie trop tôt! Au final, une misèrable petite comèdie [surcotèe] sur un scènario d'une èlèmentaire scolaritè et interprètèe avec un manque de ta",
+    "juste": true
+   },
+   {
+    "ligne": 7939,
+    "indices": [
+     "surestimés"
+    ],
+    "extrait": "complètement décroché au bout d'une heure, la tête en pop-corn ! Après les très [surestimés] \"Les retrouvailles de la famille Adams\" et \"Un cadeau pour Noël\" (ils en font d",
+    "juste": false
+   },
+   {
+    "ligne": 8749,
+    "indices": [
+     "surcoté"
+    ],
+    "extrait": "Décevant et [surcoté] : voilà ce qui me vient à l'esprit pour qualifier ce film. Cette chronique soci",
+    "juste": true
+   },
+   {
+    "ligne": 8904,
+    "indices": [
+     "comprends pas le succès"
+    ],
+    "extrait": "ce film est une catastrophe, je [comprends pas le succès] qu'il l'entoure: acteurs moyens, scénarios faible, et des costumes digne de lad",
+    "juste": true
+   },
+   {
+    "ligne": 9659,
+    "indices": [
+     "surcôtées"
+    ],
+    "extrait": "eulent réalistes, comme \"la Vie d'Adèle\" et qui sont inalement de vraies purges [surcôtées]. D'autres comme De gré ou de Force, passent étonnamment inaperçus mais sont suc",
+    "juste": false
+   },
+   {
+    "ligne": 11338,
+    "indices": [
+     "surestimé"
+    ],
+    "extrait": "De ce navet [surestimé], il reste une photographie magnifique, une remarquable performance de Matthew M",
+    "juste": true
+   },
+   {
+    "ligne": 12296,
+    "indices": [
+     "battage"
+    ],
+    "extrait": "Ne vous fiez pas au [battage]-copinage de nos médias, c'est tout simplement du bavardage indigeste dépourvu d",
+    "juste": true
+   },
+   {
+    "ligne": 13560,
+    "indices": [
+     "surestimé"
+    ],
+    "extrait": "Film dramatique légèrement [surestimé] aux Oscars (surtout les nominations pour le meilleur film et le meilleur acteur",
+    "juste": true
+   },
+   {
+    "ligne": 14239,
+    "indices": [
+     "surnoté"
+    ],
+    "extrait": "i est long, mou et qui sert a rien? Reponse: Premier contact. Selon moi un film [surnoté] sous pretexte que c'est un film intimiste et que \"ça change des gros blockbuste",
+    "juste": true
+   },
+   {
+    "ligne": 14795,
+    "indices": [
+     "surestimé"
+    ],
+    "extrait": "est du \"Katanga\". A quand un DVD pour balayer d'un revers de main le très, très [surestimé] Les Oies sauvages ?",
+    "juste": false
+   },
+   {
+    "ligne": 15177,
+    "indices": [
+     "surévalué"
+    ],
+    "extrait": "Peckinpah est un cinéaste pour le moins [surévalué] si on considère que la majorité de ses films sont très loin d'être brillants ma",
+    "juste": true
+   },
+   {
+    "ligne": 15314,
+    "indices": [
+     "surestimè"
+    ],
+    "extrait": "raphique d'Albertine Sarrazin, \"L'astragale\" est un petit os du pied lègèrement [surestimè]! Histoire d'amour et de cavale entre une èvadèe de prison et un mauvais garçon!",
+    "juste": true
+   },
+   {
+    "ligne": 15676,
+    "indices": [
+     "autant d'éloges"
+    ],
+    "extrait": "en défaut ce film. Ce n'est pas facile d'écrire une critique sur un film qui a [autant d'éloges] et lui mettre 5 alors qu'au fond on en mettrait peut-être moins. Ce qui en fait",
+    "juste": false
+   },
+   {
+    "ligne": 16160,
+    "indices": [
+     "surestimé"
+    ],
+    "extrait": "ualifier de chef d'oeuvre (personnellement je trouve la version avec Lon Chaney [surestimé] !!!) c'est celui de Gaston Leroux.",
+    "juste": false
+   },
+   {
+    "ligne": 16616,
+    "indices": [
+     "tant d'éloges"
+    ],
+    "extrait": "Franchement, c'est vraiment mal foutu. Pourquoi [tant d'éloges] ?",
+    "juste": true
+   },
+   {
+    "ligne": 17220,
+    "indices": [
+     "surestimé"
+    ],
+    "extrait": "ement prétentieux que son quasi-remake par le même auteur (qui a aussi signé le [surestimé] \"Narc\", j'ai nommé \"Mi$e à prix\"...",
+    "juste": false
+   },
+   {
+    "ligne": 17258,
+    "indices": [
+     "surestimé"
+    ],
+    "extrait": "aspérer.Tout cela est mou et improbable. Hatawhay est décidément un réalisateur [surestimé].",
+    "juste": true
+   },
+   {
+    "ligne": 17596,
+    "indices": [
+     "surestimée"
+    ],
+    "extrait": "Encore un film qui jouit d'une réputation largement [surestimée], il faut attendre 45 minutes (pendant lesquelles l'ennui n'est pas loin) avant",
+    "juste": true
+   },
+   {
+    "ligne": 17623,
+    "indices": [
+     "comprends pas cet engouement"
+    ],
+    "extrait": "Bof bof bof... je ne [comprends pas cet engouement] pour un film intellectuel, bavard et donc somme toute assez superficiel. Certes",
+    "juste": true
+   },
+   {
+    "ligne": 17986,
+    "indices": [
+     "surestimè",
+     "Surèvaluè"
+    ],
+    "extrait": "encore aujourd'hui d'une très bonne rèputation alors que c'est un film un poil [surestimè] dont le sujet est trop vite sacrifiè au larmoyant d'un banal mèlo! Pourtant ave (…) i reprend l'air du « Adagio » d’Albinoni, diamant brut de la musique classique! [Surèvaluè]....",
+    "juste": true
+   },
+   {
+    "ligne": 20301,
+    "indices": [
+     "comprends pas l'engouement"
+    ],
+    "extrait": "honnetement je ne [comprends pas l'engouement] de la presse. on s'ennuie à mourir. c'est vraiment peu interessant et longuet.",
+    "juste": true
+   },
+   {
+    "ligne": 21466,
+    "indices": [
+     "surévalué"
+    ],
+    "extrait": "age, certes déprimant, mais dont la profondeur introspective dépasse de loin le [surévalué] \"8 et demi\" de Fellini.",
+    "juste": false
+   },
+   {
+    "ligne": 23163,
+    "indices": [
+     "surestimée"
+    ],
+    "extrait": "premier long-métrage de cinéma d'Oliver Hirschbiegel est une oeuvre totalement [surestimée], irréaliste, ubuesque, mal interprétée et accessoirement, très mal mis en scène",
+    "juste": true
+   },
+   {
+    "ligne": 23313,
+    "indices": [
+     "surestimé"
+    ],
+    "extrait": "très [surestimé], pas si subversif que ça et peu emballant, c'est américain et très \"fabriqué",
+    "juste": true
+   },
+   {
+    "ligne": 23566,
+    "indices": [
+     "comprends pas l'engouement"
+    ],
+    "extrait": "Je ne [comprends pas l'engouement] pour ce film. Est-ce la réalité sociale qui réveille les consciences paresseuse",
+    "juste": true
+   },
+   {
+    "ligne": 23757,
+    "indices": [
+     "surestimés"
+    ],
+    "extrait": "e temps est révolu et un d'entre eux, parmi les plus célèbres et aussi les plus [surestimés], affiche sans la moindre pudeur comme il est dit dans les commentaires ci-desso",
+    "juste": false
+   },
+   {
+    "ligne": 25542,
+    "indices": [
+     "tant d'éloges"
+    ],
+    "extrait": "née tambour battant du début à la fin. Pourquoi ma note est-elle si basse après [tant d'éloges] pour un film de genre horrifique? Tout simplement parce que je ne perçois pas l",
+    "juste": true
+   },
+   {
+    "ligne": 25562,
+    "indices": [
+     "comprends pas l'engouement"
+    ],
+    "extrait": "érêt, tout comme beaucoup de choses dans ce film d'ailleurs. En tout cas, je ne [comprends pas l'engouement] pour ce film. Moi, je me suis fait chier comme un rat crevé.",
+    "juste": true
+   },
+   {
+    "ligne": 26268,
+    "indices": [
+     "surcotè"
+    ],
+    "extrait": "Un film [surcotè]! Et une Catherine Hardwicke qui n'en finira pas de dècevoir par la suite en èta",
+    "juste": true
+   },
+   {
+    "ligne": 27324,
+    "indices": [
+     "comprend pas pourquoi un tel engouement"
+    ],
+    "extrait": "un réel décalage de culture entre nous européens et nos amis asiatiques. On ne [comprend pas pourquoi un tel engouement] pour Gil Pong, surtout à la fin, certaines actions sont vraiment caractéristiqu",
+    "juste": false
+   },
+   {
+    "ligne": 27429,
+    "indices": [
+     "surcoté"
+    ],
+    "extrait": "il n’est vraiment bon que sur quelques séquences, Gilda par exemple est un film [surcoté].",
+    "juste": false
+   },
+   {
+    "ligne": 27845,
+    "indices": [
+     "qui crient au chef d'œuvre"
+    ],
+    "extrait": "Ceux [qui crient au chef d'œuvre] sont encore plus miro qu'Audrey Hepburn. La première scène entre les trois pied",
+    "juste": true
+   },
+   {
+    "ligne": 28219,
+    "indices": [
+     "comprends pas le succès"
+    ],
+    "extrait": "Je ne [comprends pas le succès] d'estime pour ce film, car je n'ai vraiment pas accroché à ce personnage de Mar",
+    "juste": true
+   },
+   {
+    "ligne": 28415,
+    "indices": [
+     "surestimée"
+    ],
+    "extrait": "Une comédie assez [surestimée]. En 1967 c'est l'hilarant Woody Allen qui imagina \"What's New Pussycat ?\" en si",
+    "juste": true
+   },
+   {
+    "ligne": 28773,
+    "indices": [
+     "surévalue"
+    ],
+    "extrait": "Je n'ai pas vu l'original, donc je le [surévalue] peut être un peu (la même note que Black swan quand même), mais ce film est un",
+    "juste": false
+   },
+   {
+    "ligne": 28781,
+    "indices": [
+     "surestimé"
+    ],
+    "extrait": "e l'émotion facile pour âmes sensibles. La réalisatrice Véra Belmont a sûrement [surestimé] ses capacités, la faiblesse de la mise en scène nous freine constamment, chose",
+    "juste": false
+   },
+   {
+    "ligne": 28910,
+    "indices": [
+     "comprends pas comment on peut l'aimer"
+    ],
+    "extrait": "ile, cinéphage ou consommateur de cinéma. Je n'ai rien compris à ce film (je ne [comprends pas comment on peut l'aimer], mais je me dois de respecter l'opinion des autres). Ce film me fait penser aux",
+    "juste": true
+   },
+   {
+    "ligne": 29494,
+    "indices": [
+     "surestimé"
+    ],
+    "extrait": "donné quant à lui des indigestions cinéphiliques: Park Chan-Wook et son (trop) [surestimé] Old Boy. La poudre aux yeux de ce dernier est en effet complètement à l'opposé",
+    "juste": false
+   },
+   {
+    "ligne": 29645,
+    "indices": [
+     "on crie au chef d'oeuvre"
+    ],
+    "extrait": "ns pas ; certains de ses films sont pompeux, \"mais comme c'est novateur et bien [on crie au chef d'oeuvre]\". 1967. Ca se sent ; nous sommes davantage dans la veine de MASCULIN FEMININ qu",
+    "juste": true
+   },
+   {
+    "ligne": 31388,
+    "indices": [
+     "battage médiatique"
+    ],
+    "extrait": "raconte pas la suite mais vous pouvez la deviner. De plus, il fait l'objet d'un [battage médiatique] totalement injustifié, de pitoyables complots et d'affaires de monopoles et de",
+    "juste": true
+   },
+   {
+    "ligne": 31926,
+    "indices": [
+     "surévalué"
+    ],
+    "extrait": "film obtint la Palme d'Or au festival de Cannes 1980. Selon moi, ce film a été [surévalué]: seul l'interprétation et le montage m'ont plu. Mais cela reste un film agréabl",
+    "juste": true
+   },
+   {
+    "ligne": 33175,
+    "indices": [
+     "comprends pas qu'on puisse ne pas aimer"
+    ],
+    "extrait": "le scenario est au top, les acteurs idem dans ce film et je ne [comprends pas qu'on puisse ne pas aimer]",
+    "juste": false
+   },
+   {
+    "ligne": 33501,
+    "indices": [
+     "surestimé"
+    ],
+    "extrait": "(solution qui me parait peu plausible), soit ce film est pour ma part carrément [surestimé]. Bon, je déteste ce terme, mais là, crédidiou... Il s'agit donc du tout premier",
+    "juste": true
+   },
+   {
+    "ligne": 33795,
+    "indices": [
+     "surcotèe"
+    ],
+    "extrait": "t\" mais sans l'incroyable puissance sensuelle de cette dernière! Une adaptation [surcotèe] d'un roman policier, « Once Too Often » , d'un auteur de pulp qui se prènomme W",
+    "juste": true
+   },
+   {
+    "ligne": 33971,
+    "indices": [
+     "surestimés"
+    ],
+    "extrait": "L'un des films les plus [surestimés] que j'ai jamais vu... Grâce à une actualité brûlante et à une promo intelligent",
+    "juste": true
+   },
+   {
+    "ligne": 34284,
+    "indices": [
+     "surnoté"
+    ],
+    "extrait": "Film largement [surnoté] car vu uniquement par ceux qui allaient forcément l'aimer, du fait des critique",
+    "juste": true
+   },
+   {
+    "ligne": 34461,
+    "indices": [
+     "monde crie au génie"
+    ],
+    "extrait": "Tout le [monde crie au génie] pour ce film... et je ne vois vraiment pas pourquoi ! Personnellement je l'ai v",
+    "juste": true
+   },
+   {
+    "ligne": 34602,
+    "indices": [
+     "battage médiatique"
+    ],
+    "extrait": "er, des acteurs fabuleux, du suspens, le sentiment d'aller au delà de ce que le [battage médiatique] autour de l'affaire Kerviel a bien nous voulu nous révéler, une posture intelli",
+    "juste": false
+   },
+   {
+    "ligne": 34853,
+    "indices": [
+     "surévalué"
+    ],
+    "extrait": "and chose à sauver de ce film, probablement un des pires d'Hitchcock, largement [surévalué] par les critiques comme c'est souvent le cas avec les réalisations de l'Anglais",
+    "juste": true
+   },
+   {
+    "ligne": 35168,
+    "indices": [
+     "comprends pas cet engouement"
+    ],
+    "extrait": "Je ne [comprends pas cet engouement] pour ce film... en général j'adore les animes japonais mais là je me suis franc",
+    "juste": true
+   },
+   {
+    "ligne": 35656,
+    "indices": [
+     "surévalué"
+    ],
+    "extrait": "film mou et super ennuyeux et surtout [surévalué] par les note allocine excellent film pour faire la sieste seul le sujet est bon",
+    "juste": true
+   },
+   {
+    "ligne": 37707,
+    "indices": [
+     "surestimé"
+    ],
+    "extrait": "Film sans conteste [surestimé]. Très beau conte moderne entre un extra-terrestre et des enfants est avant tout",
+    "juste": true
+   },
+   {
+    "ligne": 38169,
+    "indices": [
+     "surestimé"
+    ],
+    "extrait": "étiser\" le moindre nuage dans un ciel de traîne ? Pour moi un film terriblement [surestimé]. Dramatiquement élitiste et poseur. Sur un sujet pareil (l'universalité d'un dr",
+    "juste": true
+   },
+   {
+    "ligne": 38820,
+    "indices": [
+     "comprend pas l'engouement"
+    ],
+    "extrait": "Ce film est la plus grande arnaque de 2014 A fuir Je ne [comprend pas l'engouement] de ce film \" salle complete\" peut etre juste car les gens aime bien alexandra l",
+    "juste": true
+   }
+  ]
+ },
+ "identification": {
+  "declenchements": 124,
+  "echantillon": [
+   {
+    "ligne": 289,
+    "indices": [
+     "on reconnait la patte"
+    ],
+    "extrait": "ssées sont très crédibles ! La réalisation est soignée, il n'y a rien à redire, [on reconnait la patte] d'Olivier Marchal.",
+    "juste": true
+   },
+   {
+    "ligne": 383,
+    "indices": [
+     "c'est un Scooby"
+    ],
+    "extrait": "iste du nom d'Heather Jasper-Howe!Au moins on aura appris un truc!Pour le reste [c'est un Scooby]-Doo ègale à lui même qui nous gratifie d'une danse disco...",
+    "juste": true
+   },
+   {
+    "ligne": 1493,
+    "indices": [
+     "c'est un Hitchcock"
+    ],
+    "extrait": "rédible et enfin d'une bonne interprétation. J'ai quand même mis une étoile car [c'est un Hitchcock] et qu'il y a deux-trois scènes intéressantes. Mais ça reste très moyen et sans",
+    "juste": true
+   },
+   {
+    "ligne": 2109,
+    "indices": [
+     "c'est du Jerome"
+    ],
+    "extrait": "al simplet), et la chorégraphie qui frise le vertige et puis il y a la musique, [c'est du Jerome] Kern (l'auteur de Show Boat quand même !). Avec un scénario un peu plus élaboré",
+    "juste": true
+   },
+   {
+    "ligne": 3189,
+    "indices": [
+     "C'est un Western"
+    ],
+    "extrait": "ent marié au milieu d'une guerre sanglante entre les indiens et les américains. [C'est un Western] initiatique de haute volée. La magnifique histoire tragique de fermiers traqués",
+    "juste": false
+   },
+   {
+    "ligne": 3201,
+    "indices": [
+     "On reconnais bien le style"
+    ],
+    "extrait": "nnelle, beau esthétiquement, des ralentis et autres effets biens placés, etc... [On reconnais bien le style] de Guy Ritchie, qui nous à fait un chef d'oeuvre !",
+    "juste": true
+   },
+   {
+    "ligne": 3722,
+    "indices": [
+     "On reconnaît bien la patte"
+    ],
+    "extrait": "[On reconnaît bien la patte] de Guy Ritchie. Film médiéval fantastique, effets spéciaux décors, musique... F",
+    "juste": true
+   },
+   {
+    "ligne": 5241,
+    "indices": [
+     "c'est un Massacre"
+    ],
+    "extrait": "rible ce qu'il a fait!!! Mais NON,pas l'ogre mais le réalisateur!!!! Au secours [c'est un Massacre],ca me brule les yeux!!! Je parle des graphismes pour l'ogre,des images de synth",
+    "juste": false
+   },
+   {
+    "ligne": 6689,
+    "indices": [
+     "c'est un Disney"
+    ],
+    "extrait": "tout pourri, je me demande comment la moyenne peut dépasser l'étoile... Certes [c'est un Disney], mais un des nuls, comparez avec Aladdin ou le Roi Lion 1 et vous verrez la dif",
+    "juste": true
+   },
+   {
+    "ligne": 7492,
+    "indices": [
+     "on reconnait direct la patte"
+    ],
+    "extrait": "mpact redoutable. Les couleurs et les décors sont une nouvelle fois excellents, [on reconnait direct la patte] Bruce Timm. Un petit mot sur la musique aussi qui est magnifique, Shirley Walke",
+    "juste": true
+   },
+   {
+    "ligne": 7563,
+    "indices": [
+     "On dirait du Godard"
+    ],
+    "extrait": "Un flop monumental. [On dirait du Godard] bas-de-gamme. Jean-Louis Trintignant ne ménage pourtant pas ses efforts, se mon",
+    "juste": false
+   },
+   {
+    "ligne": 7939,
+    "indices": [
+     "c'est un Mii"
+    ],
+    "extrait": "rso principal... Pinocchio est au départ un petit garçon en marionette. Ici, il [c'est un Mii] 3ds, donc en 3D... On n'y croit donc pas une seconde. Et puis ça braille, ça hu",
+    "juste": false
+   },
+   {
+    "ligne": 9234,
+    "indices": [
+     "on reconnait le style"
+    ],
+    "extrait": "lle du réalisateur il est difficile de croire à une coïncidence... Dès le début [on reconnait le style] scandinave, l'atmosphère bien particulière du nord, pesante et glaciale avec un",
+    "juste": false
+   },
+   {
+    "ligne": 9281,
+    "indices": [
+     "On dirait du Poultrygeist"
+    ],
+    "extrait": "Mouhahaha ! Ca, c'est du Z !! [On dirait du Poultrygeist], mais en encore moins bien fait. L'image est dégueu, les personnages sont d'un",
+    "juste": false
+   },
+   {
+    "ligne": 9345,
+    "indices": [
+     "c’est du Disney"
+    ],
+    "extrait": "ges sont plutôt attachants a suive, c’est bon signe. De toute façon, n voit que [c’est du Disney], déjà, c’est remplit de clin œil et pour les fans, ils vont adorés, surtout au",
+    "juste": true
+   },
+   {
+    "ligne": 12352,
+    "indices": [
+     "c'est un Spielberg"
+    ],
+    "extrait": "veloppée avec des personnages très attachants. Attention aux âmes sensibles car [c'est un Spielberg] beaucoup plus sombre.",
+    "juste": true
+   },
+   {
+    "ligne": 12894,
+    "indices": [
+     "C'est du Joe"
+    ],
+    "extrait": "[C'est du Joe] Dante pur jus : inventif et attachant mais aussi mordant. L'idée de jouets (y c",
+    "juste": true
+   },
+   {
+    "ligne": 13989,
+    "indices": [
+     "c'est du Spielberg"
+    ],
+    "extrait": "comme s'il en pleuvait... Exagéré sur les bords mais toujours acceptable quand [c'est du Spielberg]. Un J.Williams en grande forme. La scène finale est flamboyante. A voir!",
+    "juste": true
+   },
+   {
+    "ligne": 14040,
+    "indices": [
+     "c’est du Clint"
+    ],
+    "extrait": "ouleversante et violente. Et donc voila, la réalisation est juste fabuleuse, ça [c’est du Clint]. De plus, l’histoire est très prenante, très bien écrit et raconté. On a le dro",
+    "juste": true
+   },
+   {
+    "ligne": 14256,
+    "indices": [
+     "c'est un Imamura"
+    ],
+    "extrait": "Quoi qu'on en dise [c'est un Imamura] grand cru et surtout pur jus, dans la droite lignée de l' Anguille et de sa poé",
+    "juste": true
+   },
+   {
+    "ligne": 14312,
+    "indices": [
+     "c'est un Michel"
+    ],
+    "extrait": "mplacable et mèthodique, tel un Clint Eastwood dans un polar de Pècas! Sauf que [c'est un Michel] Caputo qui signe ce polar Z bas de gamme à la française! Adepte aussi du karatè",
+    "juste": true
+   },
+   {
+    "ligne": 14587,
+    "indices": [
+     "On dirait du Douglas"
+    ],
+    "extrait": "LE mélo japonais est incarné par Naruse (1905-1969). Voici son dernier film. [On dirait du Douglas] Sirk : les sentiments sont vrais, ils s'expriment, les couleurs vive, la musiqu",
+    "juste": false
+   },
+   {
+    "ligne": 17404,
+    "indices": [
+     "c'est du Lautner"
+    ],
+    "extrait": "rables gags\", éculés et qui tombent 9 fois sur 10 à plat. Ah! mais j'oubliais : [c'est du Lautner]... Quant aux excellents et très nombreux comédiens, ils sauvent les meubles mêm",
+    "juste": true
+   },
+   {
+    "ligne": 17851,
+    "indices": [
+     "c'est du Pagnole",
+     "C'est du Pagnole"
+    ],
+    "extrait": "Les acteurs en faisaient des tonnes et des tonnes. Je veux bien comprendre que [c'est du Pagnole], que ce sont des marseillais. Mais tout de même il y a des limites. Bien que le (…) trop court. Ce qui rend le déroulement de l'histoire et des scènes pathétique. [C'est du Pagnole] à la sauce Plus Belle la Vie (les résumés des épisodes précédent en moins Et du",
+    "juste": true
+   },
+   {
+    "ligne": 18155,
+    "indices": [
+     "c'est un Ken"
+    ],
+    "extrait": "uvoir. Filmé très simplement (en apparence) un peu comme un documentaire, enfin [c'est un Ken] Loach. Par ailleurs ce film se rapproche assez de la vie de l'acteur Gerulf Pan",
+    "juste": true
+   },
+   {
+    "ligne": 18523,
+    "indices": [
+     "C'est du Pialat"
+    ],
+    "extrait": "Histoire de plumard (y en a beaucoup). [C'est du Pialat]. Ca devrait etre suffisant pour donner envie à quiconque de voir ses films, j'e",
+    "juste": true
+   },
+   {
+    "ligne": 18638,
+    "indices": [
+     "on reconnaît l'univers"
+    ],
+    "extrait": "e aux allures de bourgade de western pour enraciner cette fable cruelle ? Ici l'[on reconnaît l'univers] du chapitre africain de Voyage au bout de la nuit, l'indolence de ces vieux bla",
+    "juste": false
+   },
+   {
+    "ligne": 19095,
+    "indices": [
+     "revu ce film"
+    ],
+    "extrait": "Cela faisait des années que je n'avais pas [revu ce film] catastrophe italien. Et malheureusement force est de constater que l'ensemble s",
+    "juste": true
+   },
+   {
+    "ligne": 19216,
+    "indices": [
+     "on dirait du Dani"
+    ],
+    "extrait": "t dans ce film, aucune maitrise. Elle est mignone tout plein cette belle magie, [on dirait du Dani] Lary. Sauf que lui sait nous bluffer. Moi en attendant, je me suis fait bien ch",
+    "juste": false
+   },
+   {
+    "ligne": 19754,
+    "indices": [
+     "c'est du Lautner"
+    ],
+    "extrait": "à un film avec un de Funès omniprésent sont déçus (les pauvres chéris). Ben non [c'est du Lautner] et du bon avec sa façon de filmer si inventive et si élégante. L'intrigue est a",
+    "juste": true
+   },
+   {
+    "ligne": 20425,
+    "indices": [
+     "c’est du Ghibli"
+    ],
+    "extrait": "t assez lent mais ce n’est jamais chiant. Et bien sur, que dire de l’animation, [c’est du Ghibli], c’est dessiné avec créativité, avec subtilité, et il y a pas mal d’expression",
+    "juste": true
+   },
+   {
+    "ligne": 20692,
+    "indices": [
+     "déjà vu ce film"
+    ],
+    "extrait": "Avais-je [déjà vu ce film] dans un passé lointain et, dans ce cas, qu'en avais-je pensé à l'époque ? Ou bi",
+    "juste": true
+   },
+   {
+    "ligne": 20946,
+    "indices": [
+     "déjà vu ce film"
+    ],
+    "extrait": "lle monte une équipe pour faire un braquage. Sauf que j'ai l'impression d'avoir [déjà vu ce film] ... Et c'est justement Ocean's Eleven : Danny Ocean's qui sort de prison et qui",
+    "juste": false
+   },
+   {
+    "ligne": 21491,
+    "indices": [
+     "on reconnait la patte"
+    ],
+    "extrait": "film de fin d'étude,certains passages sont bons,mais trainent trop en longueur ,[on reconnait la patte] du cinéaste,mais le scenario n'est pas terrible,on se demande si il y en a vrai",
+    "juste": true
+   },
+   {
+    "ligne": 21669,
+    "indices": [
+     "on reconnait bien le style"
+    ],
+    "extrait": "onflit, etc. Il y a quelques bonnes idées, l'ambiance est tout à fait correcte, [on reconnait bien le style] nordique et la mise en scène est pas mal, mais dans l'ensemble, ça manque de ry",
+    "juste": false
+   },
+   {
+    "ligne": 22048,
+    "indices": [
+     "c'est un Disney"
+    ],
+    "extrait": "très bon moment! (Restez après le générique, une surprise vous attend. Eh oui, [c'est un Disney], mais sa reste une adaptation Marvel!).",
+    "juste": true
+   },
+   {
+    "ligne": 22541,
+    "indices": [
+     "c'est du Balaguero"
+    ],
+    "extrait": "st visuellement beau, emotionnelement chargé, ça pourrait être du Del Toro mais [c'est du Balaguero]. et ça Jaume c'est un sacré compliment.",
+    "juste": true
+   },
+   {
+    "ligne": 22997,
+    "indices": [
+     "On reconnaît dans ce film"
+    ],
+    "extrait": "Un film très sombre et très inspiré. [On reconnaît dans ce film] toute la douceur dont Tsai Ming Liang est capable, quand il embrasse la destiné",
+    "juste": true
+   },
+   {
+    "ligne": 23038,
+    "indices": [
+     "C'est un Mickey"
+    ],
+    "extrait": "y laisser sa peau , rien d'autre ne compte pour lui que le ring et le show ... [C'est un Mickey] Rourke touchant que nous suivons dans ce film , l'histoire d'un homme qui cherc",
+    "juste": false
+   },
+   {
+    "ligne": 23433,
+    "indices": [
+     "c'est du Guitry"
+    ],
+    "extrait": "les acteurs et l'équipe technique. C'est un peu lourd mais on est dans le ton : [c'est du Guitry], ça ne fait aucun doute. Et du grand en plus. Car une fois que le film commence",
+    "juste": true
+   },
+   {
+    "ligne": 23957,
+    "indices": [
+     "on dirait du Godard"
+    ],
+    "extrait": "qui ne font rien passer. Avec tout le respect que j'ai pour la nouvelle vague, [on dirait du Godard] pour amateur. Je n'ai trouvé aucune poésie et aucun charme à ce film, j'en suis",
+    "juste": false
+   },
+   {
+    "ligne": 24712,
+    "indices": [
+     "revu ce film"
+    ],
+    "extrait": "j'ai vu et [revu ce film] -chaque mot prononcé par les deux amoureux a sa valeur-l'orgueil du gamin qui a",
+    "juste": true
+   },
+   {
+    "ligne": 25334,
+    "indices": [
+     "on reconnait bien le style"
+    ],
+    "extrait": "Film très triste , je n'ai pas compris la fin mais [on reconnait bien le style] du realisateur , ce n'est pas mon préféré de ce réalisateur mais il reste tout",
+    "juste": true
+   },
+   {
+    "ligne": 27122,
+    "indices": [
+     "C'est un Kiyoshi"
+    ],
+    "extrait": "[C'est un Kiyoshi] Kurosawa. Toujours sur les même thèmes, mais toujours aussi bons. On sent même",
+    "juste": true
+   },
+   {
+    "ligne": 28750,
+    "indices": [
+     "je reconnais ce film"
+    ],
+    "extrait": "Une petite déception pour moi!Alors [je reconnais ce film] se veut proche de la dure réalité sociale mais au final le rythme est poussif e",
+    "juste": false
+   },
+   {
+    "ligne": 28842,
+    "indices": [
+     "revu ce film"
+    ],
+    "extrait": "J'ai [revu ce film] à la télé avant hier ouh la lal! que c'est nul est daté. Labro n'a jamais été u",
+    "juste": true
+   },
+   {
+    "ligne": 29534,
+    "indices": [
+     "je l'ai déjà vu"
+    ],
+    "extrait": "Par exemple, je n'ai pas été choquée de voir Tintin porter une arme, parce que [je l'ai déjà vu] armé dans les bd ( ex: Il se bat avec une arme à la fin de Tintin au pays de l'",
+    "juste": false
+   },
+   {
+    "ligne": 30267,
+    "indices": [
+     "c’est un César"
+    ],
+    "extrait": "mise en scène qui est absolument grandiose. Au final le film de Bertrand Blier [c’est un César] du Meilleur Film, Meilleur réalisateur, Meilleure actrice (pour Carole Bouquet)",
+    "juste": false
+   },
+   {
+    "ligne": 30620,
+    "indices": [
+     "déjà vu ce film"
+    ],
+    "extrait": "n'arrive assurément pas à la cheville de ce qu'il voudrait être. Parce qu'on a [déjà vu ce film] mille fois, et qu'il mise tout sur l'attrait des décors et la peau des femmes f",
+    "juste": false
+   },
+   {
+    "ligne": 30917,
+    "indices": [
+     "c'est du Besson"
+    ],
+    "extrait": "ER. Les 24 heures du Mans filmait par un Coudelaire en sueur. Pour le scénario, [c'est du Besson], donc comme d'hab. On retiendra la belle BMW Kruger qui sait décidement tout fa",
+    "juste": true
+   },
+   {
+    "ligne": 31060,
+    "indices": [
+     "c’est du Gondry"
+    ],
+    "extrait": "uver devant un film qu’ils ont eux mêmes créé. C’est brillant, émouvant, drôle, [c’est du Gondry] quoi ! Auteur du livre \"Guide de Survie du Cinéphile Amateur\" (sortie janvier 2",
+    "juste": true
+   },
+   {
+    "ligne": 32999,
+    "indices": [
+     "on reconnaît la touche"
+    ],
+    "extrait": "qu'il me fallait voir pour compléter sa filmographie. Film totalement maîtrisé… [on reconnaît la touche] Kubrick dans les plans… dans la direction des acteurs et surtout dans le choix",
+    "juste": true
+   },
+   {
+    "ligne": 34145,
+    "indices": [
+     "c'est du Tarantino"
+    ],
+    "extrait": "Mais que ce film est ennuyant ! On va oublier deux secondes que [c'est du Tarantino], on va oublier que le méchant c'est Kurt Russel et on va essayer d'analyser le",
+    "juste": true
+   },
+   {
+    "ligne": 34648,
+    "indices": [
+     "déjà vu ce film"
+    ],
+    "extrait": "ues (et les vannes)... Bref on s'attend à tout puisqu'on a l'impression d'avoir [déjà vu ce film] 20x, mais le postulat de départ n'incitait pas à l'optimisme ni à la nouveauté,",
+    "juste": false
+   },
+   {
+    "ligne": 35318,
+    "indices": [
+     "on reconnaît la patte"
+    ],
+    "extrait": "Excellent western où l'[on reconnaît la patte] de Boetticher : concision, densité et sobriété caractérisent cette oeuvre dans",
+    "juste": true
+   },
+   {
+    "ligne": 35898,
+    "indices": [
+     "on reconnait néanmoins le style"
+    ],
+    "extrait": "sez long pour une comédie. La réalisation est quant à elle assez classique mais [on reconnait néanmoins le style] de Columbus, surtout au générique et dans l'ambiance générale. Pour ce qui est",
+    "juste": true
+   },
+   {
+    "ligne": 37051,
+    "indices": [
+     "c’est du Tarantino"
+    ],
+    "extrait": "rt à l’ensemble des films de vengeance, celui de Fatih Hakin est médiocre. Soit [c’est du Tarantino] sous Temesta, soit du John Whoo bavard. Chapitré de façon deuil, procès, vengea",
+    "juste": false
+   },
+   {
+    "ligne": 37177,
+    "indices": [
+     "On reconnait déjà sa patte"
+    ],
+    "extrait": "certainement pas parfait, mais c'est un vrai bijou pour tout fan de Tarantino. [On reconnait déjà sa patte] notamment au niveau des dialogues, et on y trouve plusieurs idées et références",
+    "juste": true
+   },
+   {
+    "ligne": 38220,
+    "indices": [
+     "revu ce film"
+    ],
+    "extrait": "que Guantanamera ressortait en salle ! ça fait au moins 20 ans que je n'ai pas [revu ce film] et je suis très heureuse de pouvoir à nouveau me faire plaisir et d'y emmener m",
+    "juste": true
+   },
+   {
+    "ligne": 38931,
+    "indices": [
+     "On dirait un Bond"
+    ],
+    "extrait": "C'est vide et on cherche le pourquoi du comment sans jamais rien trouver. [On dirait un Bond] au féminin qui cours dans tous les sens (la Terre de long en large donc) et aus",
+    "juste": false
+   }
+  ]
+ }
+}

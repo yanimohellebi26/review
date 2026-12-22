@@ -1,3 +1,5 @@
+from math import tanh
+
 import pytest
 
 from ai_engine import analyser_sentiment
@@ -14,6 +16,41 @@ from ai_engine import analyser_sentiment
 )
 def test_libelle(texte, label):
     assert analyser_sentiment(texte).label == label
+
+
+@pytest.mark.parametrize(
+    ("texte", "label"),
+    [
+        ("Pas une seconde d'ennui.", "positif"),
+        ("Sans aucun défaut, magnifique.", "positif"),
+        ("Trop long, trop lent, je me suis endormi.", "négatif"),
+        ("Rien à redire, c'est parfait.", "positif"),
+        ("Un poème sur la mer et les oiseaux.", "neutre"),
+        ("Beau mais un peu trop solennel à mon goût.", "mitigé"),
+    ],
+)
+def test_erreurs_de_l_ancien_lexique_et_libelles_gardes(texte, label):
+    assert analyser_sentiment(texte).label == label
+
+
+def test_termes_expliquent_le_score():
+    s = analyser_sentiment("Pas beau, mais très émouvant. Aucun intérêt pour le décor.")
+    assert tanh(sum(p for _, p in s.termes) / 2) == pytest.approx(s.score)
+    termes = {t["terme"]: t["poids"] for t in s.as_dict()["termes"]}
+    assert termes["pas beau"] < 0 < termes["émouvant"]
+    assert termes["aucun intérêt"] < 0
+
+
+def test_termes_affiches_limites_aux_plus_lourds():
+    long = "Magnifique, sublime, superbe, excellent, génial, parfait, émouvant, touchant, drôle, intense, décor."
+    affiches = analyser_sentiment(long).as_dict()["termes"]
+    assert len(affiches) == 8
+    assert "décor" not in [t["terme"] for t in affiches]
+
+
+def test_texte_sans_mot_connu():
+    s = analyser_sentiment("Zzz xqw, 1234 !")
+    assert (s.score, s.label, s.termes) == (0.0, "neutre", [])
 
 
 def test_score_borne_et_termes_explicatifs():

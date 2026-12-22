@@ -15,3 +15,4 @@ PLAN_PORTFOLIO.md
 !.env.example
 .vercel/
 *.db
+evaluation/

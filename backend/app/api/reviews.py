@@ -22,6 +22,7 @@ from app.schemas import (
     Revelation,
 )
 from app.services.analyse import analyser_avis
+from app.services.identifiants import id_public, trouver_oeuvre
 
 router = APIRouter()
 
@@ -51,27 +52,29 @@ def _communaute(db: Session, oeuvre_id: str, sauf: str) -> Communaute:
 
 
 def _revelee(o: Oeuvre) -> OeuvreRevelee:
-    return OeuvreRevelee(id=o.id, type=o.type, indice=o.indice, titre=o.titre, auteur=o.auteur, annee=o.annee)
+    return OeuvreRevelee(
+        id=id_public(o.id), type=o.type, indice=o.indice, titre=o.titre, auteur=o.auteur, annee=o.annee
+    )
 
 
 @router.get("/oeuvre/aleatoire", response_model=OeuvreMasquee, tags=["parcours"])
 def oeuvre_a_l_aveugle(
     reviewer: str = Query(pattern=REVIEWER_PATTERN), db: Session = Depends(get_db)
 ):
-    """Une œuvre pas encore notée, masquée : type et indice seulement."""
+    """Une œuvre pas encore notée, masquée : identifiant opaque, type et indice seulement."""
     oeuvres = list(db.execute(select(Oeuvre.id, Oeuvre.type)).tuples())
     deja = set(db.scalars(select(Avis.oeuvre_id).where(Avis.reviewer == reviewer)))
     choix = choisir_oeuvre(oeuvres, deja)
     if choix is None:
         raise HTTPException(status.HTTP_404_NOT_FOUND, "Tu as noté toutes les œuvres du catalogue.")
     o = db.get(Oeuvre, choix)
-    return OeuvreMasquee(id=o.id, type=o.type, indice=o.indice)
+    return OeuvreMasquee(id=id_public(o.id), type=o.type, indice=o.indice)
 
 
 @router.post("/avis/", response_model=Revelation, status_code=status.HTTP_201_CREATED, tags=["parcours"])
 def deposer_avis(entree: AvisEntree, db: Session = Depends(get_db)):
     """Enregistre l'avis, l'analyse, puis révèle l'œuvre et l'avis des autres."""
-    oeuvre = db.get(Oeuvre, entree.oeuvre_id)
+    oeuvre = trouver_oeuvre(db, entree.oeuvre_id)
     if oeuvre is None:
         raise HTTPException(status.HTTP_404_NOT_FOUND, "Œuvre inconnue.")
 
@@ -108,18 +111,18 @@ def resume_des_avis(
     db: Session = Depends(get_db),
 ):
     """Avis de la communauté — seulement après avoir soi-même noté l'œuvre."""
-    oeuvre = db.get(Oeuvre, oeuvre_id)
+    oeuvre = trouver_oeuvre(db, oeuvre_id)
     if oeuvre is None:
         raise HTTPException(status.HTTP_404_NOT_FOUND, "Œuvre inconnue.")
     a_note = db.scalar(
-        select(Avis.id).where(Avis.oeuvre_id == oeuvre_id, Avis.reviewer == reviewer)
+        select(Avis.id).where(Avis.oeuvre_id == oeuvre.id, Avis.reviewer == reviewer)
     )
     if a_note is None:
         raise HTTPException(
             status.HTTP_403_FORBIDDEN,
             "Note l'œuvre à l'aveugle avant de voir l'avis des autres.",
         )
-    return Resume(oeuvre=_revelee(oeuvre), communaute=_communaute(db, oeuvre_id, sauf=reviewer))
+    return Resume(oeuvre=_revelee(oeuvre), communaute=_communaute(db, oeuvre.id, sauf=reviewer))
 
 
 @router.get("/profil/{reviewer}", tags=["profil"])
