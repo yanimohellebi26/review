@@ -2,24 +2,29 @@
 
 [![CI](https://github.com/yanimohellebi26/review/actions/workflows/ci.yml/badge.svg)](https://github.com/yanimohellebi26/review/actions/workflows/ci.yml)
 
-▶ **Démo en ligne : <https://rawview-kappa.vercel.app>** · [démo vidéo (70 s)](docs/rawview-demo.mp4) · en local : `docker compose up --build`
+▶ **Démo en ligne : <https://rawview-kappa.vercel.app>** · [démo vidéo (36 s)](docs/rawview-demo.mp4) · en local : `docker compose up --build`
 
-Noter une œuvre **sans savoir laquelle**, puis seulement comparer avec les autres.
+Noter une œuvre sans savoir laquelle, puis comparer avec les autres.
 
-RAWVIEW montre un extrait ou une description (un incipit, un tableau décrit, un film résumé)
-sans titre, sans auteur et sans note publique. Tu donnes une note de 1 à 10 et quelques mots.
-Ensuite l'œuvre est révélée, avec la moyenne des autres, leurs avis et une analyse du tien.
+RAWVIEW accroche une œuvre au mur : un tableau, un extrait de film, trente secondes de musique
+ou quelques lignes d'un texte. Le cartel est caviardé. Tu donnes une note de 1 à 10 et quelques
+mots, puis les barres noires se retirent : titre, auteur, date, et les notes des autres sur la
+même échelle que la tienne.
 
-| 1. Noter sans savoir | 2. Révélation et comparaison |
+| Avant la note | Après la note |
 |---|---|
-| ![Une œuvre masquée : la description d'une pièce pour piano, sans titre ni auteur, une note de 1 à 10 et un champ de texte](docs/rawview-decouverte.png) | ![L'œuvre révélée : titre, ta note face à la moyenne des autres, ton du texte, signal « appel à la réputation » et profil de critique](docs/rawview-revelation.png) |
+| ![Un tableau au mur, sa signature cachée par une barre noire, et un cartel dont le titre, l'auteur et la date sont caviardés](docs/rawview-decouverte.png) | ![Le même tableau, signature visible : le cartel indique Impression, soleil levant, Claude Monet, 1872 ; la note 8 et celles des autres sont sur une même échelle](docs/rawview-revelation.png) |
 
-<sub>Captures de la démo en ligne, après trois avis.</sub>
+<details>
+<summary>Sur téléphone</summary>
 
-**Démo vidéo (70 s, sans son)** : [`docs/rawview-demo.mp4`](docs/rawview-demo.mp4) — trois œuvres notées
-à l'aveugle, la révélation, un signal « appel à la réputation » et le profil de critique.
-Enregistrée le 11/12/2026, avant le nouveau moteur de ton, dans Chrome headless sur l'application lancée avec `docker compose up` ; les
-légendes sont ajoutées par le script d'enregistrement.
+<img src="docs/rawview-decouverte-mobile.png" width="300" alt="Avant la note : l'œuvre, le cartel caviardé, la note et le texte tiennent sur un écran de téléphone"> <img src="docs/rawview-revelation-mobile.png" width="300" alt="Après la note : le cartel découvert et les notes des autres">
+
+</details>
+
+La [vidéo](docs/rawview-demo.mp4) (36 s, sans son) montre un tableau, un film et une musique notés à
+la suite. Elle est filmée dans Chrome sur l'application lancée en local, avec un tirage des œuvres
+arrangé pour montrer trois genres.
 
 ## Le parcours « avis à l'aveugle »
 
@@ -33,7 +38,7 @@ sequenceDiagram
     U->>W: GET /api/oeuvre/aleatoire?reviewer=id
     W->>A: GET /oeuvre/aleatoire
     A->>E: choisir_oeuvre(non notées, types déjà vus)
-    A-->>U: {id opaque, type, indice} — ni titre, ni auteur, ni notes
+    A-->>U: {id opaque, type, extrait, média} — ni titre, ni auteur, ni notes
     U->>W: POST /api/avis/ {note, texte}
     W->>A: POST /avis/
     A->>E: analyser_sentiment + detecter_signaux
@@ -44,12 +49,18 @@ sequenceDiagram
 
 
 1. **Découvrir** : `GET /oeuvre/aleatoire` renvoie une œuvre que tu n'as pas encore notée,
-   réduite à un identifiant opaque, un type et un indice. L'API n'envoie le titre, l'auteur et
-   les notes qu'après ton avis. L'extrait, lui, peut en dire long : celui de *L'Albatros*
-   contient le mot.
+   réduite à un identifiant opaque, un type, un extrait et un fichier à voir ou à écouter. L'API
+   n'envoie le titre, l'auteur, les crédits et les notes qu'après ton avis. La première œuvre est
+   toujours un tableau.
 2. **Noter** : `POST /avis/` enregistre ta note et ton texte, puis les analyse.
 3. **Comparer** : la même réponse révèle l'œuvre, la moyenne des autres avis, ton écart à
    cette moyenne et les signaux repérés dans ton texte.
+
+Rien ne doit nommer l'œuvre avant la note. Les fichiers portent l'identifiant opaque, sont encodés
+à neuf sans métadonnées, et la signature de Monet est couverte d'une barre noire jusqu'à la note.
+`backend/tests/test_medias.py` cherche les mots du titre et de l'auteur dans l'extrait, dans l'URL
+et dans les octets de chaque fichier. Deux limites : l'identifiant n'est pas un secret (le catalogue
+est public, on peut le recalculer), et beaucoup de visiteurs reconnaîtront *La Nuit étoilée*.
 
 La règle « noter d'abord » est appliquée par l'API, pas seulement par l'interface :
 `GET /avis/summary/{id}` répond **403** tant que tu n'as pas noté l'œuvre, et un second avis
@@ -162,10 +173,28 @@ python evaluation/signaux.py precision   # refait ce tableau depuis les annotati
 
 ## Catalogue de démonstration
 
-`data/oeuvres.json` contient 13 œuvres (poèmes, livres, musique, films, tableaux). Les extraits
-littéraires viennent d'œuvres du domaine public ; les autres indices sont des descriptions
-rédigées pour le projet. Chaque œuvre est livrée avec trois **avis d'exemple fictifs**, pour
-que la comparaison ait un sens dès le premier lancement ; l'interface les marque « exemple ».
+`data/oeuvres.json` contient 13 œuvres du domaine public : 5 textes (deux strophes, trois incipits),
+3 musiques, 3 films et 2 tableaux. Chacune a trois avis d'exemple fictifs, pour que la comparaison
+ait un sens dès le premier lancement ; l'interface les marque « exemple ».
+
+| Œuvre | Extrait montré | Source | Droits de l'enregistrement ou de la copie |
+|---|---|---|---|
+| *Gymnopédie n° 1*, Satie | 30 s | [Robin Alciatore, piano, Musopen](https://commons.wikimedia.org/wiki/File:Erik_Satie_-_gymnopedies_-_la_1_ere._lent_et_douloureux.ogg) | domaine public |
+| *Clair de lune*, Debussy | 30 s | [Laurens Goedhart, piano, 2011](https://commons.wikimedia.org/wiki/File:Clair_de_lune_(Claude_Debussy)_Suite_bergamasque.ogg) | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/deed.fr) ; extrait coupé, fondu et mis à niveau |
+| *Symphonie n° 5*, Beethoven | 30 s | [Orchestre du Skidmore College, Musopen](https://commons.wikimedia.org/wiki/File:Ludwig_van_Beethoven_-_symphony_no._5_in_c_minor,_op._67_-_i._allegro_con_brio.ogg) | domaine public |
+| *Fantasmagorie*, Émile Cohl, 1908 | 30 s, muet | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Fantasmagorie_(1908).webm) | domaine public (Cohl est mort en 1938) |
+| *Le Voyage dans la Lune*, Georges Méliès, 1902 | 24 s, muet | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Le_Voyage_dans_la_Lune_(1902).webm) | domaine public (Méliès est mort en 1938) |
+| *Le Vol du grand rapide*, Edwin S. Porter, 1903 | 28 s, muet | [Library of Congress](https://commons.wikimedia.org/wiki/File:The_Great_Train_Robbery_(1903).webm) | domaine public (Porter est mort en 1941) |
+| *Impression, soleil levant*, Monet | entier, signature masquée avant la note | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Monet_-_Impression,_Sunrise.jpg) | domaine public |
+| *La Nuit étoilée*, Van Gogh | entier | [Google Art Project](https://commons.wikimedia.org/wiki/File:Van_Gogh_-_Starry_Night_-_Google_Art_Project.jpg) | domaine public |
+
+Chaque média a une description écrite, pour qui ne peut ni le voir ni l'entendre. Les fichiers servis
+sont dans `frontend/static/oeuvres/` (moins de 1,8 Mo chacun). Pour les refaire :
+
+```bash
+pip install -r medias/requirements.txt
+python medias/preparer.py   # télécharge les sources, coupe, encode, met à jour data/medias.json
+```
 
 ## Pile technique
 
@@ -246,9 +275,10 @@ review/
 ├── ai_engine/          # sentiment, signaux de biais, profil, recommandation
 ├── api/index.py        # point d'entrée de la démo Vercel (API sous /api)
 ├── backend/            # API FastAPI (app/), Dockerfile, tests
-├── data/oeuvres.json   # catalogue de démonstration
+├── data/               # catalogue (oeuvres.json) et médias (medias.json, généré)
 ├── evaluation/         # mesures sur le jeu Allociné (hors application)
-├── frontend/           # SvelteKit, Dockerfile, configuration nginx
+├── frontend/           # SvelteKit, Dockerfile, configuration nginx, médias servis
+├── medias/             # préparation des extraits anonymes (hors application)
 ├── docker-compose.yml
 ├── vercel.json         # build de l'interface et routage /api pour Vercel
 └── .env.example
@@ -256,7 +286,9 @@ review/
 
 ## Licence
 
-Code sous licence [MIT](LICENSE). Les extraits littéraires du catalogue sont dans le domaine public.
+Code sous licence [MIT](LICENSE). Les œuvres du catalogue sont dans le
+domaine public ; les droits de chaque enregistrement ou copie sont dans le tableau du catalogue. Police
+[Hanken Grotesk](https://github.com/marcologous/hanken-grotesk), licence OFL.
 
 ## Auteur
 
