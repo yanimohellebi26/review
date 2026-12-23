@@ -1,8 +1,29 @@
 """Schémas d'entrée et de sortie de l'API."""
 
+from typing import Literal
+
 from pydantic import BaseModel, Field, field_validator
 
 REVIEWER_PATTERN = r"^[A-Za-z0-9-]{8,64}$"
+
+
+class Media(BaseModel):
+    """Extrait à voir ou à écouter. L'URL ne contient qu'une empreinte."""
+
+    genre: Literal["audio", "video", "image"]
+    url: str
+    affiche: str | None = None
+    largeur: int | None = None
+    hauteur: int | None = None
+    duree: float | None = None
+    onde: list[float] | None = Field(default=None, description="niveau sonore, de 0 à 1")
+
+
+class Credit(BaseModel):
+    texte: str
+    licence: str
+    licence_url: str
+    source: str
 
 
 class OeuvreMasquee(BaseModel):
@@ -11,12 +32,14 @@ class OeuvreMasquee(BaseModel):
     id: str
     type: str
     indice: str
+    media: Media | None = None
 
 
 class OeuvreRevelee(OeuvreMasquee):
     titre: str
     auteur: str
     annee: int | None
+    credit: Credit | None = None
 
 
 class AvisEntree(BaseModel):

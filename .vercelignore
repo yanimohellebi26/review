@@ -1,6 +1,7 @@
 # Envoyé à Vercel : l'interface, l'API, le moteur et le catalogue. Le reste reste ici.
 .deps/
 .scratch/
+.travail/
 .ruff_cache/
 **/.pytest_cache/
 **/__pycache__/
@@ -16,3 +17,4 @@ PLAN_PORTFOLIO.md
 .vercel/
 *.db
 evaluation/
+medias/

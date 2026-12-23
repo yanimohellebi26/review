@@ -144,8 +144,12 @@ coverage/
 # Environnement local (dépendances installées hors venv, brouillons)
 .deps/
 .scratch/
+.travail/
 .pytest_cache/
 .ruff_cache/
 
 # Jeu Allociné téléchargé par evaluation/allocine.py
 evaluation/donnees/
+
+# Sources téléchargées par medias/preparer.py
+medias/sources/
