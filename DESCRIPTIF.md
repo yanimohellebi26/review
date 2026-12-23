@@ -3,8 +3,8 @@
 ## Description
 
 A cultural review platform built to keep social influence out of your first impression. You discover a work —
-a novel's opening line, a poem, a film, a painting or a piece of music described — with no title, no author and
-no public score. You rate it from 1 to 10 and say what you felt. Only then is the work revealed, with the average
+a painting, a film clip, thirty seconds of music, a poem or a novel's opening line — with no title, no author and
+no public score. You rate it from 1 to 10 and say what you felt. Only then do the black bars on its wall label pull back, with the average
 of the other reviews, your gap to it and an analysis of your own text.
 
 ## What it brings
@@ -28,12 +28,13 @@ single-page app served by nginx, which proxies the API; PostgreSQL stores the re
 ## Status
 
 Working end to end: blind discovery, rating, reveal, comparison, analysis and profile, on a demo catalogue of
-13 works with clearly labelled example reviews. The tone engine
+13 public-domain works (8 to watch, view or hear) with clearly labelled example reviews. Tests check that no
+title or author leaks through a media file's URL or metadata. The tone engine
 reaches 92.0% accuracy on the 20,000 Allociné test reviews (65.8% for the hand-written lexicon it replaced, 93.4% for
-TF-IDF with logistic regression); the precision of each social-influence cue is reported in the README. 76 pytest tests and a GitHub Actions CI that runs the full flow
+TF-IDF with logistic regression); the precision of each social-influence cue is reported in the README. 111 pytest tests and a GitHub Actions CI that runs the full flow
 under Docker Compose. Live demo with no API key at <https://rawview-kappa.vercel.app>: the same code, with the
 static frontend and the FastAPI app in a Vercel Python function on an ephemeral SQLite database (reviews are not
-kept). A 70-second demo video is in `docs/`.
+kept). A 36-second demo video is in `docs/`.
 
 ## Tech Stack
 

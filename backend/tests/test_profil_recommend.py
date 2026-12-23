@@ -51,5 +51,11 @@ def test_privilegie_le_type_le_moins_note():
     assert choisir_oeuvre(OEUVRES, {"a", "c"}, random.Random(1)) == "d"
 
 
+def test_commence_par_un_tableau():
+    oeuvres = [*OEUVRES, ("e", "tableau")]
+    assert {choisir_oeuvre(oeuvres, set(), random.Random(i)) for i in range(20)} == {"e"}
+    assert choisir_oeuvre(oeuvres, {"e"}, random.Random(0)) != "e"
+
+
 def test_rien_a_proposer_quand_tout_est_note():
     assert choisir_oeuvre(OEUVRES, {"a", "b", "c", "d"}) is None

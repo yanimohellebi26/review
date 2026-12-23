@@ -21,6 +21,7 @@ from app.schemas import (
     Resume,
     Revelation,
 )
+from app.services import catalogue
 from app.services.analyse import analyser_avis
 from app.services.identifiants import id_public, trouver_oeuvre
 
@@ -42,6 +43,7 @@ def _communaute(db: Session, oeuvre_id: str, sauf: str) -> Communaute:
         nb_avis=len(autres),
         nb_exemples=sum(a.exemple for a in autres),
         moyenne=round(mean(a.note for a in autres), 2) if autres else None,
+        repartition=dict(Counter(a.note for a in autres)),
         sentiments=dict(Counter(a.sentiment_label for a in autres)),
         signaux=dict(Counter(code for a in autres for code in a.signaux)),
         avis=[
@@ -53,7 +55,8 @@ def _communaute(db: Session, oeuvre_id: str, sauf: str) -> Communaute:
 
 def _revelee(o: Oeuvre) -> OeuvreRevelee:
     return OeuvreRevelee(
-        id=id_public(o.id), type=o.type, indice=o.indice, titre=o.titre, auteur=o.auteur, annee=o.annee
+        id=id_public(o.id), type=o.type, indice=o.indice, titre=o.titre, auteur=o.auteur, annee=o.annee,
+        media=catalogue.media(o.id, revelee=True), credit=catalogue.credit(o.id),
     )
 
 
@@ -61,14 +64,17 @@ def _revelee(o: Oeuvre) -> OeuvreRevelee:
 def oeuvre_a_l_aveugle(
     reviewer: str = Query(pattern=REVIEWER_PATTERN), db: Session = Depends(get_db)
 ):
-    """Une œuvre pas encore notée, masquée : identifiant opaque, type et indice seulement."""
-    oeuvres = list(db.execute(select(Oeuvre.id, Oeuvre.type)).tuples())
+    """Une œuvre pas encore notée, masquée : identifiant opaque, type, extrait et média anonyme."""
+    oeuvres = [
+        (oid, t) for oid, t in db.execute(select(Oeuvre.id, Oeuvre.type)).tuples()
+        if catalogue.au_catalogue(oid)
+    ]
     deja = set(db.scalars(select(Avis.oeuvre_id).where(Avis.reviewer == reviewer)))
     choix = choisir_oeuvre(oeuvres, deja)
     if choix is None:
         raise HTTPException(status.HTTP_404_NOT_FOUND, "Tu as noté toutes les œuvres du catalogue.")
     o = db.get(Oeuvre, choix)
-    return OeuvreMasquee(id=id_public(o.id), type=o.type, indice=o.indice)
+    return OeuvreMasquee(id=id_public(o.id), type=o.type, indice=o.indice, media=catalogue.media(o.id))
 
 
 @router.post("/avis/", response_model=Revelation, status_code=status.HTTP_201_CREATED, tags=["parcours"])

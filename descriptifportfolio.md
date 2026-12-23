@@ -5,7 +5,7 @@ Rate a work without knowing what it is, then compare — the API keeps other peo
 
 ## Description
 A full-stack cultural review platform that inverts the usual review experience: you rate an anonymised work
-(an excerpt or a description, no title, no author, no public score) before seeing anything else, then the work is
+(a painting, a film clip, a music excerpt or a text, with no title, author or public score) before seeing anything else, then the work is
 revealed with the others' average, your gap to it and an analysis of your text. An explainable Python engine
 scores the tone of the review, flags social-influence cues in its wording and builds a reviewer profile from your
 blind-rating gaps. Built with SvelteKit + FastAPI, PostgreSQL, Docker Compose.
@@ -28,7 +28,8 @@ everyone else's.
 - Social-influence cues: appeal to reputation, argument from authority, anti-hype stance, recognised work, rating at odds with the text
 - Reviewer profile (harsh, generous, singular, aligned, nuanced) from the gap between blind ratings and the others' average
 - Next work never already rated, favouring the least-rated type
-- Demo catalogue of 13 works (public-domain excerpts or written descriptions) with labelled example reviews
+- Demo catalogue of 13 works (paintings, silent film clips, music excerpts and texts, all public domain) with labelled example reviews
+- Media files served under opaque names with metadata stripped, checked by tests
 
 ## Skills Demonstrated
 - Full-stack development with SvelteKit and FastAPI

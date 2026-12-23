@@ -1,0 +1,5 @@
+# Préparation des extraits (medias/preparer.py), hors application.
+-r ../backend/requirements.txt
+av==19.1.0
+numpy==2.5.5
+pillow==13.0.0

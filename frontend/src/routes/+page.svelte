@@ -1,5 +1,6 @@
 <script lang="ts">
-	import { onMount } from 'svelte';
+	import '@fontsource-variable/hanken-grotesk/index.css';
+	import { onMount, tick } from 'svelte';
 	import {
 		ApiError,
 		deposerAvis,
@@ -7,31 +8,49 @@
 		profil as chargerProfil,
 		type OeuvreMasquee,
 		type Profil,
-		type Revelation
+		type Revelation,
+		type Terme
 	} from '$lib/api';
-	import { identifiantCritique } from '$lib';
+	import { identifiantCritique, nouveauCritique } from '$lib';
+	import { compte, decimal, lignes } from '$lib/texte';
+	import Cartel from '$lib/Cartel.svelte';
+	import Echelle from '$lib/Echelle.svelte';
+	import Ecoute from '$lib/Ecoute.svelte';
+	import Projection from '$lib/Projection.svelte';
 
-	type Etape = 'accueil' | 'decouverte' | 'revelation' | 'fin';
-
-	const citation =
-		"Ce que tu vois n'est pas ce que tu crois. Ce que tu crois n'est pas toujours ce que tu ressens.";
-	const NOTES = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
 	const TEXTE_MIN = 10;
 
-	let reviewer = $state('');
-	let etape = $state<Etape>('accueil');
+	let reviewer = '';
 	let oeuvre = $state<OeuvreMasquee | null>(null);
 	let note = $state<number | null>(null);
 	let texte = $state('');
 	let revelation = $state<Revelation | null>(null);
 	let monProfil = $state<Profil | null>(null);
+	let fini = $state(false);
 	let erreur = $state('');
-	let chargement = $state(false);
+	let chargement = $state(true);
+	let titre = $state<HTMLElement | null>(null);
 
-	const peutEnvoyer = $derived(note !== null && texte.trim().length >= TEXTE_MIN && !chargement);
+	const manque = $derived(TEXTE_MIN - texte.trim().length);
+	const pret = $derived(note !== null && manque <= 0 && !chargement);
+	const aide = $derived(
+		note === null
+			? 'Choisis une note de 1 à 10.'
+			: manque === TEXTE_MIN
+				? 'Ajoute quelques mots.'
+				: manque > 0
+					? `Encore ${compte(manque, 'caractère')}.`
+					: 'Les notes des autres arrivent après la tienne.'
+	);
+	// Après la note, un tableau signé est montré sans la barre qui couvrait la signature.
+	const media = $derived(revelation?.oeuvre.media ?? oeuvre?.media ?? null);
 
 	onMount(() => {
 		reviewer = identifiantCritique();
+		suivante();
+		chargerProfil(reviewer)
+			.then((p) => (monProfil ??= p))
+			.catch(() => {});
 	});
 
 	async function suivante() {
@@ -41,11 +60,15 @@
 			oeuvre = await oeuvreAleatoire(reviewer);
 			note = null;
 			texte = '';
+			const enCours = revelation !== null;
 			revelation = null;
-			etape = 'decouverte';
+			if (enCours) scrollTo({ top: 0 });
 		} catch (e) {
-			if (e instanceof ApiError && e.status === 404) etape = 'fin';
-			else erreur = message(e);
+			if (e instanceof ApiError && e.status === 404) {
+				monProfil = await chargerProfil(reviewer).catch(() => monProfil);
+				fini = true;
+				scrollTo({ top: 0 });
+			} else erreur = message(e);
 		} finally {
 			chargement = false;
 		}
@@ -53,13 +76,16 @@
 
 	async function envoyer(event: SubmitEvent) {
 		event.preventDefault();
-		if (!oeuvre || note === null) return;
+		if (!oeuvre || note === null || !pret) return;
 		erreur = '';
 		chargement = true;
 		try {
 			revelation = await deposerAvis({ oeuvre_id: oeuvre.id, reviewer, note, texte });
-			etape = 'revelation';
-			monProfil = await chargerProfil(reviewer);
+			await tick();
+			titre?.focus({ preventScroll: true });
+			const doux = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+			titre?.scrollIntoView({ block: 'nearest', behavior: doux ? 'smooth' : 'auto' });
+			monProfil = await chargerProfil(reviewer).catch(() => monProfil);
 		} catch (e) {
 			erreur = message(e);
 		} finally {
@@ -67,508 +93,628 @@
 		}
 	}
 
-	function message(e: unknown): string {
-		if (e instanceof ApiError) return e.message;
-		return "L'API ne répond pas. Est-elle lancée ?";
+	function recommencer() {
+		reviewer = nouveauCritique();
+		monProfil = null;
+		revelation = null;
+		oeuvre = null;
+		fini = false;
+		suivante();
 	}
 
-	function signe(x: number): string {
-		return `${x > 0 ? '+' : ''}${x.toLocaleString('fr-FR', { maximumFractionDigits: 2 })}`;
+	function mots(termes: Terme[], signe: 1 | -1): string {
+		return termes
+			.filter((t) => t.poids * signe > 0)
+			.map((t) => t.terme)
+			.join(', ');
+	}
+
+	function message(e: unknown): string {
+		if (e instanceof ApiError && e.status < 500) return e.message;
+		return 'Le serveur ne répond pas. Réessaie dans quelques secondes.';
+	}
+
+	function ecartEnMots(r: Revelation): string {
+		const { nb_avis, nb_exemples, moyenne } = r.communaute;
+		if (moyenne === null || r.ecart === null)
+			return 'Personne d’autre n’a encore noté cette œuvre.';
+		const e = Math.abs(r.ecart);
+		const points = `${decimal(e)} ${e < 2 ? 'point' : 'points'}`;
+		const place =
+			e < 0.05
+				? 'Tu es pile sur la moyenne'
+				: `Tu es ${points} ${r.ecart > 0 ? 'au-dessus' : 'au-dessous'} de la moyenne`;
+		const sur =
+			nb_exemples === nb_avis
+				? `${compte(nb_avis, 'avis', 'avis')} d’exemple, écrits pour la démo`
+				: `${compte(nb_avis, 'avis', 'avis')}, dont ${nb_exemples} d’exemple`;
+		return `${place} (${sur}).`;
 	}
 </script>
 
 <svelte:head>
-	<title>RAWVIEW — avis à l'aveugle</title>
+	<title>RAWVIEW, noter une œuvre avant de savoir laquelle</title>
 	<meta
 		name="description"
-		content="Noter une œuvre sans savoir laquelle, puis comparer avec les autres."
+		content="Un tableau, un air, un film ou un texte sans titre ni auteur. Tu le notes, puis le cartel se découvre."
 	/>
 </svelte:head>
 
 <main>
-	<header>
-		<h1>RAWVIEW</h1>
-		{#if etape === 'accueil'}
-			<p class="subtitle">
-				Exprime ton ressenti sans influence. Une œuvre inconnue. Un avis sincère.
-			</p>
+	<div class="mur">
+		<header class="texte-mural">
+			<p class="nom">RAWVIEW</p>
+			<h1>Une œuvre sans étiquette. Tu la notes, puis son cartel se découvre.</h1>
+			{#if monProfil && monProfil.nb_avis > 0 && !fini}
+				<p class="compteur">{compte(monProfil.nb_avis, 'œuvre notée', 'œuvres notées')}</p>
+			{/if}
+		</header>
+
+		{#if fini}
+			<section class="bilan">
+				<h2>Tu as noté toutes les œuvres.</h2>
+				{#if monProfil}
+					<p>{monProfil.description}</p>
+					<table>
+						<thead>
+							<tr><th>Œuvre</th><th>Toi</th><th>Les autres</th></tr>
+						</thead>
+						<tbody>
+							{#each monProfil.historique as h (h.oeuvre)}
+								<tr>
+									<td>{h.oeuvre}</td>
+									<td class="moi">{h.note}</td>
+									<td>{h.moyenne_autres === null ? '–' : decimal(h.moyenne_autres)}</td>
+								</tr>
+							{/each}
+						</tbody>
+					</table>
+				{/if}
+				<button type="button" onclick={recommencer}>Refaire la visite</button>
+			</section>
+		{:else if oeuvre}
+			<div class="oeuvre" class:ecrite={!media}>
+				{#key oeuvre.id}
+					{#if media?.genre === 'image'}
+						<img src={media.url} alt={oeuvre.indice} width={media.largeur} height={media.hauteur} />
+					{:else if media?.genre === 'video'}
+						<Projection {media} description={oeuvre.indice} />
+					{:else if media?.genre === 'audio'}
+						<Ecoute {media} />
+					{:else}
+						<blockquote class:prose={lignes(oeuvre.indice).length === 1}>
+							{#each lignes(oeuvre.indice) as ligne, i (i)}<span>{ligne}</span>{/each}
+						</blockquote>
+					{/if}
+				{/key}
+			</div>
+			<div class="place-cartel">
+				<Cartel {oeuvre} revelee={revelation?.oeuvre ?? null} bind:titre />
+			</div>
+		{:else}
+			<div class="oeuvre attente" aria-live="polite">
+				{#if chargement}<p>On accroche l’œuvre…</p>{/if}
+			</div>
 		{/if}
-	</header>
+	</div>
 
-	{#if etape === 'accueil'}
-		<section class="carte accueil">
-			<ol class="regles">
-				<li><strong>Découvre</strong> un extrait ou une description, sans titre ni auteur.</li>
-				<li><strong>Note</strong> de 1 à 10 et dis ce que tu as ressenti.</li>
-				<li>
-					<strong>Compare</strong> : l'œuvre est révélée, avec l'avis des autres et l'analyse du tien.
-				</li>
-			</ol>
-			<button class="principal" onclick={suivante} disabled={chargement || !reviewer}>
-				Commencer l'expérience
-			</button>
-		</section>
-		<p class="quote">{citation}</p>
-	{/if}
-
-	{#if etape === 'decouverte' && oeuvre}
-		<section class="carte" aria-labelledby="titre-decouverte">
-			<p class="type">{oeuvre.type}</p>
-			<h2 id="titre-decouverte" class="sr-only">Œuvre à découvrir</h2>
-			<blockquote class="indice">{oeuvre.indice}</blockquote>
-
-			<form onsubmit={envoyer}>
-				<fieldset class="notes">
-					<legend>Ta note</legend>
-					{#each NOTES as n (n)}
-						<label class:choisie={note === n}>
-							<input type="radio" name="note" value={n} bind:group={note} />
-							{n}
-						</label>
-					{/each}
-				</fieldset>
-
-				<label class="champ" for="texte">Ce que tu as ressenti</label>
-				<textarea
-					id="texte"
-					bind:value={texte}
-					rows="4"
-					maxlength="2000"
-					placeholder="Quelques mots sincères, avant de savoir de quoi il s'agit…"
-				></textarea>
-				<p class="aide">
-					{texte.trim().length < TEXTE_MIN
-						? `Encore ${TEXTE_MIN - texte.trim().length} caractère(s) au minimum.`
-						: 'Les notes des autres restent cachées tant que tu n’as pas envoyé.'}
-				</p>
-
-				<button class="principal" type="submit" disabled={!peutEnvoyer}>
-					{chargement ? 'Envoi…' : 'Envoyer et révéler'}
-				</button>
-			</form>
-		</section>
-	{/if}
-
-	{#if etape === 'revelation' && revelation}
-		{@const r = revelation}
-		<section class="carte" aria-live="polite">
-			<p class="type">{r.oeuvre.type}</p>
-			<h2 class="titre-oeuvre">{r.oeuvre.titre}</h2>
-			<p class="auteur">{r.oeuvre.auteur}{r.oeuvre.annee ? ` · ${r.oeuvre.annee}` : ''}</p>
-
-			<div class="comparaison">
-				<div class="barre">
-					<span class="etiquette">Ta note</span>
-					<span class="jauge"><span class="rempli moi" style:width="{r.note * 10}%"></span></span>
-					<span class="valeur">{r.note}/10</span>
-				</div>
-				{#if r.communaute.moyenne !== null}
-					<div class="barre">
-						<span class="etiquette">Les autres</span>
-						<span class="jauge"
-							><span class="rempli autres" style:width="{r.communaute.moyenne * 10}%"></span></span
-						>
-						<span class="valeur"
-							>{r.communaute.moyenne.toLocaleString('fr-FR', { maximumFractionDigits: 1 })}/10</span
-						>
-					</div>
-					<p class="detail">
-						{r.communaute.nb_avis} autre(s) avis{r.communaute.nb_exemples
-							? `, dont ${r.communaute.nb_exemples} avis d'exemple fourni(s) avec la démo`
-							: ''} · écart {signe(r.ecart ?? 0)}
-					</p>
-				{:else}
-					<p class="detail">Tu es le premier à noter cette œuvre.</p>
+	<div class="sol">
+		{#if erreur}
+			<div class="erreur" role="alert">
+				<p>{erreur}</p>
+				{#if !oeuvre || erreur.includes('déjà noté')}
+					<button type="button" onclick={suivante} disabled={chargement}>
+						{oeuvre ? 'Œuvre suivante' : 'Réessayer'}
+					</button>
 				{/if}
 			</div>
+		{/if}
 
-			<h3>Analyse de ton avis</h3>
-			<p>
-				Ton : <strong>{r.analyse.sentiment.label}</strong>
-				<span class="detail">(score {signe(r.analyse.sentiment.score)})</span>
-			</p>
-			{#if r.analyse.sentiment.termes.length}
-				<ul class="puces">
-					{#each r.analyse.sentiment.termes as t, i (i)}
-						<li class:positif={t.poids > 0} class:negatif={t.poids < 0}>{t.terme}</li>
-					{/each}
-				</ul>
-			{/if}
+		{#if oeuvre && !fini && !revelation}
+			<form onsubmit={envoyer}>
+				<div class="saisie">
+					<Echelle bind:note />
+					<label class="masque" for="texte">Ce que tu ressens</label>
+					<textarea
+						id="texte"
+						bind:value={texte}
+						rows="2"
+						maxlength="2000"
+						placeholder="Ce que tu ressens, en quelques mots"
+						aria-describedby="aide"
+					></textarea>
+				</div>
+				<div class="envoi">
+					<button type="submit" disabled={!pret}>
+						{chargement ? 'Envoi…' : 'Découvrir le cartel'}
+					</button>
+					<p id="aide" aria-live="polite">{aide}</p>
+				</div>
+			</form>
+		{/if}
 
-			{#if r.analyse.signaux.length}
-				<ul class="signaux">
-					{#each r.analyse.signaux as s (s.code)}
-						<li>
-							<strong>{s.libelle}</strong> — {s.explication}
-							<span class="detail">({s.indices.join(', ')})</span>
-						</li>
-					{/each}
-				</ul>
-			{:else}
-				<p class="detail">Aucun signal d'influence sociale repéré dans ton texte.</p>
-			{/if}
+		{#if oeuvre && !fini && revelation}
+			{@const r = revelation}
+			{@const s = r.analyse.sentiment}
+			{@const favorables = mots(s.termes, 1)}
+			{@const defavorables = mots(s.termes, -1)}
+			<div class="resultat">
+				<div class="saisie">
+					<Echelle {note} communaute={r.communaute} />
+					<p class="bilan-note">
+						<strong>{r.note} sur 10.</strong>
+						{ecartEnMots(r)}
+					</p>
+				</div>
+				<div class="envoi">
+					<button type="button" onclick={suivante} disabled={chargement}>Œuvre suivante</button>
+				</div>
+			</div>
 
-			{#if r.communaute.avis.length}
-				<h3>Ce qu'en disent les autres</h3>
-				<ul class="avis-autres">
-					{#each r.communaute.avis as a, i (i)}
-						<li>
-							<span class="note-autre">{a.note}/10</span>
-							{a.texte}
-							{#if a.exemple}<span class="badge">exemple</span>{/if}
-						</li>
-					{/each}
-				</ul>
-			{/if}
-
-			{#if monProfil}
-				<div class="profil">
-					<h3>Ton profil de critique</h3>
-					<p>{monProfil.description}</p>
-					{#if monProfil.ecart_moyen !== null && monProfil.ecart_absolu_moyen !== null}
-						<p class="detail">
-							{monProfil.nb_comparables} avis comparés · écart moyen {signe(monProfil.ecart_moyen)}
-							· écart absolu moyen {monProfil.ecart_absolu_moyen.toLocaleString('fr-FR', {
-								maximumFractionDigits: 2
-							})} (en points sur 10)
+			<div class="lecture">
+				<section>
+					<h3>Ton avis</h3>
+					<p class="citation">{texte.trim()}</p>
+					<p>
+						Ton {s.label}.
+						{#if favorables}Mots favorables : {favorables}.{/if}
+						{#if defavorables}Mots défavorables : {defavorables}.{/if}
+					</p>
+					{#each r.analyse.signaux as signal (signal.code)}
+						<p>
+							<strong>{signal.libelle}.</strong>
+							{signal.explication}
+							{#if signal.indices.length}({signal.indices.join(', ')}){/if}
 						</p>
 					{:else}
-						<p class="detail">{monProfil.nb_comparables} avis comparable(s) sur 3 nécessaires.</p>
-					{/if}
-				</div>
-			{/if}
+						<p>Aucun signe d’influence des autres dans ton texte.</p>
+					{/each}
+				</section>
 
-			<button class="principal" onclick={suivante} disabled={chargement}>Œuvre suivante</button>
-		</section>
-	{/if}
+				{#if r.communaute.avis.length}
+					<section>
+						<h3>Les autres</h3>
+						<ul>
+							{#each r.communaute.avis as a, i (i)}
+								<li>
+									<b>{a.note}</b>
+									<span
+										>{a.texte}{#if a.exemple}&nbsp;<small>(exemple)</small>{/if}</span
+									>
+								</li>
+							{/each}
+						</ul>
+					</section>
+				{/if}
 
-	{#if etape === 'fin'}
-		<section class="carte">
-			<h2>Tu as tout noté.</h2>
-			{#if monProfil}<p>{monProfil.description}</p>{/if}
-			<p class="detail">Le catalogue de démonstration compte une douzaine d'œuvres.</p>
-		</section>
-	{/if}
-
-	{#if erreur}
-		<p class="erreur" role="alert">{erreur}</p>
-	{/if}
+				{#if monProfil}
+					<section>
+						<h3>Ta façon de noter</h3>
+						<p>{monProfil.description}</p>
+						{#if monProfil.ecart_moyen === null}
+							<p>
+								{compte(monProfil.nb_comparables, 'œuvre comparée', 'œuvres comparées')}, il en faut
+								3.
+							</p>
+						{:else}
+							<p>
+								En moyenne, {decimal(Math.abs(monProfil.ecart_moyen))}
+								{Math.abs(monProfil.ecart_moyen) < 2 ? 'point' : 'points'}
+								{monProfil.ecart_moyen < 0 ? 'au-dessous' : 'au-dessus'} des autres, sur
+								{compte(monProfil.nb_comparables, 'œuvre')}.
+							</p>
+						{/if}
+					</section>
+				{/if}
+			</div>
+		{/if}
+	</div>
 </main>
 
 <style>
+	:global(:root) {
+		--mur: #f2f5f7;
+		--sol: #d9dcde;
+		--gris: #555c62;
+		--vermillon: #cb3216;
+		--accrochage: 0 2px 3px rgb(20 30 40 / 0.22), 0 18px 28px -10px rgb(20 30 40 / 0.38);
+		--hauteur-oeuvre: clamp(15rem, 54vh, 40rem);
+	}
+
 	:global(html) {
-		min-height: 100%;
-		background: #05040a radial-gradient(circle at 20% 0%, #2e1065 0%, #0f0a1e 45rem, #05040a 70rem)
-			no-repeat;
+		background: var(--sol);
 	}
 
 	:global(body) {
 		margin: 0;
-		color: #f4f1fb;
-		font-family:
-			system-ui,
-			-apple-system,
-			'Segoe UI',
-			sans-serif;
+		color: #000;
+		font-family: 'Hanken Grotesk Variable', 'Helvetica Neue', Arial, sans-serif;
+		font-size: 1rem;
+		line-height: 1.45;
+	}
+
+	:global(button) {
+		padding: 0.7rem 1.4rem;
+		border: 0;
+		border-radius: 0;
+		background: #000;
+		color: #fff;
+		font: inherit;
+		font-weight: 600;
+		cursor: pointer;
+	}
+
+	:global(button:hover:not(:disabled)) {
+		background: #33393e;
+	}
+
+	:global(button:active:not(:disabled)) {
+		background: #555c62;
+	}
+
+	:global(button:disabled) {
+		background: #83898e;
+		cursor: not-allowed;
+	}
+
+	:global(:is(button, a, summary, textarea):focus-visible) {
+		outline: 3px solid #000;
+		outline-offset: 3px;
+	}
+
+	:global(a) {
+		color: inherit;
 	}
 
 	main {
-		min-height: 100vh;
 		display: flex;
 		flex-direction: column;
-		align-items: center;
-		padding: 3rem 1.25rem;
-		box-sizing: border-box;
+		min-height: 100vh;
+		min-height: 100dvh;
 	}
 
-	header {
-		text-align: center;
+	/* Le mur et le sol partagent les mêmes trois colonnes. */
+	.mur,
+	form,
+	.resultat {
+		display: grid;
+		grid-template-columns: 13rem minmax(0, 1fr) 16rem;
+		column-gap: clamp(1.5rem, 4vw, 4.5rem);
+	}
+
+	.mur {
+		flex: 1;
+		box-sizing: border-box;
+		min-height: calc(100dvh - 12.5rem);
+		align-items: center;
+		padding: 2rem clamp(1rem, 3vw, 3rem) 2.5rem;
+		background: var(--mur);
+	}
+
+	.texte-mural {
+		align-self: start;
+	}
+
+	.nom {
+		margin: 0 0 1rem;
+		font-weight: 800;
 	}
 
 	h1 {
-		font-family: 'DM Serif Display', Georgia, serif;
-		font-size: clamp(3rem, 9vw, 4.5rem);
-		letter-spacing: 0.04em;
-		margin: 0 0 1rem;
-		text-shadow: 0 0 24px rgba(139, 92, 246, 0.45);
+		margin: 0;
+		font-size: 1.375rem;
+		line-height: 1.25;
+		font-weight: 500;
+		text-wrap: pretty;
 	}
 
-	.subtitle {
-		font-size: 1.35rem;
-		max-width: 40rem;
-		margin: 0 auto 2rem;
-		color: #ddd6fe;
+	.compteur {
+		margin: 1rem 0 0;
+		color: var(--gris);
 	}
 
-	.carte {
-		width: 100%;
-		max-width: 44rem;
-		background: rgba(255, 255, 255, 0.06);
-		border: 1px solid rgba(255, 255, 255, 0.12);
-		border-radius: 18px;
-		padding: 1.75rem;
-		box-sizing: border-box;
-		box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
-	}
-
-	.accueil {
-		text-align: left;
-	}
-
-	.regles {
-		line-height: 1.7;
-		margin: 0 0 1.5rem;
-		padding-left: 1.25rem;
-	}
-
-	.type {
-		text-transform: uppercase;
-		letter-spacing: 0.18em;
-		font-size: 0.8rem;
-		color: #c4b5fd;
-		margin: 0 0 0.75rem;
-	}
-
-	.indice {
-		font-family: Georgia, serif;
-		font-size: 1.2rem;
-		line-height: 1.6;
-		margin: 0 0 1.5rem;
-		padding-left: 1rem;
-		border-left: 3px solid #8b5cf6;
-	}
-
-	.notes {
-		border: none;
-		padding: 0;
-		margin: 0 0 1.25rem;
-		display: flex;
-		flex-wrap: wrap;
-		gap: 0.4rem;
-	}
-
-	.notes legend {
-		margin-bottom: 0.5rem;
-		font-weight: 600;
-	}
-
-	.notes label {
-		width: 2.6rem;
-		height: 2.6rem;
+	.oeuvre {
 		display: grid;
 		place-items: center;
-		border-radius: 50%;
-		border: 1px solid rgba(255, 255, 255, 0.25);
-		cursor: pointer;
-		transition: background 0.15s;
+		min-height: var(--hauteur-oeuvre);
 	}
 
-	.notes label:not(.choisie):hover {
-		background: rgba(139, 92, 246, 0.35);
-	}
-
-	.notes label:focus-within {
-		outline: 2px solid #c4b5fd;
-		outline-offset: 2px;
-	}
-
-	.notes label.choisie {
-		background: #8b5cf6;
-		border-color: #c4b5fd;
-		font-weight: 700;
-	}
-
-	.notes input {
-		position: absolute;
-		opacity: 0;
-		pointer-events: none;
-	}
-
-	.champ {
+	.oeuvre img {
 		display: block;
-		font-weight: 600;
-		margin-bottom: 0.5rem;
+		width: auto;
+		height: auto;
+		max-width: 100%;
+		max-height: var(--hauteur-oeuvre);
+		box-shadow: var(--accrochage);
+	}
+
+	.attente {
+		grid-column: 2;
+		color: var(--gris);
+	}
+
+	blockquote {
+		margin: 0;
+		font-size: clamp(1.35rem, 2.35vw, 2.4rem);
+		line-height: 1.3;
+		font-weight: 500;
+		letter-spacing: -0.012em;
+	}
+
+	blockquote span {
+		display: block;
+		padding-left: 1.2em;
+		text-indent: -1.2em;
+	}
+
+	blockquote.prose {
+		max-width: 22em;
+	}
+
+	blockquote.prose span {
+		padding: 0;
+		text-indent: 0;
+	}
+
+	.place-cartel {
+		align-self: end;
+	}
+
+	.sol {
+		padding: 1.5rem clamp(1rem, 3vw, 3rem) 2rem;
+		border-top: 6px solid #aeb4b8;
+		background: var(--sol);
+	}
+
+	.saisie {
+		grid-column: 2;
+	}
+
+	.envoi {
+		grid-column: 3;
+		align-self: end;
+	}
+
+	.resultat .envoi {
+		align-self: start;
+	}
+
+	.envoi button {
+		width: 100%;
+		min-height: 3.25rem;
+	}
+
+	.envoi p {
+		margin: 0.6rem 0 0;
+		font-size: 0.875rem;
+		min-height: 1.45em;
+	}
+
+	form .envoi {
+		display: flex;
+		flex-direction: column-reverse;
+	}
+
+	form .envoi p {
+		margin: 0 0 0.6rem;
 	}
 
 	textarea {
-		width: 100%;
+		display: block;
 		box-sizing: border-box;
-		border-radius: 12px;
-		border: 1px solid rgba(255, 255, 255, 0.25);
-		background: rgba(0, 0, 0, 0.3);
+		width: 100%;
+		margin-top: 0.9rem;
+		padding: 0.7rem 0.85rem;
+		border: 0;
+		border-radius: 0;
+		background: #fff;
 		color: inherit;
-		padding: 0.8rem;
 		font: inherit;
 		resize: vertical;
 	}
 
-	.aide,
-	.detail {
-		color: #a8a1bd;
-		font-size: 0.9rem;
+	textarea::placeholder {
+		color: var(--gris);
+		opacity: 1;
 	}
 
-	button.principal {
-		background: #8b5cf6;
-		color: white;
-		padding: 0.9rem 2.2rem;
-		font: inherit;
-		font-size: 1.1rem;
-		font-weight: 600;
-		border: none;
-		border-radius: 14px;
-		box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
-		cursor: pointer;
-		margin-top: 1rem;
-		transition:
-			background 0.2s,
-			transform 0.2s;
+	.bilan-note {
+		margin: 0.5rem 0 0;
 	}
 
-	button.principal:hover:not(:disabled) {
-		background: #6d28d9;
-		transform: scale(1.04);
-	}
-
-	button.principal:disabled {
-		opacity: 0.5;
-		cursor: not-allowed;
-	}
-
-	.titre-oeuvre {
-		font-family: 'DM Serif Display', Georgia, serif;
-		font-size: 2rem;
-		margin: 0;
-	}
-
-	.auteur {
-		margin: 0.25rem 0 1.5rem;
-		color: #ddd6fe;
-	}
-
-	.comparaison {
-		margin-bottom: 1.5rem;
-	}
-
-	.barre {
+	.lecture {
 		display: grid;
-		grid-template-columns: 6rem 1fr 3.5rem;
-		align-items: center;
-		gap: 0.75rem;
-		margin-bottom: 0.5rem;
-	}
-
-	.jauge {
-		height: 0.7rem;
-		background: rgba(255, 255, 255, 0.1);
-		border-radius: 999px;
-		overflow: hidden;
-	}
-
-	.rempli {
-		display: block;
-		height: 100%;
-		border-radius: 999px;
-	}
-
-	.rempli.moi {
-		background: #8b5cf6;
-	}
-
-	.rempli.autres {
-		background: #f59e0b;
-	}
-
-	.valeur {
-		text-align: right;
-		font-variant-numeric: tabular-nums;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: clamp(1.5rem, 4vw, 4.5rem);
+		margin-top: 2.25rem;
 	}
 
 	h3 {
-		margin: 1.5rem 0 0.5rem;
-		font-size: 1.05rem;
+		margin: 0 0 0.5rem;
+		font-size: 1.125rem;
 	}
 
-	.puces {
-		list-style: none;
+	.lecture p {
+		margin: 0 0 0.6rem;
+	}
+
+	.citation {
+		overflow-wrap: anywhere;
+	}
+
+	.citation::before {
+		content: '« ';
+	}
+
+	.citation::after {
+		content: ' »';
+	}
+
+	ul {
+		margin: 0;
 		padding: 0;
-		display: flex;
-		flex-wrap: wrap;
-		gap: 0.4rem;
+		list-style: none;
 	}
 
-	.puces li {
-		padding: 0.15rem 0.6rem;
-		border-radius: 999px;
-		font-size: 0.85rem;
-		background: rgba(255, 255, 255, 0.1);
+	li {
+		display: grid;
+		grid-template-columns: 1.75rem 1fr;
+		margin-bottom: 0.6rem;
 	}
 
-	.puces li.positif {
-		background: rgba(16, 185, 129, 0.25);
+	small {
+		color: var(--gris);
+		font-size: 0.8125rem;
 	}
 
-	.puces li.negatif {
-		background: rgba(239, 68, 68, 0.25);
+	.bilan {
+		grid-column: 2 / -1;
+		max-width: 40rem;
 	}
 
-	.signaux,
-	.avis-autres {
-		padding-left: 1.1rem;
-		line-height: 1.55;
+	.bilan h2 {
+		margin: 0 0 0.5rem;
+		font-size: 2.25rem;
+		line-height: 1.15;
 	}
 
-	.note-autre {
-		font-weight: 700;
-		margin-right: 0.35rem;
+	table {
+		width: 100%;
+		margin: 1.5rem 0;
+		border-collapse: collapse;
 		font-variant-numeric: tabular-nums;
 	}
 
-	.badge {
-		font-size: 0.7rem;
-		text-transform: uppercase;
-		letter-spacing: 0.08em;
-		border: 1px solid rgba(255, 255, 255, 0.3);
-		border-radius: 6px;
-		padding: 0 0.35rem;
-		margin-left: 0.35rem;
-		color: #a8a1bd;
+	th {
+		font-weight: 500;
+		color: var(--gris);
 	}
 
-	.profil {
-		margin-top: 1.5rem;
-		padding: 1rem 1.25rem;
-		border-radius: 12px;
-		background: rgba(139, 92, 246, 0.15);
+	th,
+	td {
+		padding: 0.4rem 0;
+		border-bottom: 1px solid #c4cacf;
+		text-align: right;
 	}
 
-	.profil h3 {
-		margin-top: 0;
+	:is(th, td):first-child {
+		text-align: left;
 	}
 
-	.quote {
-		margin-top: 2.5rem;
-		font-style: italic;
-		font-size: 1.15rem;
-		color: #c9c2da;
-		max-width: 40rem;
-		text-align: center;
+	.moi {
+		color: var(--vermillon);
+		font-weight: 700;
 	}
 
 	.erreur {
-		margin-top: 1rem;
-		color: #fecaca;
-		background: rgba(239, 68, 68, 0.2);
-		padding: 0.6rem 1rem;
-		border-radius: 10px;
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.75rem 1.5rem;
+		align-items: center;
+		margin-bottom: 1.25rem;
+		padding: 0.75rem 1rem;
+		background: #fff;
 	}
 
-	.sr-only {
+	.erreur p {
+		margin: 0;
+	}
+
+	.masque {
 		position: absolute;
 		width: 1px;
 		height: 1px;
 		overflow: hidden;
-		clip: rect(0 0 0 0);
-		white-space: nowrap;
+		clip-path: inset(50%);
+	}
+
+	/* Tablette : le texte mural passe au-dessus. */
+	@media (max-width: 1100px) {
+		.mur,
+		form,
+		.resultat {
+			grid-template-columns: minmax(0, 1fr) 14rem;
+			row-gap: 1.75rem;
+		}
+
+		.texte-mural {
+			grid-column: 1 / -1;
+		}
+
+		.nom {
+			margin-bottom: 0.35rem;
+		}
+
+		.saisie,
+		.attente {
+			grid-column: 1;
+		}
+
+		.envoi {
+			grid-column: 2;
+		}
+
+		.bilan {
+			grid-column: 1 / -1;
+		}
+	}
+
+	/* Téléphone : œuvre, cartel, note et texte dans un même écran. */
+	@media (max-width: 700px) {
+		:global(:root) {
+			--hauteur-oeuvre: clamp(12rem, 34vh, 20rem);
+		}
+
+		.mur,
+		form,
+		.resultat {
+			grid-template-columns: minmax(0, 1fr);
+			row-gap: 0.9rem;
+		}
+
+		.mur {
+			min-height: 0;
+			align-content: start;
+			padding-block: 0.75rem 1rem;
+		}
+
+		.nom {
+			margin: 0;
+		}
+
+		h1 {
+			font-size: 1rem;
+		}
+
+		.compteur {
+			display: none;
+		}
+
+		.oeuvre {
+			min-height: 0;
+		}
+
+		.oeuvre.ecrite {
+			min-height: 12rem;
+			place-items: center start;
+		}
+
+		.sol {
+			padding-block: 0.5rem 1rem;
+		}
+
+		.saisie,
+		.envoi {
+			grid-column: 1;
+		}
+
+		textarea {
+			margin-top: 0.6rem;
+		}
+
+		.lecture {
+			grid-template-columns: minmax(0, 1fr);
+			margin-top: 1.5rem;
+		}
 	}
 </style>

@@ -15,3 +15,9 @@ export function identifiantCritique(): string {
 	}
 	return id;
 }
+
+/** Repart de zéro : un nouvel identifiant, donc toutes les œuvres à redécouvrir. */
+export function nouveauCritique(): string {
+	localStorage.removeItem(CLE);
+	return identifiantCritique();
+}

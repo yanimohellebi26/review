@@ -18,12 +18,13 @@ def initialiser(engine, catalogue: Path) -> None:
 
 
 def charger_catalogue(db: Session, catalogue: Path) -> int:
-    """Ajoute les œuvres absentes et leurs avis d'exemple. Idempotent."""
+    """Ajoute les œuvres absentes et leurs avis d'exemple, met à jour l'extrait des autres. Idempotent."""
     donnees = json.loads(catalogue.read_text(encoding="utf-8"))
-    existantes = set(db.scalars(select(Oeuvre.id)))
+    existantes = {o.id: o for o in db.scalars(select(Oeuvre))}
     ajoutees = 0
     for o in donnees["oeuvres"]:
         if o["id"] in existantes:
+            existantes[o["id"]].indice = o["indice"]
             continue
         db.add(
             Oeuvre(

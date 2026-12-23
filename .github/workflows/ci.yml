@@ -24,7 +24,7 @@ jobs:
           cache: pip
           cache-dependency-path: backend/requirements*.txt
       - run: pip install -r backend/requirements-dev.txt
-      - run: ruff check ai_engine backend api evaluation
+      - run: ruff check ai_engine backend api evaluation medias
       - run: pytest
         working-directory: backend
 
@@ -62,6 +62,8 @@ jobs:
           oeuvre=$(curl -fsS "$base/api/oeuvre/aleatoire?reviewer=$r")
           echo "$oeuvre"
           id=$(echo "$oeuvre" | python3 -c 'import json,sys; d=json.load(sys.stdin); assert "titre" not in d; print(d["id"])')
+          media=$(echo "$oeuvre" | python3 -c 'import json,sys; print(json.load(sys.stdin)["media"]["url"])')
+          curl -fsSI "$base$media" | tee /dev/stderr | grep -qi '^content-type: image/webp'
           test "$(curl -s -o /dev/null -w '%{http_code}' "$base/api/avis/summary/$id?reviewer=$r")" = 403
           curl -fsS -X POST "$base/api/avis/" -H 'Content-Type: application/json' \
             -d "{\"oeuvre_id\":\"$id\",\"reviewer\":\"$r\",\"note\":8,\"texte\":\"Une belle découverte, très touchante.\"}" \

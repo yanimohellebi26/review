@@ -19,6 +19,11 @@ def id_public(oeuvre_id: str) -> str:
     return sha256(f"rawview:{oeuvre_id}".encode()).hexdigest()[:16]
 
 
+def id_revele(oeuvre_id: str) -> str:
+    """Nom du fichier montré après la note, quand il diffère (tableau signé)."""
+    return sha256(f"rawview-revele:{oeuvre_id}".encode()).hexdigest()[:16]
+
+
 def trouver_oeuvre(db: Session, public: str) -> Oeuvre | None:
     """L'œuvre désignée par un identifiant public, ou None."""
     for oeuvre_id in db.scalars(select(Oeuvre.id)):

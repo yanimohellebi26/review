@@ -25,7 +25,7 @@ def test_sante(client):
 def test_oeuvre_masquee_ne_revele_ni_titre_ni_notes(client, reviewer):
     r = client.get("/oeuvre/aleatoire", params={"reviewer": reviewer})
     assert r.status_code == 200
-    assert set(r.json()) == {"id", "type", "indice"}
+    assert set(r.json()) == {"id", "type", "indice", "media"}
     oeuvre = PAR_ID_PUBLIC[r.json()["id"]]
     assert oeuvre["titre"] not in r.text and oeuvre["auteur"] not in r.text
 
@@ -48,7 +48,7 @@ def test_identifiant_public_stable():
     assert id_public("clair-de-lune") == "a1d9941bc7ee80af"
 
 
-@pytest.mark.parametrize("cle_interne", ["clair-de-lune", "metropolis"])
+@pytest.mark.parametrize("cle_interne", ["clair-de-lune", "fantasmagorie"])
 def test_cle_interne_refusee(client, reviewer, cle_interne):
     assert deposer(client, reviewer, cle_interne).status_code == 404
     r = client.get(f"/avis/summary/{cle_interne}", params={"reviewer": reviewer})
@@ -79,6 +79,7 @@ def test_revelation_apres_avis(client, reviewer):
     assert communaute["nb_avis"] >= len(notes_exemples)
     assert communaute["nb_exemples"] == len(notes_exemples)
     assert all(a["texte"] != "Un classique, mais vraiment magnifique." for a in communaute["avis"])
+    assert sum(communaute["repartition"].values()) == communaute["nb_avis"]
     assert corps["ecart"] == round(9 - communaute["moyenne"], 2)
 
     assert corps["analyse"]["sentiment"]["label"] == "positif"
