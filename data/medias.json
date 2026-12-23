@@ -6,5 +6,5 @@
   "impression": {"genre": "image", "fichier": "da9091808805b592.webp", "largeur": 1400, "hauteur": 1086, "fichier_revele": "e25e3a91f6fc0d10.webp"},
   "nuit-etoilee": {"genre": "image", "fichier": "0e09df4f424f840f.webp", "largeur": 1400, "hauteur": 1108},
   "vol-du-rapide": {"genre": "video", "fichier": "670e65f5132cc04c.mp4", "affiche": "670e65f5132cc04c.webp", "largeur": 640, "hauteur": 480, "duree": 28.0},
-  "voyage-lune": {"genre": "video", "fichier": "389f353efb597161.mp4", "affiche": "389f353efb597161.webp", "largeur": 640, "hauteur": 480, "duree": 30.0}
+  "voyage-lune": {"genre": "video", "fichier": "389f353efb597161.mp4", "affiche": "389f353efb597161.webp", "largeur": 640, "hauteur": 480, "duree": 24.0}
 }

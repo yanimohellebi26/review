@@ -75,6 +75,7 @@ class Communaute(BaseModel):
     nb_avis: int
     nb_exemples: int
     moyenne: float | None
+    repartition: dict[int, int] = Field(description="nombre d'avis par note, sur tous les avis")
     sentiments: dict[str, int]
     signaux: dict[str, int]
     avis: list[AvisCommunaute]

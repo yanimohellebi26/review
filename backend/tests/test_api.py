@@ -79,6 +79,7 @@ def test_revelation_apres_avis(client, reviewer):
     assert communaute["nb_avis"] >= len(notes_exemples)
     assert communaute["nb_exemples"] == len(notes_exemples)
     assert all(a["texte"] != "Un classique, mais vraiment magnifique." for a in communaute["avis"])
+    assert sum(communaute["repartition"].values()) == communaute["nb_avis"]
     assert corps["ecart"] == round(9 - communaute["moyenne"], 2)
 
     assert corps["analyse"]["sentiment"]["label"] == "positif"

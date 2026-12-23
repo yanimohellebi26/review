@@ -43,6 +43,7 @@ def _communaute(db: Session, oeuvre_id: str, sauf: str) -> Communaute:
         nb_avis=len(autres),
         nb_exemples=sum(a.exemple for a in autres),
         moyenne=round(mean(a.note for a in autres), 2) if autres else None,
+        repartition=dict(Counter(a.note for a in autres)),
         sentiments=dict(Counter(a.sentiment_label for a in autres)),
         signaux=dict(Counter(code for a in autres for code in a.signaux)),
         avis=[

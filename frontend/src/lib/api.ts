@@ -1,8 +1,24 @@
 // Client de l'API RAWVIEW. Par défaut, même origine via /api (proxy nginx ou Vite).
 const BASE = (import.meta.env.VITE_API_URL as string | undefined)?.replace(/\/$/, '') || '/api';
 
-export type OeuvreMasquee = { id: string; type: string; indice: string };
-export type OeuvreRevelee = OeuvreMasquee & { titre: string; auteur: string; annee: number | null };
+export type Media = {
+	genre: 'audio' | 'video' | 'image';
+	url: string;
+	affiche: string | null;
+	largeur: number | null;
+	hauteur: number | null;
+	duree: number | null;
+	onde: number[] | null;
+};
+export type Credit = { texte: string; licence: string; licence_url: string; source: string };
+
+export type OeuvreMasquee = { id: string; type: string; indice: string; media: Media | null };
+export type OeuvreRevelee = OeuvreMasquee & {
+	titre: string;
+	auteur: string;
+	annee: number | null;
+	credit: Credit | null;
+};
 
 export type Terme = { terme: string; poids: number };
 export type Signal = { code: string; libelle: string; explication: string; indices: string[] };
@@ -11,6 +27,7 @@ export type Communaute = {
 	nb_avis: number;
 	nb_exemples: number;
 	moyenne: number | null;
+	repartition: Record<string, number>;
 	sentiments: Record<string, number>;
 	signaux: Record<string, number>;
 	avis: { note: number; texte: string; sentiment: string; exemple: boolean }[];
@@ -37,6 +54,7 @@ export type Profil = {
 	profil: string;
 	description: string;
 	signaux_frequents: { code: string; nb: number }[];
+	historique: { oeuvre: string; type: string; note: number; moyenne_autres: number | null }[];
 };
 
 export class ApiError extends Error {
