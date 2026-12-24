@@ -11,7 +11,7 @@
 		type Revelation,
 		type Terme
 	} from '$lib/api';
-	import { identifiantCritique, nouveauCritique } from '$lib';
+	import { identifiantCritique, nouveauCritique, oeuvresVues, retenirVue } from '$lib';
 	import { compte, decimal, lignes } from '$lib/texte';
 	import Cartel from '$lib/Cartel.svelte';
 	import Echelle from '$lib/Echelle.svelte';
@@ -57,7 +57,8 @@
 		erreur = '';
 		chargement = true;
 		try {
-			oeuvre = await oeuvreAleatoire(reviewer);
+			oeuvre = await oeuvreAleatoire(reviewer, oeuvresVues());
+			retenirVue(oeuvre.id);
 			note = null;
 			texte = '';
 			const enCours = revelation !== null;

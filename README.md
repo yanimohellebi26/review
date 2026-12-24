@@ -51,7 +51,8 @@ sequenceDiagram
 1. **Découvrir** : `GET /oeuvre/aleatoire` renvoie une œuvre que tu n'as pas encore notée,
    réduite à un identifiant opaque, un type, un extrait et un fichier à voir ou à écouter. L'API
    n'envoie le titre, l'auteur, les crédits et les notes qu'après ton avis. La première œuvre est
-   toujours un tableau.
+   toujours un tableau. Le navigateur retient les œuvres montrées, notées ou non : elles ne
+   reviennent qu'une fois tout le catalogue parcouru.
 2. **Noter** : `POST /avis/` enregistre ta note et ton texte, puis les analyse.
 3. **Comparer** : la même réponse révèle l'œuvre, la moyenne des autres avis, ton écart à
    cette moyenne et les signaux repérés dans ton texte.

@@ -43,6 +43,17 @@ def test_identifiants_opaques_sur_tout_le_catalogue(client, reviewer):
     assert len(recus) == len(CATALOGUE)
 
 
+def test_recharger_sans_noter_parcourt_tout_le_catalogue(client, reviewer):
+    vues = []
+    for _ in CATALOGUE:
+        r = client.get("/oeuvre/aleatoire", params={"reviewer": reviewer, "vues": ",".join(vues)})
+        vues.append(r.json()["id"])
+    assert set(vues) == set(PAR_ID_PUBLIC)
+    assert client.get(
+        "/oeuvre/aleatoire", params={"reviewer": reviewer, "vues": "clair-de-lune"}
+    ).status_code == 422
+
+
 def test_identifiant_public_stable():
     """Valeur figée : une autre instance (démo Vercel) doit retrouver la même œuvre."""
     assert id_public("clair-de-lune") == "a1d9941bc7ee80af"

@@ -19,5 +19,19 @@ export function identifiantCritique(): string {
 /** Repart de zéro : un nouvel identifiant, donc toutes les œuvres à redécouvrir. */
 export function nouveauCritique(): string {
 	localStorage.removeItem(CLE);
+	localStorage.removeItem(CLE_VUES);
 	return identifiantCritique();
+}
+
+// Œuvres déjà montrées, notées ou non : recharger la page en amène une autre.
+const CLE_VUES = 'rawview.vues';
+
+export function oeuvresVues(): string[] {
+	return (localStorage.getItem(CLE_VUES) ?? '').split(',').filter((v) => /^[0-9a-f]{16}$/.test(v));
+}
+
+/** Une œuvre qui revient ferme le tour du catalogue : on en commence un autre. */
+export function retenirVue(id: string): void {
+	const vues = oeuvresVues();
+	localStorage.setItem(CLE_VUES, (vues.includes(id) ? [id] : [...vues, id]).join(','));
 }

@@ -57,5 +57,19 @@ def test_commence_par_un_tableau():
     assert choisir_oeuvre(oeuvres, {"e"}, random.Random(0)) != "e"
 
 
+def test_une_oeuvre_vue_ne_revient_qu_apres_les_autres():
+    oeuvres = [*OEUVRES, ("e", "tableau"), ("f", "tableau")]
+    for graine in range(20):
+        rng, vues = random.Random(graine), []
+        for _ in oeuvres:
+            vues.append(choisir_oeuvre(oeuvres, set(), rng, vues))
+        assert sorted(vues) == ["a", "b", "c", "d", "e", "f"]
+        assert choisir_oeuvre(oeuvres, set(), rng, vues) != vues[-1]
+
+
+def test_la_derniere_oeuvre_a_noter_revient_meme_deja_vue():
+    assert choisir_oeuvre([("a", "film")], set(), deja_vues=["a"]) == "a"
+
+
 def test_rien_a_proposer_quand_tout_est_note():
     assert choisir_oeuvre(OEUVRES, {"a", "b", "c", "d"}) is None

@@ -84,8 +84,10 @@ async function appel<T>(chemin: string, init?: RequestInit): Promise<T> {
 	return reponse.json() as Promise<T>;
 }
 
-export const oeuvreAleatoire = (reviewer: string) =>
-	appel<OeuvreMasquee>(`/oeuvre/aleatoire?reviewer=${encodeURIComponent(reviewer)}`);
+export const oeuvreAleatoire = (reviewer: string, vues: string[]) =>
+	appel<OeuvreMasquee>(
+		`/oeuvre/aleatoire?${new URLSearchParams({ reviewer, vues: vues.join(',') })}`
+	);
 
 export const deposerAvis = (avis: {
 	oeuvre_id: string;

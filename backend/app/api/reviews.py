@@ -62,15 +62,23 @@ def _revelee(o: Oeuvre) -> OeuvreRevelee:
 
 @router.get("/oeuvre/aleatoire", response_model=OeuvreMasquee, tags=["parcours"])
 def oeuvre_a_l_aveugle(
-    reviewer: str = Query(pattern=REVIEWER_PATTERN), db: Session = Depends(get_db)
+    reviewer: str = Query(pattern=REVIEWER_PATTERN),
+    vues: str = Query(default="", max_length=2000, pattern=r"^[0-9a-f,]*$"),
+    db: Session = Depends(get_db),
 ):
-    """Une œuvre pas encore notée, masquée : identifiant opaque, type, extrait et média anonyme."""
+    """Une œuvre pas encore notée, masquée : identifiant opaque, type, extrait et média anonyme.
+
+    `vues` : identifiants publics déjà montrés, séparés par des virgules, du plus ancien au
+    dernier. Le navigateur les retient ; ils ne sont proposés à nouveau qu'après les autres.
+    """
     oeuvres = [
         (oid, t) for oid, t in db.execute(select(Oeuvre.id, Oeuvre.type)).tuples()
         if catalogue.au_catalogue(oid)
     ]
     deja = set(db.scalars(select(Avis.oeuvre_id).where(Avis.reviewer == reviewer)))
-    choix = choisir_oeuvre(oeuvres, deja)
+    cles = {id_public(oid): oid for oid, _ in oeuvres}
+    deja_vues = [cles[v] for v in vues.split(",") if v in cles]
+    choix = choisir_oeuvre(oeuvres, deja, deja_vues=deja_vues)
     if choix is None:
         raise HTTPException(status.HTTP_404_NOT_FOUND, "Tu as noté toutes les œuvres du catalogue.")
     o = db.get(Oeuvre, choix)
