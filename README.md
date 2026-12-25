@@ -2,9 +2,9 @@
 
 [![CI](https://github.com/yanimohellebi26/review/actions/workflows/ci.yml/badge.svg)](https://github.com/yanimohellebi26/review/actions/workflows/ci.yml)
 
-> **In English.** Rate a film, a book or a painting before you know its title or what others think. The label appears only once you have given your score. A tone model written in plain Python reads the reviews: 92.0% accuracy on 20,000 test reviews, against 65.8% for the earlier hand-written word list. Other rules flag social influence, such as appeals to reputation; depending on the category, 67% to 87% of the flags checked were right, according to an AI annotator. The interface and the catalogue are also in English, but the analysis reads French only and says so when a review is in English. [Rate a work blind](https://rawview-kappa.vercel.app/en/).
+> **In English.** Rate a film, a book or a painting before you know its title or what others think. The label appears only once you have given your score. A tone model written in plain Python reads the reviews: 92.0% accuracy on 20,000 test reviews, against 65.8% for the earlier hand-written word list. Other rules flag social influence, such as appeals to reputation; depending on the category, 67% to 87% of the flags checked were right, according to an AI annotator. The interface and the catalogue are also in English, but the analysis reads French only and says so when a review is in English. [Rate a work blind](https://rawview-kappa.vercel.app).
 
-▶ **Démo en ligne : <https://rawview-kappa.vercel.app>** · [in English](https://rawview-kappa.vercel.app/en/) · [démo vidéo (36 s)](docs/rawview-demo.mp4) · en local : `docker compose up --build`
+▶ **Démo en ligne : <https://rawview-kappa.vercel.app>** · [démo vidéo (36 s)](docs/rawview-demo.mp4) · en local : `docker compose up --build`
 
 Noter une œuvre sans savoir laquelle, puis comparer avec les autres.
 
