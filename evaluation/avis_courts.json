@@ -1,0 +1,605 @@
+{
+ "_note": "120 avis courts écrits par un agent IA (Claude) pour mesurer le ton hors du cinéma : 15 positifs et 15 négatifs par genre. Écrits avant la mesure, jamais retouchés ni utilisés pour régler le moteur.",
+ "avis": [
+  {
+   "genre": "tableau",
+   "ton": "positif",
+   "texte": "J'ai envie d'entrer dans ce paysage et d'y rester."
+  },
+  {
+   "genre": "tableau",
+   "ton": "positif",
+   "texte": "Le ciel vibre, on sent presque le vent."
+  },
+  {
+   "genre": "tableau",
+   "ton": "positif",
+   "texte": "Les bleus sont superbes, je ne m'en lasse pas."
+  },
+  {
+   "genre": "tableau",
+   "ton": "positif",
+   "texte": "Ça me donne la chair de poule."
+  },
+  {
+   "genre": "tableau",
+   "ton": "positif",
+   "texte": "Une lumière douce qui apaise tout de suite."
+  },
+  {
+   "genre": "tableau",
+   "ton": "positif",
+   "texte": "On dirait que la toile respire."
+  },
+  {
+   "genre": "tableau",
+   "ton": "positif",
+   "texte": "Très simple et pourtant bouleversant."
+  },
+  {
+   "genre": "tableau",
+   "ton": "positif",
+   "texte": "Les couleurs me mettent de bonne humeur."
+  },
+  {
+   "genre": "tableau",
+   "ton": "positif",
+   "texte": "Je pourrais le regarder pendant des heures."
+  },
+  {
+   "genre": "tableau",
+   "ton": "positif",
+   "texte": "Quelle énergie dans les coups de pinceau !"
+  },
+  {
+   "genre": "tableau",
+   "ton": "positif",
+   "texte": "J'aime ce flou, il laisse rêver."
+  },
+  {
+   "genre": "tableau",
+   "ton": "positif",
+   "texte": "C'est lumineux et plein de vie."
+  },
+  {
+   "genre": "tableau",
+   "ton": "positif",
+   "texte": "Je l'accrocherais volontiers dans mon salon."
+  },
+  {
+   "genre": "tableau",
+   "ton": "positif",
+   "texte": "Un équilibre parfait entre le calme et le mouvement."
+  },
+  {
+   "genre": "tableau",
+   "ton": "positif",
+   "texte": "Ça me rappelle les matins d'été chez mes grands-parents."
+  },
+  {
+   "genre": "tableau",
+   "ton": "négatif",
+   "texte": "Je ne ressens rien devant cette toile."
+  },
+  {
+   "genre": "tableau",
+   "ton": "négatif",
+   "texte": "C'est brouillon, on dirait une esquisse."
+  },
+  {
+   "genre": "tableau",
+   "ton": "négatif",
+   "texte": "Les couleurs sont ternes et tristes."
+  },
+  {
+   "genre": "tableau",
+   "ton": "négatif",
+   "texte": "Trop chargé, je ne sais pas où regarder."
+  },
+  {
+   "genre": "tableau",
+   "ton": "négatif",
+   "texte": "Un paysage banal, déjà vu cent fois."
+  },
+  {
+   "genre": "tableau",
+   "ton": "négatif",
+   "texte": "Ça me met mal à l'aise, et pas dans le bon sens."
+  },
+  {
+   "genre": "tableau",
+   "ton": "négatif",
+   "texte": "Le dessin est maladroit."
+  },
+  {
+   "genre": "tableau",
+   "ton": "négatif",
+   "texte": "J'aurais passé mon chemin au musée."
+  },
+  {
+   "genre": "tableau",
+   "ton": "négatif",
+   "texte": "Rien ne retient mon regard."
+  },
+  {
+   "genre": "tableau",
+   "ton": "négatif",
+   "texte": "C'est froid, sans âme."
+  },
+  {
+   "genre": "tableau",
+   "ton": "négatif",
+   "texte": "On dirait une carte postale bon marché."
+  },
+  {
+   "genre": "tableau",
+   "ton": "négatif",
+   "texte": "Je m'ennuie déjà après dix secondes."
+  },
+  {
+   "genre": "tableau",
+   "ton": "négatif",
+   "texte": "Les formes sont lourdes et sans grâce."
+  },
+  {
+   "genre": "tableau",
+   "ton": "négatif",
+   "texte": "Je trouve ça franchement laid."
+  },
+  {
+   "genre": "tableau",
+   "ton": "négatif",
+   "texte": "Trop sombre pour moi, ça m'oppresse."
+  },
+  {
+   "genre": "musique",
+   "ton": "positif",
+   "texte": "Une mélodie qui reste en tête toute la journée."
+  },
+  {
+   "genre": "musique",
+   "ton": "positif",
+   "texte": "J'ai fermé les yeux et j'ai voyagé."
+  },
+  {
+   "genre": "musique",
+   "ton": "positif",
+   "texte": "Le piano est d'une délicatesse folle."
+  },
+  {
+   "genre": "musique",
+   "ton": "positif",
+   "texte": "Ça m'a donné envie de danser."
+  },
+  {
+   "genre": "musique",
+   "ton": "positif",
+   "texte": "J'en ai eu les larmes aux yeux."
+  },
+  {
+   "genre": "musique",
+   "ton": "positif",
+   "texte": "Chaque note tombe juste."
+  },
+  {
+   "genre": "musique",
+   "ton": "positif",
+   "texte": "Quelle puissance, j'en ai des frissons !"
+  },
+  {
+   "genre": "musique",
+   "ton": "positif",
+   "texte": "C'est doux comme une berceuse."
+  },
+  {
+   "genre": "musique",
+   "ton": "positif",
+   "texte": "Je l'ai réécouté trois fois de suite."
+  },
+  {
+   "genre": "musique",
+   "ton": "positif",
+   "texte": "Ça monte, ça monte, et on est emporté."
+  },
+  {
+   "genre": "musique",
+   "ton": "positif",
+   "texte": "Un moment suspendu, hors du temps."
+  },
+  {
+   "genre": "musique",
+   "ton": "positif",
+   "texte": "J'adore quand les cordes arrivent."
+  },
+  {
+   "genre": "musique",
+   "ton": "positif",
+   "texte": "Parfait pour s'endormir paisiblement."
+  },
+  {
+   "genre": "musique",
+   "ton": "positif",
+   "texte": "Une tristesse magnifique."
+  },
+  {
+   "genre": "musique",
+   "ton": "positif",
+   "texte": "Je ne connaissais pas, et je suis conquis."
+  },
+  {
+   "genre": "musique",
+   "ton": "négatif",
+   "texte": "Ça tourne en rond, j'ai décroché."
+  },
+  {
+   "genre": "musique",
+   "ton": "négatif",
+   "texte": "Trop lent, je me suis endormi."
+  },
+  {
+   "genre": "musique",
+   "ton": "négatif",
+   "texte": "Le son est agressif, j'ai baissé le volume."
+  },
+  {
+   "genre": "musique",
+   "ton": "négatif",
+   "texte": "Une musique d'ascenseur."
+  },
+  {
+   "genre": "musique",
+   "ton": "négatif",
+   "texte": "C'est répétitif et sans surprise."
+  },
+  {
+   "genre": "musique",
+   "ton": "négatif",
+   "texte": "Les violons grincent, c'est pénible."
+  },
+  {
+   "genre": "musique",
+   "ton": "négatif",
+   "texte": "J'ai coupé avant la fin."
+  },
+  {
+   "genre": "musique",
+   "ton": "négatif",
+   "texte": "Aucune émotion, juste des notes."
+  },
+  {
+   "genre": "musique",
+   "ton": "négatif",
+   "texte": "Ça me donne mal à la tête."
+  },
+  {
+   "genre": "musique",
+   "ton": "négatif",
+   "texte": "Trop pompeux à mon goût."
+  },
+  {
+   "genre": "musique",
+   "ton": "négatif",
+   "texte": "On attend que ça démarre, et ça ne démarre jamais."
+  },
+  {
+   "genre": "musique",
+   "ton": "négatif",
+   "texte": "Le piano sonne faux."
+  },
+  {
+   "genre": "musique",
+   "ton": "négatif",
+   "texte": "Je n'ai pas envie de le réécouter."
+  },
+  {
+   "genre": "musique",
+   "ton": "négatif",
+   "texte": "Lourd et bruyant."
+  },
+  {
+   "genre": "musique",
+   "ton": "négatif",
+   "texte": "C'est mou, il manque du rythme."
+  },
+  {
+   "genre": "texte",
+   "ton": "positif",
+   "texte": "Chaque mot est à sa place."
+  },
+  {
+   "genre": "texte",
+   "ton": "positif",
+   "texte": "On a tout de suite envie de lire la suite."
+  },
+  {
+   "genre": "texte",
+   "ton": "positif",
+   "texte": "Une image magnifique, je la garde pour moi."
+  },
+  {
+   "genre": "texte",
+   "ton": "positif",
+   "texte": "C'est court et ça frappe fort."
+  },
+  {
+   "genre": "texte",
+   "ton": "positif",
+   "texte": "J'ai souri dès la première phrase."
+  },
+  {
+   "genre": "texte",
+   "ton": "positif",
+   "texte": "Le rythme des vers me berce."
+  },
+  {
+   "genre": "texte",
+   "ton": "positif",
+   "texte": "Ça parle de moi, j'en suis tout remué."
+  },
+  {
+   "genre": "texte",
+   "ton": "positif",
+   "texte": "Une écriture limpide et élégante."
+  },
+  {
+   "genre": "texte",
+   "ton": "positif",
+   "texte": "Il y a une mélancolie que j'aime beaucoup."
+  },
+  {
+   "genre": "texte",
+   "ton": "positif",
+   "texte": "J'entends la voix du narrateur, elle est vivante."
+  },
+  {
+   "genre": "texte",
+   "ton": "positif",
+   "texte": "Quel début ! Je suis déjà dans l'histoire."
+  },
+  {
+   "genre": "texte",
+   "ton": "positif",
+   "texte": "Les mots sont simples et ils touchent juste."
+  },
+  {
+   "genre": "texte",
+   "ton": "positif",
+   "texte": "Je l'ai relu à voix haute, c'est beau."
+  },
+  {
+   "genre": "texte",
+   "ton": "positif",
+   "texte": "Une ironie délicieuse."
+  },
+  {
+   "genre": "texte",
+   "ton": "positif",
+   "texte": "Ça m'a redonné le goût de la poésie."
+  },
+  {
+   "genre": "texte",
+   "ton": "négatif",
+   "texte": "Je n'ai rien compris."
+  },
+  {
+   "genre": "texte",
+   "ton": "négatif",
+   "texte": "Des phrases interminables, j'ai perdu le fil."
+  },
+  {
+   "genre": "texte",
+   "ton": "négatif",
+   "texte": "C'est vieillot et poussiéreux."
+  },
+  {
+   "genre": "texte",
+   "ton": "négatif",
+   "texte": "Trop de grands mots pour pas grand-chose."
+  },
+  {
+   "genre": "texte",
+   "ton": "négatif",
+   "texte": "Le ton est moralisateur, ça m'agace."
+  },
+  {
+   "genre": "texte",
+   "ton": "négatif",
+   "texte": "Ça ne me parle pas du tout."
+  },
+  {
+   "genre": "texte",
+   "ton": "négatif",
+   "texte": "Je me suis forcé à finir."
+  },
+  {
+   "genre": "texte",
+   "ton": "négatif",
+   "texte": "Une rime facile après l'autre."
+  },
+  {
+   "genre": "texte",
+   "ton": "négatif",
+   "texte": "C'est prétentieux."
+  },
+  {
+   "genre": "texte",
+   "ton": "négatif",
+   "texte": "Je n'ai aucune envie de lire la suite."
+  },
+  {
+   "genre": "texte",
+   "ton": "négatif",
+   "texte": "Le vocabulaire est trop compliqué, c'est décourageant."
+  },
+  {
+   "genre": "texte",
+   "ton": "négatif",
+   "texte": "Rien ne se passe, je m'ennuie."
+  },
+  {
+   "genre": "texte",
+   "ton": "négatif",
+   "texte": "Un style lourd, difficile à avaler."
+  },
+  {
+   "genre": "texte",
+   "ton": "négatif",
+   "texte": "Ça sonne creux."
+  },
+  {
+   "genre": "texte",
+   "ton": "négatif",
+   "texte": "J'ai eu l'impression d'être à l'école, en pire."
+  },
+  {
+   "genre": "film",
+   "ton": "positif",
+   "texte": "C'est drôle et inventif, j'ai ri tout seul."
+  },
+  {
+   "genre": "film",
+   "ton": "positif",
+   "texte": "On sent le plaisir de fabriquer des images."
+  },
+  {
+   "genre": "film",
+   "ton": "positif",
+   "texte": "Les trucages ont un charme fou."
+  },
+  {
+   "genre": "film",
+   "ton": "positif",
+   "texte": "Une course folle, je n'ai pas vu le temps passer."
+  },
+  {
+   "genre": "film",
+   "ton": "positif",
+   "texte": "Un dessin qui se transforme sans arrêt, c'est génial."
+  },
+  {
+   "genre": "film",
+   "ton": "positif",
+   "texte": "Je suis resté bouche bée comme un enfant."
+  },
+  {
+   "genre": "film",
+   "ton": "positif",
+   "texte": "Quelle imagination pour l'époque !"
+  },
+  {
+   "genre": "film",
+   "ton": "positif",
+   "texte": "Le décor est splendide."
+  },
+  {
+   "genre": "film",
+   "ton": "positif",
+   "texte": "C'est poétique et un peu fou."
+  },
+  {
+   "genre": "film",
+   "ton": "positif",
+   "texte": "J'en voulais encore à la fin."
+  },
+  {
+   "genre": "film",
+   "ton": "positif",
+   "texte": "Du suspense sans un seul mot, bravo."
+  },
+  {
+   "genre": "film",
+   "ton": "positif",
+   "texte": "Les gestes des acteurs me font rire."
+  },
+  {
+   "genre": "film",
+   "ton": "positif",
+   "texte": "Une petite merveille."
+  },
+  {
+   "genre": "film",
+   "ton": "positif",
+   "texte": "Ça a vieilli, mais ça garde toute sa magie."
+  },
+  {
+   "genre": "film",
+   "ton": "positif",
+   "texte": "J'ai trouvé ça tendre et malicieux."
+  },
+  {
+   "genre": "film",
+   "ton": "négatif",
+   "texte": "On ne comprend pas ce qui se passe."
+  },
+  {
+   "genre": "film",
+   "ton": "négatif",
+   "texte": "Les acteurs en font des tonnes, c'est ridicule."
+  },
+  {
+   "genre": "film",
+   "ton": "négatif",
+   "texte": "L'image est abîmée, ça gâche tout."
+  },
+  {
+   "genre": "film",
+   "ton": "négatif",
+   "texte": "C'est long pour trente secondes."
+  },
+  {
+   "genre": "film",
+   "ton": "négatif",
+   "texte": "Le décor fait carton-pâte."
+  },
+  {
+   "genre": "film",
+   "ton": "négatif",
+   "texte": "Aucun intérêt, vraiment."
+  },
+  {
+   "genre": "film",
+   "ton": "négatif",
+   "texte": "Ça saute dans tous les sens, c'est fatigant."
+  },
+  {
+   "genre": "film",
+   "ton": "négatif",
+   "texte": "J'ai regardé ma montre."
+  },
+  {
+   "genre": "film",
+   "ton": "négatif",
+   "texte": "Des gags lourds qui ne font pas rire."
+  },
+  {
+   "genre": "film",
+   "ton": "négatif",
+   "texte": "Sans le son, je n'accroche pas."
+  },
+  {
+   "genre": "film",
+   "ton": "négatif",
+   "texte": "L'histoire est confuse."
+  },
+  {
+   "genre": "film",
+   "ton": "négatif",
+   "texte": "C'est violent pour rien."
+  },
+  {
+   "genre": "film",
+   "ton": "négatif",
+   "texte": "J'ai trouvé ça plat."
+  },
+  {
+   "genre": "film",
+   "ton": "négatif",
+   "texte": "Trop daté, je suis resté à distance."
+  },
+  {
+   "genre": "film",
+   "ton": "négatif",
+   "texte": "Ça part dans tous les sens, sans queue ni tête."
+  }
+ ]
+}

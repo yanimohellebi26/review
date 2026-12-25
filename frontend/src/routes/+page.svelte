@@ -40,7 +40,7 @@
 				? 'Ajoute quelques mots.'
 				: manque > 0
 					? `Encore ${compte(manque, 'caractère')}.`
-					: 'Les notes des autres arrivent après la tienne.'
+					: 'Les autres verront ta note, pas ton texte.'
 	);
 	// Après la note, un tableau signé est montré sans la barre qui couvrait la signature.
 	const media = $derived(revelation?.oeuvre.media ?? oeuvre?.media ?? null);
@@ -108,6 +108,13 @@
 			.filter((t) => t.poids * signe > 0)
 			.map((t) => t.terme)
 			.join(', ');
+	}
+
+	// Sur 120 avis courts, le moteur s'est trompé surtout sous ce score (README, « Avis courts »).
+	const SCORE_SUR = 0.8;
+
+	function tonIncertain(s: Revelation['analyse']['sentiment']): boolean {
+		return (s.label === 'positif' || s.label === 'négatif') && Math.abs(s.score) < SCORE_SUR;
 	}
 
 	function message(e: unknown): string {
@@ -257,7 +264,7 @@
 					<h3>Ton avis</h3>
 					<p class="citation">{texte.trim()}</p>
 					<p>
-						Ton {s.label}.
+						Ton {tonIncertain(s) ? 'sans doute ' : ''}{s.label}.
 						{#if favorables}Mots favorables : {favorables}.{/if}
 						{#if defavorables}Mots défavorables : {defavorables}.{/if}
 					</p>

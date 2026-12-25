@@ -45,7 +45,7 @@ sequenceDiagram
     W->>A: POST /avis/
     A->>E: analyser_sentiment + detecter_signaux
     A->>D: enregistre l'avis (un seul par œuvre)
-    A->>D: avis des autres sur l'œuvre
+    A->>D: notes des autres sur l'œuvre
     A-->>U: œuvre révélée, moyenne des autres, écart, analyse
 ```
 
@@ -57,7 +57,8 @@ sequenceDiagram
    reviennent qu'une fois tout le catalogue parcouru.
 2. **Noter** : `POST /avis/` enregistre ta note et ton texte, puis les analyse.
 3. **Comparer** : la même réponse révèle l'œuvre, la moyenne des autres avis, ton écart à
-   cette moyenne et les signaux repérés dans ton texte.
+   cette moyenne et les signaux repérés dans ton texte. Les autres visiteurs voient ta note, jamais
+   ton texte : les seuls avis cités sont les exemples du catalogue.
 
 Rien ne doit nommer l'œuvre avant la note. Les fichiers portent l'identifiant opaque, sont encodés
 à neuf sans métadonnées, et la signature de Monet est couverte d'une barre noire jusqu'à la note.
@@ -127,9 +128,8 @@ finale. Le TF-IDF est appris sur les mêmes 40 000 avis.
 
 **Limites.**
 
-- Ce sont des avis de films, plus longs que ceux de RAWVIEW (549 caractères en moyenne). Sur un
-  poème ou un tableau décrit en dix mots, l'exactitude n'a pas été mesurée. Des poids viennent du
-  cinéma : « scénario » compte en négatif.
+- Ce sont des avis de films, plus longs que ceux de RAWVIEW (549 caractères en moyenne) : voir la
+  mesure sur des avis courts ci-dessous. Des poids viennent du cinéma : « scénario » compte en négatif.
 - Le jeu est binaire et écarte les avis moyens. « Mitigé » et « neutre » suivent donc une règle fixée
   à la main (les deux camps pèsent, ou aucun mot ne pèse), que ce jeu ne permet pas de vérifier.
 - Pour la même raison, le poids de « pas mal » est fixé à la main : c'est le seul.
@@ -138,6 +138,31 @@ finale. Le TF-IDF est appris sur les mêmes 40 000 avis.
 pip install -r evaluation/requirements.txt
 python evaluation/ton.py mesurer     # refait ces tableaux (télécharge le jeu, 75 Mo)
 python evaluation/ton.py entrainer   # réapprend et réexporte les poids
+```
+
+#### Avis courts
+
+Les avis déposés ici tiennent souvent en une phrase et parlent aussi de tableaux, de musique et de
+textes. `evaluation/avis_courts.json` contient 120 avis de ce genre, 35 caractères en moyenne :
+
+| Œuvre | Avis | Bon signe | Exactitude | IC 95 % |
+|---|---:|---:|---:|---:|
+| Tableau | 30 | 22 | 73 % | 56–86 % |
+| Musique | 30 | 26 | 87 % | 70–95 % |
+| Texte | 30 | 25 | 83 % | 66–93 % |
+| Film | 30 | 26 | 87 % | 70–95 % |
+| **Ensemble** | 120 | 99 | **82 %** | 75–88 % |
+
+Le moteur est donc moins sûr sur une phrase que sur un long avis. Quand il tranche avec un score d'au moins
+0,8, il a raison 50 fois sur 51 ; en dessous, 36 fois sur 43. L'interface écrit alors « Ton sans doute
+positif » ou « sans doute négatif ». Les avis de moins de 100 caractères du *test* Allociné donnent le même
+écart : 957 justes sur 978 à partir de 0,8, 156 sur 193 en dessous.
+
+Ces 120 avis ont été écrits et étiquetés par un agent d'IA (Claude), avant la mesure, sans servir à régler
+le moteur. Ils sont tous nettement positifs ou négatifs : de vrais visiteurs seront plus nuancés.
+
+```bash
+python evaluation/ton_court.py   # refait ce tableau et liste les erreurs, sans dépendance
 ```
 
 ### Précision des signaux d'influence sociale
@@ -267,9 +292,9 @@ complet à travers nginx.
 |---|---|---|
 | GET | `/oeuvre/aleatoire?reviewer=<id>` | Une œuvre masquée, pas encore notée par `<id>` (404 quand tout est noté) |
 | POST | `/avis/` | Dépose un avis `{oeuvre_id, reviewer, note, texte}` et renvoie la révélation et l'analyse |
-| GET | `/avis/summary/{oeuvre_id}?reviewer=<id>` | Avis des autres sur l'œuvre — 403 si `<id>` ne l'a pas notée |
+| GET | `/avis/summary/{oeuvre_id}?reviewer=<id>` | Notes des autres et avis d'exemple ; 403 si `<id>` n'a pas noté l'œuvre |
 | GET | `/profil/{reviewer}` | Profil de critique et historique |
-| GET | `/health` | État de l'API |
+| GET | `/health` | État de l'API et de la base ; 503 si la base ne répond pas |
 
 ## Arborescence
 
@@ -279,7 +304,7 @@ review/
 ├── api/index.py        # point d'entrée de la démo Vercel (API sous /api)
 ├── backend/            # API FastAPI (app/), Dockerfile, tests
 ├── data/               # catalogue (oeuvres.json) et médias (medias.json, généré)
-├── evaluation/         # mesures sur le jeu Allociné (hors application)
+├── evaluation/         # mesures du ton et des signaux (hors application)
 ├── frontend/           # SvelteKit, Dockerfile, configuration nginx, médias servis
 ├── medias/             # préparation des extraits anonymes (hors application)
 ├── docker-compose.yml

@@ -116,6 +116,14 @@ def mesurer() -> None:
             compte = [sum(s.label == lib and v == classe for s, v in zip(sentiments, vrai)) for lib in libelles]
             print(f"| {titre} | " + " | ".join(map(str, compte)) + " |")
 
+    print("\nQuand le moteur tranche, avis de moins de 100 caractères justes selon la force du score :")
+    for nom, fort in (("sous 0,8", False), ("0,8 et plus", True)):
+        lot = [
+            (s.score > 0) == bool(v) for s, t, v in zip(nouveau, test.review, vrai)
+            if len(t) < 100 and s.label in ("positif", "négatif") and (abs(s.score) >= 0.8) == fort
+        ]
+        print(f"- {nom} : {sum(lot)} sur {len(lot)}")
+
     print("\nErreurs les plus nettes parmi les avis de moins de 160 caractères :")
     for classe in (0, 1):
         fautes = [
