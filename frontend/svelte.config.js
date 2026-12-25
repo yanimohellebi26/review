@@ -7,7 +7,9 @@ const config = {
 	kit: {
 		// Application monopage : le build est un dossier statique servi par nginx,
 		// qui relaie /api vers le backend FastAPI.
-		adapter: adapter({ fallback: 'index.html' })
+		adapter: adapter({ fallback: 'index.html' }),
+		// Seuls les scripts du site s'exécutent ; SvelteKit ajoute l'empreinte de celui qui lance la page.
+		csp: { mode: 'hash', directives: { 'script-src': ['self'] } }
 	}
 };
 

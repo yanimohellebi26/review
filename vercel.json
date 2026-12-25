@@ -9,8 +9,20 @@
 			"excludeFiles": "{frontend/**,docs/**,.github/**,backend/tests/**}"
 		}
 	},
+	"headers": [
+		{
+			"source": "/(.*)",
+			"headers": [
+				{
+					"key": "Content-Security-Policy",
+					"value": "connect-src 'self'; font-src 'self' data:; img-src 'self' data:; media-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"
+				},
+				{ "key": "X-Content-Type-Options", "value": "nosniff" },
+				{ "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" }
+			]
+		}
+	],
 	"rewrites": [
-		{ "source": "/api/(.*)", "destination": "/api/index" },
-		{ "source": "/((?!api/).*)", "destination": "/index.html" }
+		{ "source": "/api/(.*)", "destination": "/api/index" }
 	]
 }
