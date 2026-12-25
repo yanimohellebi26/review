@@ -1,12 +1,16 @@
 <script lang="ts">
 	import type { Communaute } from './api';
-	import { decimal } from './texte';
+	import type { Langue } from './langue';
+	import { TEXTES } from './textes';
 
 	/** Une seule échelle de 1 à 10 : on y pose sa note, puis celles des autres viennent s'y placer. */
 	let {
 		note = $bindable(null),
-		communaute = null
-	}: { note: number | null; communaute?: Communaute | null } = $props();
+		communaute = null,
+		langue
+	}: { note: number | null; communaute?: Communaute | null; langue: Langue } = $props();
+
+	const t = $derived(TEXTES[langue]);
 
 	const NOTES = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
 	const nombre = $derived((n: number) => communaute?.repartition[n] ?? 0);
@@ -29,15 +33,13 @@
 		</div>
 		{#if communaute.moyenne !== null}
 			<div class="moyenne" aria-hidden="true">
-				<span style:left="{(communaute.moyenne - 0.5) * 10}%"
-					>moyenne {decimal(communaute.moyenne)}</span
-				>
+				<span style:left="{(communaute.moyenne - 0.5) * 10}%">{t.moyenne(communaute.moyenne)}</span>
 			</div>
 		{/if}
 	</div>
 {:else}
 	<fieldset class="echelle">
-		<legend>Ta note sur 10</legend>
+		<legend>{t.noteLegende}</legend>
 		<div class="rangee">
 			{#each NOTES as n (n)}
 				<label class="case" class:choisie={n === note}>

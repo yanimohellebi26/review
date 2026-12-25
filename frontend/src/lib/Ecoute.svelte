@@ -1,8 +1,12 @@
 <script lang="ts">
 	import type { Media } from './api';
+	import type { Langue } from './langue';
 	import { minutage } from './texte';
+	import { TEXTES } from './textes';
 
-	let { media }: { media: Media } = $props();
+	let { media, langue }: { media: Media; langue: Langue } = $props();
+
+	const t = $derived(TEXTES[langue]);
 
 	let audio = $state<HTMLAudioElement | null>(null);
 	let temps = $state(0);
@@ -41,16 +45,16 @@
 			max={duree}
 			step="0.1"
 			bind:value={temps}
-			aria-label="Position dans l'extrait"
-			aria-valuetext="{minutage(temps)} sur {minutage(duree)}"
+			aria-label={t.position}
+			aria-valuetext={t.surDuree(minutage(temps), minutage(duree))}
 		/>
 	</div>
 
 	<div class="commandes">
-		<button type="button" onclick={basculer}>{enPause ? 'Écouter' : 'Pause'}</button>
+		<button type="button" onclick={basculer}>{enPause ? t.ecouter : t.pause}</button>
 		<span class="temps">{minutage(temps)} / {minutage(duree)}</span>
 	</div>
-	{#if echec}<p class="echec">Le son ne se charge pas. La description écrite reste lisible.</p>{/if}
+	{#if echec}<p class="echec">{t.echecSon}</p>{/if}
 </div>
 
 <style>

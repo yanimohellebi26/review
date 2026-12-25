@@ -1,5 +1,5 @@
 {
-  "_note": "Catalogue de démonstration. Extraits littéraires, partitions, tableaux et films : domaine public. Le bloc « media » donne la source, l'extrait et les droits de chaque enregistrement ou reproduction ; medias/preparer.py en tire les fichiers servis. Pour ces œuvres, « indice » décrit l'extrait à qui ne peut ni le voir ni l'entendre. Les avis listés sous « exemples » sont fictifs, écrits pour amorcer la comparaison : l'interface les signale comme tels.",
+  "_note": "Catalogue de démonstration. Extraits littéraires, partitions, tableaux et films : domaine public. Le bloc « media » donne la source, l'extrait et les droits de chaque enregistrement ou reproduction ; medias/preparer.py en tire les fichiers servis. Pour ces œuvres, « indice » décrit l'extrait à qui ne peut ni le voir ni l'entendre. Les avis listés sous « exemples » sont fictifs, écrits pour amorcer la comparaison : l'interface les signale comme tels. Le bloc « en » sert la version anglaise ; « exemples » y suit l'ordre des avis français.",
   "oeuvres": [
     {
       "id": "albatros",
@@ -21,7 +21,17 @@
           "note": 8,
           "texte": "Des vers élégants, une mélancolie qui me parle."
         }
-      ]
+      ],
+      "en": {
+        "titre": "The Albatross",
+        "indice": "“No sooner have they set them down upon the deck / Than these kings of the azure, clumsy and ashamed, / Let their great white wings trail piteously / Like oars at their sides.”",
+        "credit": "Translated for RAWVIEW",
+        "exemples": [
+          "A very beautiful image, simple and powerful. The rhythm is magnificent.",
+          "Pretty, a little schoolish, but the image is still touching.",
+          "Elegant lines, a melancholy that speaks to me."
+        ]
+      }
     },
     {
       "id": "demain-des-l-aube",
@@ -43,7 +53,17 @@
           "note": 6,
           "texte": "Beau mais un peu trop solennel à mon goût."
         }
-      ]
+      ],
+      "en": {
+        "titre": "Tomorrow, at Dawn",
+        "indice": "“I shall walk with my eyes fixed upon my thoughts, / Seeing nothing around me, hearing no sound, / Alone, unknown, back bent, hands crossed, / Sad, and the day for me will be as the night.”",
+        "credit": "Translated for RAWVIEW",
+        "exemples": [
+          "Overwhelming. The walk becomes a prayer, it is sublime.",
+          "Very moving, with a simplicity that rings true.",
+          "Beautiful but a little too solemn for my taste."
+        ]
+      }
     },
     {
       "id": "swann",
@@ -65,7 +85,17 @@
           "note": 7,
           "texte": "Délicat et précis, mais il faut être disponible."
         }
-      ]
+      ],
+      "en": {
+        "titre": "Swann's Way",
+        "indice": "“For a long time I used to go to bed early. Sometimes, when I had put out my candle, my eyes would close so quickly that I had not even time to say ‘I'm going to sleep.’”",
+        "credit": "Translated by C. K. Scott Moncrieff, 1922",
+        "exemples": [
+          "A hypnotic, bewitching sentence, you slip into half-sleep.",
+          "Slow and a bit heavy, I drifted off fairly quickly.",
+          "Delicate and precise, but you have to be in the mood."
+        ]
+      }
     },
     {
       "id": "vingt-mille-lieues",
@@ -87,7 +117,17 @@
           "note": 6,
           "texte": "Intéressant mais le ton journalistique est un peu plat."
         }
-      ]
+      ],
+      "en": {
+        "titre": "Twenty Thousand Leagues Under the Sea",
+        "indice": "“The year 1866 was signalised by a remarkable incident, a mysterious and puzzling phenomenon, which doubtless no one has yet forgotten.”",
+        "credit": "19th-century English translation, Project Gutenberg no. 164",
+        "exemples": [
+          "A gripping opening, you want to know more straight away.",
+          "A good start to an adventure story, it does the job.",
+          "Interesting, but the journalistic tone is a little flat."
+        ]
+      }
     },
     {
       "id": "bovary",
@@ -109,7 +149,17 @@
           "note": 8,
           "texte": "Précis, ironique, on sent un regard."
         }
-      ]
+      ],
+      "en": {
+        "titre": "Madame Bovary",
+        "indice": "“We were in class when the head-master came in, followed by a ‘new fellow,’ not wearing the school uniform, and a school servant carrying a large desk.”",
+        "credit": "Translated by Eleanor Marx-Aveling, 1886",
+        "exemples": [
+          "A very well observed scene, funny and a little cruel.",
+          "It does not really grab me, it is rather flat.",
+          "Precise, ironic, you can feel an eye at work."
+        ]
+      }
     },
     {
       "id": "gymnopedie",
@@ -141,7 +191,17 @@
           "note": 8,
           "texte": "Très délicat, une mélancolie douce."
         }
-      ]
+      ],
+      "en": {
+        "titre": "Gymnopédie No. 1",
+        "indice": "Solo piano, very slow. In the left hand, a bass note then a chord, swaying evenly; above it, a bare melody that hardly moves.",
+        "credit": "Robin Alciatore, piano (Musopen)",
+        "exemples": [
+          "Soothing and luminous, perfectly spare.",
+          "Nice background sound, but a little empty.",
+          "Very delicate, a gentle melancholy."
+        ]
+      }
     },
     {
       "id": "clair-de-lune",
@@ -173,7 +233,17 @@
           "note": 7,
           "texte": "Beau, même si la montée m'a moins touché."
         }
-      ]
+      ],
+      "en": {
+        "titre": "Clair de lune (Suite bergamasque)",
+        "indice": "Solo piano. Arpeggios rise and widen under a singing melody; the sound swells, then falls back to almost nothing.",
+        "credit": "Laurens Goedhart, piano, 2011",
+        "exemples": [
+          "Bewitching, with magnificent harmonic colours.",
+          "Very beautiful, poetic, full of nuance.",
+          "Beautiful, even if the build-up moved me less."
+        ]
+      }
     },
     {
       "id": "cinquieme",
@@ -205,7 +275,17 @@
           "note": 8,
           "texte": "Intense, le motif est obsédant, très réussi."
         }
-      ]
+      ],
+      "en": {
+        "titre": "Symphony No. 5",
+        "indice": "Full orchestra, fast tempo. A short rhythmic motif passes from one section to another; starting from almost nothing, the sound climbs in waves until everyone is playing.",
+        "credit": "Skidmore College Orchestra (Musopen)",
+        "exemples": [
+          "Powerful, with a wild energy.",
+          "Impressive but a little pompous at times.",
+          "Intense, the motif is haunting, very well done."
+        ]
+      }
     },
     {
       "id": "fantasmagorie",
@@ -237,7 +317,17 @@
           "note": 9,
           "texte": "Libre et drôle, j'ai souri du début à la fin."
         }
-      ]
+      ],
+      "en": {
+        "titre": "Fantasmagorie",
+        "indice": "Silent cartoon, white lines on black. A little man in a pointed hat bounces from scene to scene; every object turns into another: a bottle becomes a flower, its stem becomes an elephant's trunk.",
+        "credit": "Gaumont, 1908",
+        "exemples": [
+          "A very simple line and a new idea every second, delightful.",
+          "Amusing at first, then I got a little lost.",
+          "Free and funny, I smiled from start to finish."
+        ]
+      }
     },
     {
       "id": "voyage-lune",
@@ -276,7 +366,17 @@
           "note": 5,
           "texte": "Amusant mais un peu brouillon."
         }
-      ]
+      ],
+      "en": {
+        "titre": "A Trip to the Moon",
+        "indice": "Silent black and white film. Men in frock coats bustle about a cave of giant mushrooms, all painted sets. An umbrella planted in the ground turns into a mushroom and grows. A leaping creature appears, then vanishes in a puff of smoke.",
+        "credit": "Star Film, 1902",
+        "exemples": [
+          "Funny and inventive, a real naive pleasure.",
+          "Charming, the special effects are astonishing.",
+          "Amusing but a little messy."
+        ]
+      }
     },
     {
       "id": "vol-du-rapide",
@@ -308,7 +408,17 @@
           "note": 8,
           "texte": "La profondeur du bois est superbe, tout vient vers nous."
         }
-      ]
+      ],
+      "en": {
+        "titre": "The Great Train Robbery",
+        "indice": "Silent black and white film, shot in a forest. Riders gallop down a path towards the camera, chased by others; gunshots make small clouds of smoke.",
+        "credit": "Edison, 1903 (Library of Congress copy)",
+        "exemples": [
+          "Tense and easy to follow, the chase still works very well.",
+          "A bit confusing, I could not tell who was chasing whom.",
+          "The depth of the woods is superb, everything comes towards us."
+        ]
+      }
     },
     {
       "id": "impression",
@@ -344,7 +454,17 @@
           "note": 9,
           "texte": "Une lumière magnifique, tout tient en quelques touches."
         }
-      ]
+      ],
+      "en": {
+        "titre": "Impression, Sunrise",
+        "indice": "Oil painting. A harbour in the mist, dark outlines of small boats, a little orange disc reflected on the water in quick, visible strokes.",
+        "credit": "Musée Marmottan Monet, Paris",
+        "exemples": [
+          "Luminous and soothing, a very successful atmosphere.",
+          "Pretty but rather blurry, it leaves me a little cold.",
+          "Magnificent light, everything rests on a few strokes."
+        ]
+      }
     },
     {
       "id": "nuit-etoilee",
@@ -374,7 +494,17 @@
           "note": 6,
           "texte": "Fort mais un peu chargé pour moi."
         }
-      ]
+      ],
+      "en": {
+        "titre": "The Starry Night",
+        "indice": "Oil painting. A sleeping village under a sky full of swirls, glowing discs ringed with halos, a tall dark cypress in the foreground, in thick strokes.",
+        "credit": "Museum of Modern Art, New York (Google Art Project)",
+        "exemples": [
+          "Fascinating, a living and intense sky.",
+          "Very beautiful, a surprising energy in the paint.",
+          "Strong but a little crowded for me."
+        ]
+      }
     }
   ]
 }

@@ -26,6 +26,17 @@ class Credit(BaseModel):
     source: str
 
 
+class AnglaisMasque(BaseModel):
+    """Version anglaise de ce que l'on voit avant de noter."""
+
+    indice: str
+
+
+class AnglaisRevele(AnglaisMasque):
+    titre: str
+    credit: str = Field(description="interprète, collection ou traducteur")
+
+
 class OeuvreMasquee(BaseModel):
     """Ce que l'on voit avant de noter : ni titre, ni auteur, ni score."""
 
@@ -33,6 +44,7 @@ class OeuvreMasquee(BaseModel):
     type: str
     indice: str
     media: Media | None = None
+    en: AnglaisMasque | None = None
 
 
 class OeuvreRevelee(OeuvreMasquee):
@@ -40,6 +52,7 @@ class OeuvreRevelee(OeuvreMasquee):
     auteur: str
     annee: int | None
     credit: Credit | None = None
+    en: AnglaisRevele | None = None
 
 
 class AvisEntree(BaseModel):
@@ -47,6 +60,9 @@ class AvisEntree(BaseModel):
     reviewer: str = Field(pattern=REVIEWER_PATTERN)
     note: int = Field(ge=1, le=10)
     texte: str = Field(min_length=10, max_length=2000)
+    langue: Literal["fr", "en"] = Field(
+        default="fr", description="langue de l'interface ; départage un texte trop court pour la deviner"
+    )
 
     @field_validator("reviewer")
     @classmethod
@@ -67,6 +83,7 @@ class AvisEntree(BaseModel):
 class AvisCommunaute(BaseModel):
     note: int
     texte: str
+    texte_en: str | None = None
     sentiment: str
     exemple: bool
 

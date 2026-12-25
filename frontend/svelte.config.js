@@ -5,9 +5,9 @@ import { vitePreprocess } from '@sveltejs/vite-plugin-svelte';
 const config = {
 	preprocess: vitePreprocess(),
 	kit: {
-		// Application monopage : le build est un dossier statique servi par nginx,
+		// Le build est un dossier statique (une page par langue) servi par nginx,
 		// qui relaie /api vers le backend FastAPI.
-		adapter: adapter({ fallback: 'index.html' }),
+		adapter: adapter(),
 		// Seuls les scripts du site s'exécutent ; SvelteKit ajoute l'empreinte de celui qui lance la page.
 		csp: { mode: 'hash', directives: { 'script-src': ['self'] } }
 	}

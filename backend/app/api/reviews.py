@@ -50,7 +50,10 @@ def _communaute(db: Session, oeuvre_id: str, sauf: str) -> Communaute:
         sentiments=dict(Counter(a.sentiment_label for a in autres)),
         signaux=dict(Counter(code for a in autres for code in a.signaux)),
         avis=[
-            AvisCommunaute(note=a.note, texte=a.texte, sentiment=a.sentiment_label, exemple=a.exemple)
+            AvisCommunaute(
+                note=a.note, texte=a.texte, texte_en=catalogue.exemple_anglais(oeuvre_id, a.texte),
+                sentiment=a.sentiment_label, exemple=a.exemple,
+            )
             for a in [a for a in autres if a.exemple][:NB_AVIS_AFFICHES]
         ],
     )
@@ -60,6 +63,7 @@ def _revelee(o: Oeuvre) -> OeuvreRevelee:
     return OeuvreRevelee(
         id=id_public(o.id), type=o.type, indice=o.indice, titre=o.titre, auteur=o.auteur, annee=o.annee,
         media=catalogue.media(o.id, revelee=True), credit=catalogue.credit(o.id),
+        en=catalogue.anglais(o.id, revelee=True),
     )
 
 
@@ -85,7 +89,10 @@ def oeuvre_a_l_aveugle(
     if choix is None:
         raise HTTPException(status.HTTP_404_NOT_FOUND, "Tu as noté toutes les œuvres du catalogue.")
     o = db.get(Oeuvre, choix)
-    return OeuvreMasquee(id=id_public(o.id), type=o.type, indice=o.indice, media=catalogue.media(o.id))
+    return OeuvreMasquee(
+        id=id_public(o.id), type=o.type, indice=o.indice, media=catalogue.media(o.id),
+        en=catalogue.anglais(o.id),
+    )
 
 
 @router.post("/avis/", response_model=Revelation, status_code=status.HTTP_201_CREATED, tags=["parcours"])
@@ -95,10 +102,10 @@ def deposer_avis(entree: AvisEntree, db: Session = Depends(get_db)):
     if oeuvre is None:
         raise HTTPException(status.HTTP_404_NOT_FOUND, "Œuvre inconnue.")
 
-    analyse = analyser_avis(entree.texte, entree.note)
+    analyse = analyser_avis(entree.texte, entree.note, entree.langue)
     avis = Avis(
         oeuvre_id=oeuvre.id, reviewer=entree.reviewer, note=entree.note, texte=entree.texte,
-        sentiment_score=analyse.sentiment["score"], sentiment_label=analyse.sentiment["label"],
+        sentiment_score=analyse.score, sentiment_label=analyse.label,
         signaux=analyse.codes,
     )
     db.add(avis)
@@ -114,7 +121,7 @@ def deposer_avis(entree: AvisEntree, db: Session = Depends(get_db)):
     return Revelation(
         avis_id=avis.id,
         note=avis.note,
-        analyse={"sentiment": analyse.sentiment, "signaux": analyse.signaux},
+        analyse={"langue": analyse.langue, "sentiment": analyse.sentiment, "signaux": analyse.signaux},
         oeuvre=_revelee(oeuvre),
         communaute=communaute,
         ecart=ecart,
@@ -157,7 +164,11 @@ def profil(
         )
         moyenne = round(mean(autres), 2) if autres else None
         elements.append(AvisProfil(note=a.note, moyenne_autres=moyenne, signaux=tuple(a.signaux)))
+        en = catalogue.anglais(a.oeuvre_id, revelee=True)
         historique.append(
-            {"oeuvre": a.oeuvre.titre, "type": a.oeuvre.type, "note": a.note, "moyenne_autres": moyenne}
+            {
+                "oeuvre": a.oeuvre.titre, "oeuvre_en": en.titre if en else None,
+                "type": a.oeuvre.type, "note": a.note, "moyenne_autres": moyenne,
+            }
         )
     return {**calculer_profil(elements), "historique": historique}

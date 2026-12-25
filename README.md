@@ -2,9 +2,9 @@
 
 [![CI](https://github.com/yanimohellebi26/review/actions/workflows/ci.yml/badge.svg)](https://github.com/yanimohellebi26/review/actions/workflows/ci.yml)
 
-> **In English.** Rate a film, a book or a painting before you know its title or what others think. The label appears only once you have given your score. A tone model written in plain Python reads the reviews: 92.0% accuracy on 20,000 test reviews, against 65.8% for the earlier hand-written word list. Other rules flag social influence, such as appeals to reputation; depending on the category, 67% to 87% of the flags checked were right, according to an AI annotator. [Rate a work blind](https://rawview-kappa.vercel.app).
+> **In English.** Rate a film, a book or a painting before you know its title or what others think. The label appears only once you have given your score. A tone model written in plain Python reads the reviews: 92.0% accuracy on 20,000 test reviews, against 65.8% for the earlier hand-written word list. Other rules flag social influence, such as appeals to reputation; depending on the category, 67% to 87% of the flags checked were right, according to an AI annotator. The interface and the catalogue are also in English, but the analysis reads French only and says so when a review is in English. [Rate a work blind](https://rawview-kappa.vercel.app/en/).
 
-▶ **Démo en ligne : <https://rawview-kappa.vercel.app>** · [démo vidéo (36 s)](docs/rawview-demo.mp4) · en local : `docker compose up --build`
+▶ **Démo en ligne : <https://rawview-kappa.vercel.app>** · [in English](https://rawview-kappa.vercel.app/en/) · [démo vidéo (36 s)](docs/rawview-demo.mp4) · en local : `docker compose up --build`
 
 Noter une œuvre sans savoir laquelle, puis comparer avec les autres.
 
@@ -71,6 +71,18 @@ La règle « noter d'abord » est appliquée par l'API, pas seulement par l'inte
 sur la même œuvre est refusé (**409**). Pas de compte : le navigateur génère un identifiant
 anonyme, gardé dans `localStorage`.
 
+### En anglais
+
+`/en/` sert la même page en anglais ; un lien passe d'une langue à l'autre sans perdre l'œuvre, la note
+ni le texte en cours. Les extraits de Proust, Verne et Flaubert viennent de traductions anciennes du domaine
+public (C. K. Scott Moncrieff, 1922 ; [Project Gutenberg n° 164](https://www.gutenberg.org/ebooks/164) ;
+Eleanor Marx-Aveling, 1886). Les vers de Baudelaire et d'Hugo et les avis d'exemple ont été traduits
+pour RAWVIEW par un agent d'IA (Claude).
+
+Le moteur ne lit que le français. `langue.py` compte les mots-outils de chaque langue ; devant un avis en
+anglais, l'API renvoie `sentiment: null` et l'interface le dit, au lieu d'afficher un ton inventé. Sur les
+20 000 avis du *test* Allociné, 7 sont classés en anglais, et tous les 7 sont écrits au moins en partie en anglais.
+
 ## Le moteur d'analyse (`ai_engine/`)
 
 Python standard uniquement, à l'exécution comme sur Vercel : aucune dépendance, des résultats
@@ -80,6 +92,7 @@ déterministes, et chaque verdict renvoie les mots qui l'expliquent.
 |---|---|
 | `sentiment.py` | Ton de l'avis par somme de poids, un par mot, appris hors ligne sur des avis Allociné et exportés dans `poids_sentiment.json` (environ 11 000 mots, 193 Ko). Négation (« pas », « sans », « peu »…) sur 2 mots pleins, intensifieurs et atténuateurs, poids accru après « mais ». Score dans [-1, 1] et libellé (positif, négatif, mitigé, neutre). |
 | `bias_detection.py` | Signaux d'influence sociale dans le texte : appel à la réputation (« un film culte »), argument d'autorité (« les critiques », « primé à Cannes »), posture anti-hype (« surcoté »), œuvre identifiée (« c'est sûrement du Debussy »), et note en contradiction avec le ton du texte. |
+| `langue.py` | Français ou anglais, d'après les mots-outils ; à égalité, la langue de l'interface l'emporte. |
 | `profil.py` | Profil de critique à partir de l'écart entre tes notes et la moyenne des autres (au moins 3 avis comparables) : exigeant, enthousiaste, singulier, aligné ou nuancé. |
 | `recommend.py` | Prochaine œuvre : jamais une œuvre déjà notée, en priorité un type que tu as peu noté. |
 
@@ -226,7 +239,7 @@ python medias/preparer.py   # télécharge les sources, coupe, encode, met à jo
 
 ## Pile technique
 
-- **Frontend** : SvelteKit 2 (Svelte 5, TypeScript), application monopage construite avec
+- **Frontend** : SvelteKit 2 (Svelte 5, TypeScript), une page par langue, construite avec
   `adapter-static` et servie par nginx, qui relaie `/api` vers le backend.
 - **Backend** : FastAPI, Pydantic 2, SQLAlchemy 2 ; PostgreSQL 16 avec Docker, SQLite en local.
 - **Analyse** : `ai_engine/`, Python 3.12 sans dépendance ; évaluation et apprentissage des poids
@@ -291,7 +304,7 @@ complet à travers nginx.
 | Méthode | URL | Description |
 |---|---|---|
 | GET | `/oeuvre/aleatoire?reviewer=<id>` | Une œuvre masquée, pas encore notée par `<id>` (404 quand tout est noté) |
-| POST | `/avis/` | Dépose un avis `{oeuvre_id, reviewer, note, texte}` et renvoie la révélation et l'analyse |
+| POST | `/avis/` | Dépose un avis `{oeuvre_id, reviewer, note, texte, langue}` (`langue` : celle de l'interface, `fr` par défaut) et renvoie la révélation et l'analyse |
 | GET | `/avis/summary/{oeuvre_id}?reviewer=<id>` | Notes des autres et avis d'exemple ; 403 si `<id>` n'a pas noté l'œuvre |
 | GET | `/profil/{reviewer}` | Profil de critique et historique |
 | GET | `/health` | État de l'API et de la base ; 503 si la base ne répond pas |
@@ -300,7 +313,7 @@ complet à travers nginx.
 
 ```
 review/
-├── ai_engine/          # sentiment, signaux de biais, profil, recommandation
+├── ai_engine/          # langue, sentiment, signaux de biais, profil, recommandation
 ├── api/index.py        # point d'entrée de la démo Vercel (API sous /api)
 ├── backend/            # API FastAPI (app/), Dockerfile, tests
 ├── data/               # catalogue (oeuvres.json) et médias (medias.json, généré)

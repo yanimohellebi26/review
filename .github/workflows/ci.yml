@@ -58,7 +58,8 @@ jobs:
           set -eu
           base=http://localhost:3000
           r=ci-$(date +%s)
-          curl -fsS "$base/" | grep -q '<html'
+          curl -fsS "$base/" | grep -q '<html lang="fr"'
+          curl -fsS "$base/en/" | grep -q '<html lang="en"'
           oeuvre=$(curl -fsS "$base/api/oeuvre/aleatoire?reviewer=$r")
           echo "$oeuvre"
           id=$(echo "$oeuvre" | python3 -c 'import json,sys; d=json.load(sys.stdin); assert "titre" not in d; print(d["id"])')
