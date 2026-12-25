@@ -78,7 +78,7 @@ class Communaute(BaseModel):
     repartition: dict[int, int] = Field(description="nombre d'avis par note, sur tous les avis")
     sentiments: dict[str, int]
     signaux: dict[str, int]
-    avis: list[AvisCommunaute]
+    avis: list[AvisCommunaute] = Field(description="avis d'exemple seulement, jamais le texte d'un visiteur")
 
 
 class Revelation(BaseModel):

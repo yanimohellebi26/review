@@ -1,11 +1,14 @@
 from contextlib import asynccontextmanager
 
-from fastapi import FastAPI
+from fastapi import Depends, FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
+from sqlalchemy import select
+from sqlalchemy.exc import SQLAlchemyError
+from sqlalchemy.orm import Session
 
 from app.api import reviews
 from app.core.config import CATALOGUE_PATH, CORS_ORIGINS
-from app.db.database import engine
+from app.db.database import engine, get_db
 from app.db.seed import initialiser
 
 
@@ -38,5 +41,10 @@ def read_root():
 
 
 @app.get("/health")
-def health():
+def health(db: Session = Depends(get_db)):
+    """Interroge la base : 503 si elle ne répond pas."""
+    try:
+        db.execute(select(1))
+    except SQLAlchemyError:
+        raise HTTPException(503, "La base de données ne répond pas.") from None
     return {"status": "ok"}

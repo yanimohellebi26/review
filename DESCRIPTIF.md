@@ -16,8 +16,8 @@ rather than on what you felt.
 
 ## How it works
 
-The "rate first, compare later" rule is enforced by the FastAPI backend, not just the UI: other people's reviews
-of a work return 403 until you have rated it, and a second review of the same work is refused. Each review goes
+The "rate first, compare later" rule is enforced by the FastAPI backend, not just the UI: other people's scores
+for a work return 403 until you have rated it, and a second review of the same work is refused. Each review goes
 through `ai_engine/`, a dependency-free Python module: a linear tone model (one weight per French word, learned
 offline on Allociné reviews and exported to JSON, plus negation, intensifiers and extra weight after "mais"), contextual cues of social influence (appeal to reputation or authority,
 anti-hype stance, recognised work, rating at odds with the text) and a rule-based reviewer profile. The next work
@@ -31,7 +31,7 @@ Working end to end: blind discovery, rating, reveal, comparison, analysis and pr
 13 public-domain works (8 to watch, view or hear) with clearly labelled example reviews. Tests check that no
 title or author leaks through a media file's URL or metadata. The tone engine
 reaches 92.0% accuracy on the 20,000 Allociné test reviews (65.8% for the hand-written lexicon it replaced, 93.4% for
-TF-IDF with logistic regression); the precision of each social-influence cue is reported in the README. 111 pytest tests and a GitHub Actions CI that runs the full flow
+TF-IDF with logistic regression); the precision of each social-influence cue is reported in the README. 116 pytest tests and a GitHub Actions CI that runs the full flow
 under Docker Compose. Live demo with no API key at <https://rawview-kappa.vercel.app>: the same code, with the
 static frontend and the FastAPI app in a Vercel Python function on an ephemeral SQLite database (reviews are not
 kept). A 36-second demo video is in `docs/`.

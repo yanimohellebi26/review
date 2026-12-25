@@ -1,11 +1,16 @@
 """Le parcours à l'aveugle, de bout en bout, à travers l'API."""
 
 import json
+import uuid
 
 import pytest
+from sqlalchemy import create_engine
+from sqlalchemy.orm import Session
 
 from ai_engine.text import tokeniser
 from app.core.config import CATALOGUE_PATH
+from app.db.database import get_db
+from app.main import app
 from app.services.identifiants import id_public
 
 CATALOGUE = json.loads(CATALOGUE_PATH.read_text(encoding="utf-8"))["oeuvres"]
@@ -20,6 +25,15 @@ def deposer(client, reviewer, oeuvre_id, note=7, texte="Une belle surprise, trè
 
 def test_sante(client):
     assert client.get("/health").json() == {"status": "ok"}
+
+
+def test_sante_sans_base(client):
+    absente = create_engine("sqlite:////dossier-absent/rawview.db")
+    app.dependency_overrides[get_db] = lambda: Session(absente)
+    try:
+        assert client.get("/health").status_code == 503
+    finally:
+        app.dependency_overrides.clear()
 
 
 def test_oeuvre_masquee_ne_revele_ni_titre_ni_notes(client, reviewer):
@@ -95,6 +109,20 @@ def test_revelation_apres_avis(client, reviewer):
 
     assert corps["analyse"]["sentiment"]["label"] == "positif"
     assert [s["code"] for s in corps["analyse"]["signaux"]] == ["reputation"]
+
+
+def test_texte_d_un_visiteur_jamais_montre_aux_autres(client):
+    """La note compte dans la moyenne ; le texte reste entre l'auteur et l'application."""
+    oid = id_public(CATALOGUE[0]["id"])
+    premier, second = str(uuid.uuid4()), str(uuid.uuid4())
+    avant = deposer(client, premier, oid, note=1, texte="Phrase écrite par un visiteur.").json()["communaute"]
+    r = deposer(client, second, oid)
+    resume = client.get(f"/avis/summary/{oid}", params={"reviewer": second})
+    for reponse in (r, resume):
+        communaute = reponse.json()["communaute"]
+        assert "Phrase écrite par un visiteur." not in reponse.text
+        assert communaute["nb_avis"] == avant["nb_avis"] + 1
+        assert {a["texte"] for a in communaute["avis"]} == {e["texte"] for e in CATALOGUE[0]["exemples"]}
 
 
 def test_un_seul_avis_par_oeuvre(client, reviewer):

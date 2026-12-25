@@ -31,12 +31,15 @@ NB_AVIS_AFFICHES = 5
 
 
 def _communaute(db: Session, oeuvre_id: str, sauf: str) -> Communaute:
-    """Statistiques des autres avis sur l'œuvre (celui du demandeur exclu)."""
+    """Notes des autres sur l'œuvre (celle du demandeur exclue).
+
+    Le texte d'un visiteur n'est jamais renvoyé à un autre : seuls les avis d'exemple sont cités.
+    """
     autres = list(
         db.scalars(
             select(Avis)
             .where(Avis.oeuvre_id == oeuvre_id, Avis.reviewer != sauf)
-            .order_by(Avis.exemple, Avis.cree_le.desc())
+            .order_by(Avis.id)
         )
     )
     return Communaute(
@@ -48,7 +51,7 @@ def _communaute(db: Session, oeuvre_id: str, sauf: str) -> Communaute:
         signaux=dict(Counter(code for a in autres for code in a.signaux)),
         avis=[
             AvisCommunaute(note=a.note, texte=a.texte, sentiment=a.sentiment_label, exemple=a.exemple)
-            for a in autres[:NB_AVIS_AFFICHES]
+            for a in [a for a in autres if a.exemple][:NB_AVIS_AFFICHES]
         ],
     )
 
@@ -124,7 +127,7 @@ def resume_des_avis(
     reviewer: str = Query(pattern=REVIEWER_PATTERN),
     db: Session = Depends(get_db),
 ):
-    """Avis de la communauté — seulement après avoir soi-même noté l'œuvre."""
+    """Notes des autres et avis d'exemple, seulement après avoir soi-même noté l'œuvre."""
     oeuvre = trouver_oeuvre(db, oeuvre_id)
     if oeuvre is None:
         raise HTTPException(status.HTTP_404_NOT_FOUND, "Œuvre inconnue.")
