@@ -9,7 +9,7 @@ import json
 from functools import cache
 
 from app.core.config import CATALOGUE_PATH
-from app.schemas import Credit, Media
+from app.schemas import AnglaisMasque, AnglaisRevele, Credit, Media
 
 # Servis en statique à côté de l'interface (frontend/static/oeuvres).
 BASE_MEDIAS = "/oeuvres/"
@@ -56,3 +56,20 @@ def credit(oeuvre_id: str) -> Credit | None:
     return Credit(
         texte=m["credit"], licence=m["licence"], licence_url=m["licence_url"], source=m["source"]
     )
+
+
+def anglais(oeuvre_id: str, revelee: bool = False) -> AnglaisMasque | AnglaisRevele | None:
+    """Textes anglais du catalogue. Avant la note, l'extrait seul."""
+    en = _catalogue().get(oeuvre_id, {}).get("en")
+    if en is None:
+        return None
+    if not revelee:
+        return AnglaisMasque(indice=en["indice"])
+    return AnglaisRevele(indice=en["indice"], titre=en["titre"], credit=en["credit"])
+
+
+def exemple_anglais(oeuvre_id: str, texte: str) -> str | None:
+    """Traduction d'un avis d'exemple, retrouvée par son texte français."""
+    o = _catalogue().get(oeuvre_id, {})
+    traduits = o.get("en", {}).get("exemples", [])
+    return next((t for e, t in zip(o.get("exemples", []), traduits) if e["texte"] == texte), None)

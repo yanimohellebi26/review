@@ -1,3 +1,5 @@
+import type { Langue } from './langue';
+
 // Client de l'API RAWVIEW. Par défaut, même origine via /api (proxy nginx ou Vite).
 const BASE = (import.meta.env.VITE_API_URL as string | undefined)?.replace(/\/$/, '') || '/api';
 
@@ -12,12 +14,19 @@ export type Media = {
 };
 export type Credit = { texte: string; licence: string; licence_url: string; source: string };
 
-export type OeuvreMasquee = { id: string; type: string; indice: string; media: Media | null };
+export type OeuvreMasquee = {
+	id: string;
+	type: string;
+	indice: string;
+	media: Media | null;
+	en: { indice: string } | null;
+};
 export type OeuvreRevelee = OeuvreMasquee & {
 	titre: string;
 	auteur: string;
 	annee: number | null;
 	credit: Credit | null;
+	en: { indice: string; titre: string; credit: string } | null;
 };
 
 export type Terme = { terme: string; poids: number };
@@ -30,14 +39,22 @@ export type Communaute = {
 	repartition: Record<string, number>;
 	sentiments: Record<string, number>;
 	signaux: Record<string, number>;
-	avis: { note: number; texte: string; sentiment: string; exemple: boolean }[];
+	avis: {
+		note: number;
+		texte: string;
+		texte_en: string | null;
+		sentiment: string;
+		exemple: boolean;
+	}[];
 };
 
 export type Revelation = {
 	avis_id: number;
 	note: number;
 	analyse: {
-		sentiment: { score: number; label: string; termes: Terme[] };
+		langue: string;
+		/** null : texte dans une langue que le moteur ne lit pas. */
+		sentiment: { score: number; label: string; termes: Terme[] } | null;
 		signaux: Signal[];
 	};
 	oeuvre: OeuvreRevelee;
@@ -54,7 +71,13 @@ export type Profil = {
 	profil: string;
 	description: string;
 	signaux_frequents: { code: string; nb: number }[];
-	historique: { oeuvre: string; type: string; note: number; moyenne_autres: number | null }[];
+	historique: {
+		oeuvre: string;
+		oeuvre_en: string | null;
+		type: string;
+		note: number;
+		moyenne_autres: number | null;
+	}[];
 };
 
 export class ApiError extends Error {
@@ -94,6 +117,7 @@ export const deposerAvis = (avis: {
 	reviewer: string;
 	note: number;
 	texte: string;
+	langue: Langue;
 }) => appel<Revelation>('/avis/', { method: 'POST', body: JSON.stringify(avis) });
 
 export const profil = (reviewer: string) =>

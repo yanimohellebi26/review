@@ -16,12 +16,12 @@ STATIQUE = RACINE / "frontend" / "static"
 OEUVRES = json.loads(CATALOGUE_PATH.read_text(encoding="utf-8"))["oeuvres"]
 AVEC_MEDIA = [o for o in OEUVRES if "media" in o]
 # Mots trop courants pour trahir quoi que ce soit, ou qui sont le type de l'œuvre.
-BANALS = {"les", "des", "chez", "cote", "dans", "sous", "grand", "van", "mille", "vingt"}
+BANALS = {"les", "des", "chez", "cote", "dans", "sous", "grand", "van", "mille", "vingt", "the", "under"}
 
 
 def cles(oeuvre: dict) -> set[str]:
     """Mots significatifs du titre, de l'auteur et de la clé interne, sans accents."""
-    texte = f"{oeuvre['titre']} {oeuvre['auteur']} {oeuvre['id'].replace('-', ' ')}"
+    texte = f"{oeuvre['titre']} {oeuvre['en']['titre']} {oeuvre['auteur']} {oeuvre['id'].replace('-', ' ')}"
     return {m for m in tokeniser(texte) if len(m) >= 3} - BANALS
 
 
@@ -44,7 +44,8 @@ def test_huit_oeuvres_se_voient_ou_s_ecoutent():
 
 @pytest.mark.parametrize("oeuvre", OEUVRES, ids=lambda o: id_public(o["id"]))
 def test_l_extrait_ne_nomme_pas_l_oeuvre(oeuvre):
-    assert not cles(oeuvre) & set(tokeniser(oeuvre["indice"]))
+    for indice in (oeuvre["indice"], oeuvre["en"]["indice"]):
+        assert not cles(oeuvre) & set(tokeniser(indice))
 
 
 @pytest.mark.parametrize("oeuvre", AVEC_MEDIA, ids=lambda o: id_public(o["id"]))
@@ -53,7 +54,8 @@ def test_media_anonyme(oeuvre):
     for url in filter(None, (m.url, m.affiche)):
         assert re.fullmatch(r"/oeuvres/[0-9a-f]{16}\.(mp3|mp4|webp)", url)
         octets = chemin(url).read_bytes()
-        lisible = metadonnees(octets)
+        # x264 inscrit ses réglages dans le fichier : « constrained_intra » contient « train ».
+        lisible = metadonnees(octets).replace("constrained_intra", "")
         assert not [mot for mot in cles(oeuvre) if mot in url]
         # Trois lettres se retrouvent par hasard dans des données compressées.
         assert not [mot for mot in cles(oeuvre) if len(mot) >= 4 and mot in lisible]

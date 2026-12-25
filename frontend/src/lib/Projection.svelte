@@ -1,8 +1,13 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
 	import type { Media } from './api';
+	import type { Langue } from './langue';
+	import { TEXTES } from './textes';
 
-	let { media, description }: { media: Media; description: string } = $props();
+	let { media, description, langue }: { media: Media; description: string; langue: Langue } =
+		$props();
+
+	const t = $derived(TEXTES[langue]);
 
 	let video = $state<HTMLVideoElement | null>(null);
 	let enPause = $state(true);
@@ -34,7 +39,7 @@
 		disablepictureinpicture
 		preload="auto"
 	></video>
-	<button type="button" onclick={basculer}>{enPause ? 'Lancer le film' : 'Pause'}</button>
+	<button type="button" onclick={basculer}>{enPause ? t.lancer : t.pause}</button>
 </div>
 
 <style>

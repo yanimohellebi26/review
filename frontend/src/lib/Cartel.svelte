@@ -1,46 +1,55 @@
 <script lang="ts">
 	import type { OeuvreMasquee, OeuvreRevelee } from './api';
+	import type { Langue } from './langue';
+	import { TEXTES } from './textes';
 
 	let {
 		oeuvre,
 		revelee,
+		langue,
 		titre = $bindable(null)
 	}: {
 		oeuvre: OeuvreMasquee;
 		revelee: OeuvreRevelee | null;
+		langue: Langue;
 		titre?: HTMLElement | null;
 	} = $props();
+
+	const t = $derived(TEXTES[langue]);
+	const anglais = $derived(langue === 'en' ? revelee?.en : null);
 </script>
 
 <!-- Avant la note, le titre n'est pas sous la barre : l'API ne l'a pas envoyé.
      Les barres ont une taille fixe, pour ne rien dire de sa longueur. -->
 <div class="cartel" class:decouvert={revelee}>
 	{#if revelee}
-		<h2 class="ligne titre" tabindex="-1" bind:this={titre}>{revelee.titre}</h2>
+		<h2 class="ligne titre" tabindex="-1" bind:this={titre}>{anglais?.titre ?? revelee.titre}</h2>
 		<p class="ligne auteur">{revelee.auteur}</p>
-		<p class="ligne date">{revelee.annee ?? 'Sans date'}</p>
+		<p class="ligne date">{revelee.annee ?? t.sansDate}</p>
 	{:else}
-		<h2 class="masque">Titre, auteur et date masqués</h2>
+		<h2 class="masque">{t.masque}</h2>
 		<span class="barre titre" aria-hidden="true"></span>
 		<span class="barre auteur" aria-hidden="true"></span>
 		<span class="barre date" aria-hidden="true"></span>
 	{/if}
 
-	<p class="type">{oeuvre.type}</p>
+	<p class="type">{t.type(oeuvre.type)}</p>
 
 	{#if revelee?.credit}
 		{@const c = revelee.credit}
 		<p class="credit">
-			{c.texte}. <a href={c.source} rel="external">Source</a>,
+			{anglais?.credit ?? c.texte}. <a href={c.source} rel="external">{t.source}</a>,
 			<a href={c.licence_url} rel="external"
-				>{c.licence.toLowerCase().startsWith('cc') ? c.licence : 'domaine public'}</a
+				>{c.licence.toLowerCase().startsWith('cc') ? c.licence : t.domainePublic}</a
 			>.
-			{#if oeuvre.media?.genre !== 'image'}Extrait de {Math.round(oeuvre.media?.duree ?? 30)} secondes.{/if}
+			{#if oeuvre.media?.genre !== 'image'}{t.extrait(Math.round(oeuvre.media?.duree ?? 30))}{/if}
 		</p>
+	{:else if anglais}
+		<p class="credit">{anglais.credit}.</p>
 	{:else if oeuvre.media}
 		<details>
-			<summary>Description écrite</summary>
-			<p>{oeuvre.indice}</p>
+			<summary>{t.description}</summary>
+			<p>{(langue === 'en' && oeuvre.en?.indice) || oeuvre.indice}</p>
 		</details>
 	{/if}
 </div>

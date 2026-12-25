@@ -38,8 +38,8 @@ def charger_catalogue(db: Session, catalogue: Path) -> int:
                 Avis(
                     oeuvre_id=o["id"], reviewer=f"exemple-{o['id']}-{i}",
                     note=ex["note"], texte=ex["texte"],
-                    sentiment_score=analyse.sentiment["score"],
-                    sentiment_label=analyse.sentiment["label"],
+                    sentiment_score=analyse.score,
+                    sentiment_label=analyse.label,
                     signaux=analyse.codes, exemple=True,
                 )
             )

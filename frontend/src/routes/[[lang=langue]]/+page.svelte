@@ -1,6 +1,8 @@
 <script lang="ts">
 	import '@fontsource-variable/hanken-grotesk/index.css';
 	import { onMount, tick } from 'svelte';
+	import { resolve } from '$app/paths';
+	import { page } from '$app/state';
 	import {
 		ApiError,
 		deposerAvis,
@@ -12,7 +14,9 @@
 		type Terme
 	} from '$lib/api';
 	import { identifiantCritique, nouveauCritique, oeuvresVues, retenirVue } from '$lib';
-	import { compte, decimal, lignes } from '$lib/texte';
+	import { langueDe, PAGES } from '$lib/langue';
+	import { lignes } from '$lib/texte';
+	import { TEXTES, type Textes } from '$lib/textes';
 	import Cartel from '$lib/Cartel.svelte';
 	import Echelle from '$lib/Echelle.svelte';
 	import Ecoute from '$lib/Ecoute.svelte';
@@ -27,23 +31,33 @@
 	let revelation = $state<Revelation | null>(null);
 	let monProfil = $state<Profil | null>(null);
 	let fini = $state(false);
-	let erreur = $state('');
+	let erreur = $state<keyof Textes['erreurs'] | null>(null);
 	let chargement = $state(true);
 	let titre = $state<HTMLElement | null>(null);
+
+	const langue = $derived(langueDe(page.params.lang));
+	const t = $derived(TEXTES[langue]);
+	const autre = $derived(langue === 'fr' ? 'en' : 'fr');
+	const indice = $derived((langue === 'en' && oeuvre?.en?.indice) || (oeuvre?.indice ?? ''));
 
 	const manque = $derived(TEXTE_MIN - texte.trim().length);
 	const pret = $derived(note !== null && manque <= 0 && !chargement);
 	const aide = $derived(
 		note === null
-			? 'Choisis une note de 1 à 10.'
+			? t.aideNote
 			: manque === TEXTE_MIN
-				? 'Ajoute quelques mots.'
+				? t.aideTexte
 				: manque > 0
-					? `Encore ${compte(manque, 'caractère')}.`
-					: 'Les autres verront ta note, pas ton texte.'
+					? t.aideManque(manque)
+					: t.aidePret
 	);
 	// Après la note, un tableau signé est montré sans la barre qui couvrait la signature.
 	const media = $derived(revelation?.oeuvre.media ?? oeuvre?.media ?? null);
+
+	// Changer de langue garde l'œuvre et le brouillon : seule la page change.
+	$effect(() => {
+		document.documentElement.lang = langue;
+	});
 
 	onMount(() => {
 		reviewer = identifiantCritique();
@@ -54,7 +68,7 @@
 	});
 
 	async function suivante() {
-		erreur = '';
+		erreur = null;
 		chargement = true;
 		try {
 			oeuvre = await oeuvreAleatoire(reviewer, oeuvresVues());
@@ -69,7 +83,7 @@
 				monProfil = await chargerProfil(reviewer).catch(() => monProfil);
 				fini = true;
 				scrollTo({ top: 0 });
-			} else erreur = message(e);
+			} else erreur = cause(e);
 		} finally {
 			chargement = false;
 		}
@@ -78,17 +92,17 @@
 	async function envoyer(event: SubmitEvent) {
 		event.preventDefault();
 		if (!oeuvre || note === null || !pret) return;
-		erreur = '';
+		erreur = null;
 		chargement = true;
 		try {
-			revelation = await deposerAvis({ oeuvre_id: oeuvre.id, reviewer, note, texte });
+			revelation = await deposerAvis({ oeuvre_id: oeuvre.id, reviewer, note, texte, langue });
 			await tick();
 			titre?.focus({ preventScroll: true });
 			const doux = !matchMedia('(prefers-reduced-motion: reduce)').matches;
 			titre?.scrollIntoView({ block: 'nearest', behavior: doux ? 'smooth' : 'auto' });
 			monProfil = await chargerProfil(reviewer).catch(() => monProfil);
 		} catch (e) {
-			erreur = message(e);
+			erreur = cause(e);
 		} finally {
 			chargement = false;
 		}
@@ -113,95 +127,86 @@
 	// Sur 120 avis courts, le moteur s'est trompé surtout sous ce score (README, « Avis courts »).
 	const SCORE_SUR = 0.8;
 
-	function tonIncertain(s: Revelation['analyse']['sentiment']): boolean {
+	function tonIncertain(s: NonNullable<Revelation['analyse']['sentiment']>): boolean {
 		return (s.label === 'positif' || s.label === 'négatif') && Math.abs(s.score) < SCORE_SUR;
 	}
 
-	function message(e: unknown): string {
-		if (e instanceof ApiError && e.status < 500) return e.message;
-		return 'Le serveur ne répond pas. Réessaie dans quelques secondes.';
-	}
-
-	function ecartEnMots(r: Revelation): string {
-		const { nb_avis, nb_exemples, moyenne } = r.communaute;
-		if (moyenne === null || r.ecart === null)
-			return 'Personne d’autre n’a encore noté cette œuvre.';
-		const e = Math.abs(r.ecart);
-		const points = `${decimal(e)} ${e < 2 ? 'point' : 'points'}`;
-		const place =
-			e < 0.05
-				? 'Tu es pile sur la moyenne'
-				: `Tu es ${points} ${r.ecart > 0 ? 'au-dessus' : 'au-dessous'} de la moyenne`;
-		const sur =
-			nb_exemples === nb_avis
-				? `${compte(nb_avis, 'avis', 'avis')} d’exemple, écrits pour la démo`
-				: `${compte(nb_avis, 'avis', 'avis')}, dont ${nb_exemples} d’exemple`;
-		return `${place} (${sur}).`;
+	function cause(e: unknown): keyof Textes['erreurs'] {
+		if (!(e instanceof ApiError) || e.status >= 500) return 'panne';
+		if (e.status === 409) return 'deja';
+		return e.status === 404 ? 'inconnue' : 'refus';
 	}
 </script>
 
 <svelte:head>
-	<title>RAWVIEW, noter une œuvre avant de savoir laquelle</title>
-	<meta
-		name="description"
-		content="Un tableau, un air, un film ou un texte sans titre ni auteur. Tu le notes, puis le cartel se découvre."
-	/>
+	<title>{PAGES[langue].titre}</title>
 </svelte:head>
 
 <main>
 	<div class="mur">
 		<header class="texte-mural">
-			<p class="nom">RAWVIEW</p>
-			<h1>Une œuvre sans étiquette. Tu la notes, puis son cartel se découvre.</h1>
+			<div class="enseigne">
+				<p class="nom">RAWVIEW</p>
+				<a
+					href={resolve('/[[lang=langue]]', { lang: autre === 'en' ? 'en' : undefined })}
+					lang={autre}
+					hreflang={autre}
+					data-sveltekit-noscroll
+					data-sveltekit-replacestate>{t.autreLangue}</a
+				>
+			</div>
+			<h1>{t.h1}</h1>
 			{#if monProfil && monProfil.nb_avis > 0 && !fini}
-				<p class="compteur">{compte(monProfil.nb_avis, 'œuvre notée', 'œuvres notées')}</p>
+				<p class="compteur">{t.oeuvresNotees(monProfil.nb_avis)}</p>
 			{/if}
 		</header>
 
 		{#if fini}
 			<section class="bilan">
-				<h2>Tu as noté toutes les œuvres.</h2>
+				<h2>{t.fini}</h2>
 				{#if monProfil}
-					<p>{monProfil.description}</p>
+					<p>{t.profil(monProfil.profil, monProfil.description)}</p>
 					<table>
 						<thead>
-							<tr><th>Œuvre</th><th>Toi</th><th>Les autres</th></tr>
+							<tr
+								>{#each t.colonnes as c (c)}<th>{c}</th>{/each}</tr
+							>
 						</thead>
 						<tbody>
 							{#each monProfil.historique as h (h.oeuvre)}
 								<tr>
-									<td>{h.oeuvre}</td>
+									<td>{(langue === 'en' && h.oeuvre_en) || h.oeuvre}</td>
 									<td class="moi">{h.note}</td>
-									<td>{h.moyenne_autres === null ? '–' : decimal(h.moyenne_autres)}</td>
+									<td>{h.moyenne_autres === null ? '–' : t.decimal(h.moyenne_autres)}</td>
 								</tr>
 							{/each}
 						</tbody>
 					</table>
 				{/if}
-				<button type="button" onclick={recommencer}>Refaire la visite</button>
+				<button type="button" onclick={recommencer}>{t.refaire}</button>
 			</section>
 		{:else if oeuvre}
 			<div class="oeuvre" class:ecrite={!media}>
 				{#key oeuvre.id}
 					{#if media?.genre === 'image'}
-						<img src={media.url} alt={oeuvre.indice} width={media.largeur} height={media.hauteur} />
+						<img src={media.url} alt={indice} width={media.largeur} height={media.hauteur} />
 					{:else if media?.genre === 'video'}
-						<Projection {media} description={oeuvre.indice} />
+						<Projection {media} description={indice} {langue} />
 					{:else if media?.genre === 'audio'}
-						<Ecoute {media} />
+						<Ecoute {media} {langue} />
 					{:else}
-						<blockquote class:prose={lignes(oeuvre.indice).length === 1}>
-							{#each lignes(oeuvre.indice) as ligne, i (i)}<span>{ligne}</span>{/each}
+						<blockquote class:prose={lignes(indice).length === 1}>
+							{#each lignes(indice) as ligne, i (i)}<span>{ligne}</span>{/each}
 						</blockquote>
 					{/if}
 				{/key}
 			</div>
 			<div class="place-cartel">
-				<Cartel {oeuvre} revelee={revelation?.oeuvre ?? null} bind:titre />
+				<Cartel {oeuvre} revelee={revelation?.oeuvre ?? null} {langue} bind:titre />
 			</div>
 		{:else}
 			<div class="oeuvre attente" aria-live="polite">
-				{#if chargement}<p>On accroche l’œuvre…</p>{/if}
+				{#if chargement}<p>{t.attente}</p>{/if}
 			</div>
 		{/if}
 	</div>
@@ -209,10 +214,10 @@
 	<div class="sol">
 		{#if erreur}
 			<div class="erreur" role="alert">
-				<p>{erreur}</p>
-				{#if !oeuvre || erreur.includes('déjà noté')}
+				<p>{t.erreurs[erreur]}</p>
+				{#if !oeuvre || erreur === 'deja' || erreur === 'inconnue'}
 					<button type="button" onclick={suivante} disabled={chargement}>
-						{oeuvre ? 'Œuvre suivante' : 'Réessayer'}
+						{oeuvre ? t.suivante : t.reessayer}
 					</button>
 				{/if}
 			</div>
@@ -221,20 +226,20 @@
 		{#if oeuvre && !fini && !revelation}
 			<form onsubmit={envoyer}>
 				<div class="saisie">
-					<Echelle bind:note />
-					<label class="masque" for="texte">Ce que tu ressens</label>
+					<Echelle bind:note {langue} />
+					<label class="masque" for="texte">{t.texteLegende}</label>
 					<textarea
 						id="texte"
 						bind:value={texte}
 						rows="2"
 						maxlength="2000"
-						placeholder="Ce que tu ressens, en quelques mots"
+						placeholder={t.texteExemple}
 						aria-describedby="aide"
 					></textarea>
 				</div>
 				<div class="envoi">
 					<button type="submit" disabled={!pret}>
-						{chargement ? 'Envoi…' : 'Découvrir le cartel'}
+						{chargement ? t.envoi : t.envoyer}
 					</button>
 					<p id="aide" aria-live="polite">{aide}</p>
 				</div>
@@ -244,50 +249,57 @@
 		{#if oeuvre && !fini && revelation}
 			{@const r = revelation}
 			{@const s = r.analyse.sentiment}
-			{@const favorables = mots(s.termes, 1)}
-			{@const defavorables = mots(s.termes, -1)}
+			{@const favorables = s ? mots(s.termes, 1) : ''}
+			{@const defavorables = s ? mots(s.termes, -1) : ''}
 			<div class="resultat">
 				<div class="saisie">
-					<Echelle {note} communaute={r.communaute} />
+					<Echelle {note} communaute={r.communaute} {langue} />
 					<p class="bilan-note">
-						<strong>{r.note} sur 10.</strong>
-						{ecartEnMots(r)}
+						<strong>{t.noteSurDix(r.note)}</strong>
+						{t.ecart(r.ecart, r.communaute)}
 					</p>
 				</div>
 				<div class="envoi">
-					<button type="button" onclick={suivante} disabled={chargement}>Œuvre suivante</button>
+					<button type="button" onclick={suivante} disabled={chargement}>{t.suivante}</button>
 				</div>
 			</div>
 
 			<div class="lecture">
 				<section>
-					<h3>Ton avis</h3>
-					<p class="citation">{texte.trim()}</p>
-					<p>
-						Ton {tonIncertain(s) ? 'sans doute ' : ''}{s.label}.
-						{#if favorables}Mots favorables : {favorables}.{/if}
-						{#if defavorables}Mots défavorables : {defavorables}.{/if}
-					</p>
-					{#each r.analyse.signaux as signal (signal.code)}
+					<h3>{t.tonAvis}</h3>
+					<p class="citation">{t.citation(texte.trim())}</p>
+					{#if s}
 						<p>
-							<strong>{signal.libelle}.</strong>
-							{signal.explication}
-							{#if signal.indices.length}({signal.indices.join(', ')}){/if}
+							{t.ton(s.label, tonIncertain(s))}
+							{#if favorables}{t.favorables(favorables)}{/if}
+							{#if defavorables}{t.defavorables(defavorables)}{/if}
 						</p>
+						{#each r.analyse.signaux as brut (brut.code)}
+							{@const signal = t.signal(brut)}
+							<p>
+								<strong>{signal.libelle}.</strong>
+								{signal.explication}
+								{#if signal.indices.length}({signal.indices.join(', ')}){/if}
+							</p>
+						{:else}
+							<p>{t.aucunSignal}</p>
+						{/each}
 					{:else}
-						<p>Aucun signe d’influence des autres dans ton texte.</p>
-					{/each}
+						<p>{t.nonLu}</p>
+					{/if}
 				</section>
 
 				{#if r.communaute.avis.length}
 					<section>
-						<h3>Les autres</h3>
+						<h3>{t.autres}</h3>
 						<ul>
 							{#each r.communaute.avis as a, i (i)}
 								<li>
 									<b>{a.note}</b>
 									<span
-										>{a.texte}{#if a.exemple}&nbsp;<small>(exemple)</small>{/if}</span
+										>{(langue === 'en' && a.texte_en) || a.texte}{#if a.exemple}&nbsp;<small
+												>{t.exemple}</small
+											>{/if}</span
 									>
 								</li>
 							{/each}
@@ -297,20 +309,12 @@
 
 				{#if monProfil}
 					<section>
-						<h3>Ta façon de noter</h3>
-						<p>{monProfil.description}</p>
+						<h3>{t.facon}</h3>
+						<p>{t.profil(monProfil.profil, monProfil.description)}</p>
 						{#if monProfil.ecart_moyen === null}
-							<p>
-								{compte(monProfil.nb_comparables, 'œuvre comparée', 'œuvres comparées')}, il en faut
-								3.
-							</p>
+							<p>{t.comparees(monProfil.nb_comparables)}</p>
 						{:else}
-							<p>
-								En moyenne, {decimal(Math.abs(monProfil.ecart_moyen))}
-								{Math.abs(monProfil.ecart_moyen) < 2 ? 'point' : 'points'}
-								{monProfil.ecart_moyen < 0 ? 'au-dessous' : 'au-dessus'} des autres, sur
-								{compte(monProfil.nb_comparables, 'œuvre')}.
-							</p>
+							<p>{t.ecartMoyen(monProfil.ecart_moyen, monProfil.nb_comparables)}</p>
 						{/if}
 					</section>
 				{/if}
@@ -403,8 +407,23 @@
 		align-self: start;
 	}
 
+	.enseigne {
+		display: flex;
+		align-items: baseline;
+		justify-content: space-between;
+		gap: 1rem;
+		margin-bottom: 1rem;
+	}
+
+	.enseigne a {
+		/* Cible de 44 px sans épaissir la ligne. */
+		margin: -0.65rem -0.5rem;
+		padding: 0.65rem 0.5rem;
+		font-size: 0.9375rem;
+	}
+
 	.nom {
-		margin: 0 0 1rem;
+		margin: 0;
 		font-weight: 800;
 	}
 
@@ -550,14 +569,6 @@
 		overflow-wrap: anywhere;
 	}
 
-	.citation::before {
-		content: '« ';
-	}
-
-	.citation::after {
-		content: ' »';
-	}
-
 	ul {
 		margin: 0;
 		padding: 0;
@@ -649,7 +660,7 @@
 			grid-column: 1 / -1;
 		}
 
-		.nom {
+		.enseigne {
 			margin-bottom: 0.35rem;
 		}
 
@@ -686,8 +697,8 @@
 			padding-block: 0.75rem 1rem;
 		}
 
-		.nom {
-			margin: 0;
+		.enseigne {
+			margin-bottom: 0;
 		}
 
 		h1 {

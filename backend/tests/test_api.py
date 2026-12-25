@@ -39,9 +39,11 @@ def test_sante_sans_base(client):
 def test_oeuvre_masquee_ne_revele_ni_titre_ni_notes(client, reviewer):
     r = client.get("/oeuvre/aleatoire", params={"reviewer": reviewer})
     assert r.status_code == 200
-    assert set(r.json()) == {"id", "type", "indice", "media"}
+    assert set(r.json()) == {"id", "type", "indice", "media", "en"}
+    assert set(r.json()["en"]) == {"indice"}
     oeuvre = PAR_ID_PUBLIC[r.json()["id"]]
     assert oeuvre["titre"] not in r.text and oeuvre["auteur"] not in r.text
+    assert oeuvre["en"]["titre"] not in r.text
 
 
 def test_identifiants_opaques_sur_tout_le_catalogue(client, reviewer):
