@@ -7,7 +7,9 @@ const config = {
 	kit: {
 		// Le build est un dossier statique (une page par langue) servi par nginx,
 		// qui relaie /api vers le backend FastAPI.
-		adapter: adapter(),
+		// Dossier donné en clair : sans option, l'adaptateur détecte Vercel et écrit dans `.vercel/output`,
+		// alors que `vercel.json` attend `frontend/build`.
+		adapter: adapter({ pages: 'build', assets: 'build' }),
 		// Seuls les scripts du site s'exécutent ; SvelteKit ajoute l'empreinte de celui qui lance la page.
 		csp: { mode: 'hash', directives: { 'script-src': ['self'] } }
 	}
